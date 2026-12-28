@@ -7,7 +7,8 @@
 \begin{document}
 
 \title{Flat states are exactly stabilizer states, except in dimensions divisible by three}
-\author{xxx}
+\author{Chenxu Li}
+\affiliation{Center for Quantum Information, Institute for Interdisciplinary Information Sciences (IIIS), Tsinghua University, Beijing 100084, China}
 \date{\today}
 
 % ============================================================
@@ -162,6 +163,10 @@ is then supported on a cross in the $3\times3$ grid, with amplitude $+1$ at the 
 \emph{Discussion.}---Theorems~\ref{thm:main} and~\ref{thm:three} have the shape of Hudson's theorem~\cite{Hudson1974When} and its discrete version~\cite{Gross2006Hudson}: the condition holds for stabilizer states by a short computation, and the nontrivial part is the converse. The exceptional primes, however, differ. The discrete Hudson theorem, which characterizes the pure stabilizer states by a nonnegative Wigner function, holds only in odd dimensions. The averaging argument behind the Clifford-orbit criterion of Ref.~\cite{Turkeshi2023Measuring} is its mirror image: it works only for qubits, because it requires a unitary 3-design, which the Clifford group is for qubits but not for odd primes~\cite{Zhu2017Multiqubit,Zhu2024Third}. Both thus separate two from the odd primes. Our results instead separate three from all other primes: flatness alone characterizes the stabilizer states for qubits and for every prime from five on, and fails only at three. By Theorem~\ref{thm:main}, the Clifford-orbit criterion nevertheless holds for every prime from five on, where the Clifford group is not a 3-design, so its validity does not rest on the 3-design property. At three it fails: the Strange orbit is flat throughout and yet magic, so any orbit average of a flatness measure vanishes on the Strange state while its stabilizer R\'enyi entropy does not. This is why the orbit-averaged flatness of qutrits cannot be proportional to the stabilizer R\'enyi entropy~\cite{Magni2025Quantum}. As for why three is singled out, the reason is parity. In every basis $J$ fixes one outcome and pairs the others as $\{b,-b\}$; only for $p=3$ is there a single pair, so only there does oddness alone force flatness. For $p\ge5$ the odd state $(|1\rangle-|{-1}\rangle)/\sqrt2$ has probabilities $2\sin^2(2\pi b/p)/p$, which already differ at $b=1$ and $b=2$.
 
 Theorems~\ref{thm:three} and~\ref{thm:info} use the canonical stabilizer MUB on the ternary block. We conjecture that Theorem~\ref{thm:three} holds for every ternary stabilizer MUB, with the same divisibility condition; this is true for up to three qutrits~\cite{SM}. Whether every ternary stabilizer MUB also reaches the ceiling of Theorem~\ref{thm:info} is an open question.
+
+\begin{acknowledgments}
+This work was supported by the National Natural Science Foundation of China (Grant Nos. 12575023 and 12647108) and the National Cryptography Science Foundation of China (Grant No. 2026NCSF02037).
+\end{acknowledgments}
 
 \bibliography{ref}
 
