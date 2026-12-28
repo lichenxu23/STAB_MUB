@@ -1,0 +1,54 @@
+% Replace lines 2628 through 2701 inclusive in the supplied manuscript,
+% from \paragraph{Separating the trace term.} through the first paragraph
+% of \paragraph{Conclusion.} Keep the next paragraph beginning
+% "Define the diagonal unitary" unchanged.
+\paragraph{Bounding the ternary digit sum.}
+For a nonnegative integer \(k\), let \(w(k)\) be the sum of
+its ternary digits, counting each \(2\) twice. Suppose some
+exponent of \(f\) has digit sum greater than two. Choose \(r\)
+maximizing \(w(r)\) among the exponents with \([X^r]f\ne0\).
+By the preceding restriction, \(r\) has only digits \(0,1\).
+Thus \(n\ge w(r)\ge3\), and doubling \(r\) gives
+\(0<2r\le q-1\) and \(w(2r)=2w(r)\).
+
+Set
+\[
+H(x)=v(x)^2=\frac{1-2z(x)+\overline{z(x)}}{\pi^2},
+\]
+where \(z(x)^3=1\). Then \(\widetilde H=f^2\).
+Since \(W_{\bar z}(C)=\overline{W_z(-C)}\) and conjugation
+preserves \(v_\pi\), the bounds for \(\mathbf1\) and \(z\)
+give \(\pi^{n-2}\mid W_H(C)\) for every \(C\in\mathcal C\).
+For \(j=q-1-2r\) we have \(\nu(j)=n-w(r)<n-2\).
+Equation~\eqref{sm:ternary-digit-test} therefore gives
+\([X^{2r}]f^2=0\).
+
+To compute this coefficient, reduce the ordinary polynomial
+square using \(X^q=X\) on \(K\). Only pairs of exponents
+\(s,t\) of \(f\) with \(s+t=2r\) or \(s+t=2r+q-1\) can
+contribute. Carries decrease the digit sum, so
+\(w(s+t)\le w(s)+w(t)\). In the second case,
+\[
+w(2r+q-1)=1+w(2r-1)\ge w(2r),
+\]
+since \(q=3^n\) and \(0\le 2r-1<q\). In either case,
+\[
+2w(r)\le w(s+t)\le w(s)+w(t)\le 2w(r).
+\]
+Thus \(w(s)=w(t)=w(r)>2\), so both exponents have only
+digits \(0,1\). Their sum has no carries and is at most \(q-1\).
+Hence \(s+t=2r\), which forces \(s=t=r\) digit by digit.
+This gives \([X^{2r}]f^2=([X^r]f)^2\ne0\), a contradiction.
+Every exponent of \(f\) therefore has digit sum at most two.
+
+\paragraph{Conclusion.}
+Thus \(f\) is a \(K\)-linear combination of \(1\), the Frobenius
+powers \(x^{3^i}\) with \(0\le i<n\), and the products
+\(x^{3^i}x^{3^j}\) with \(0\le i\le j<n\).
+Each Frobenius power is linear in the ternary coordinates of \(x\),
+so this polynomial has total degree at most two. Projection onto
+the first coordinate in the chosen field basis fixes every value
+of \(f\), since the first basis element is \(1\) and
+\(f(x)\in\mathbb F_3\). Applying this projection to the coefficients
+therefore represents \(f\) by a polynomial of total degree at most
+two over \(\mathbb F_3\).

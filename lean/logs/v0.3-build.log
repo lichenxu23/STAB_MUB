@@ -1,0 +1,32 @@
+ℹ [2401/2411] Built StabilizerFlatness.RankOne (1.6s)
+info: StabilizerFlatness/RankOne.lean:28:0: 'StabilizerFlatness.VanishingMinors.map' does not depend on any axioms
+info: StabilizerFlatness/RankOne.lean:29:0: 'StabilizerFlatness.VanishingMinors.factor' depends on axioms: [propext]
+ℹ [2402/2411] Built StabilizerFlatness.FourierTransport (1.8s)
+info: StabilizerFlatness/FourierTransport.lean:25:0: 'StabilizerFlatness.inverseFourier_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2403/2411] Built StabilizerFlatness.Purity (2.2s)
+info: StabilizerFlatness/Purity.lean:53:0: 'StabilizerFlatness.purity_product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Purity.lean:54:0: 'StabilizerFlatness.purity_product_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2404/2411] Built StabilizerFlatness.BornPolynomials (3.3s)
+info: StabilizerFlatness/BornPolynomials.lean:77:0: 'StabilizerFlatness.eval_spectrumPolynomial_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornPolynomials.lean:79:0: 'StabilizerFlatness.eval_fourierEntryPolynomial_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2405/2411] Built StabilizerFlatness.CyclotomicTransfer (4.7s)
+info: StabilizerFlatness/CyclotomicTransfer.lean:44:0: 'StabilizerFlatness.primitive_root_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/CyclotomicTransfer.lean:45:0: 'StabilizerFlatness.root_squaring_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2406/2411] Built StabilizerFlatness.ComputationalFourier (2.8s)
+info: StabilizerFlatness/ComputationalFourier.lean:90:0: 'StabilizerFlatness.sum_coordinateCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/ComputationalFourier.lean:92:0: 'StabilizerFlatness.coordinate_fourier_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2407/2411] Built StabilizerFlatness.CenteredKernel (5.7s)
+info: StabilizerFlatness/CenteredKernel.lean:135:0: 'StabilizerFlatness.centeredKernel_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/CenteredKernel.lean:137:0: 'StabilizerFlatness.centeredKernel_minors_of_rational_spectra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2408/2411] Built StabilizerFlatness.BornSpectrum (7.2s)
+info: StabilizerFlatness/BornSpectrum.lean:145:0: 'StabilizerFlatness.weightedPermutation_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornSpectrum.lean:146:0: 'StabilizerFlatness.centeredSpectrum_pureKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornSpectrum.lean:147:0: 'StabilizerFlatness.reshuffle_minors_of_rational_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornSpectrum.lean:149:0: 'StabilizerFlatness.reshuffle_factors_of_rational_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2409/2411] Built StabilizerFlatness.ReshuffleNorm (3.5s)
+info: StabilizerFlatness/ReshuffleNorm.lean:71:0: 'StabilizerFlatness.reshuffleEquiv' depends on axioms: [propext, Quot.sound]
+info: StabilizerFlatness/ReshuffleNorm.lean:72:0: 'StabilizerFlatness.reshuffle_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2410/2411] Built StabilizerFlatness (2.4s)
+Build completed successfully (2411 jobs).

@@ -1,0 +1,397 @@
+@StabilizerFlatness.Qutrit.qutrit_classification : ∀ {B : Type} (F : StabilizerFlatness.Qutrit.Family B)
+  [inst : Fintype B],
+  StabilizerFlatness.StabilizerBases.IsCompleteMUB F →
+    StabilizerFlatness.Qutrit.flatRays F =
+        StabilizerFlatness.Qutrit.stabilizerRays ∪ StabilizerFlatness.Qutrit.strangeRays ∧
+      Disjoint StabilizerFlatness.Qutrit.stabilizerRays StabilizerFlatness.Qutrit.strangeRays ∧
+        StabilizerFlatness.Qutrit.stabilizerRays.ncard = 12 ∧
+          StabilizerFlatness.Qutrit.strangeRays.ncard = 9 ∧
+            (StabilizerFlatness.Qutrit.flatRays F).ncard = 21 ∧
+              ∀ (u v : ZMod 3) (j : B),
+                (StabilizerFlatness.Binary.supportCount fun (i : StabilizerFlatness.Labels (Fin 1) 3) =>
+                    StabilizerFlatness.bornProbability (F.basis j i) (StabilizerFlatness.Qutrit.orbit u v)) =
+                  2
+'StabilizerFlatness.Qutrit.qutrit_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Qutrit.single_qutrit : ∀ {B : Type} [inst : Fintype B] (F : StabilizerFlatness.Qutrit.Family B),
+  StabilizerFlatness.StabilizerBases.IsCompleteMUB F →
+    ∀ (ψ : StabilizerFlatness.Qutrit.X → ℂ),
+      ∑ x : StabilizerFlatness.Qutrit.X, Complex.normSq (ψ x) = 1 →
+        ((∀ (j : B),
+            StabilizerFlatness.IsFlat fun (i : StabilizerFlatness.Labels (Fin 1) 3) =>
+              StabilizerFlatness.bornProbability (F.basis j i) ψ) ↔
+          StabilizerFlatness.IsStabilizerState ψ ∨
+            ∃ (u : ZMod 3) (v : ZMod 3), StabilizerFlatness.Qutrit.SameRay ψ (StabilizerFlatness.Qutrit.orbit u v))
+'StabilizerFlatness.Qutrit.single_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Qutrit.standard_single_qutrit : ∀ (φ : StabilizerFlatness.Qutrit.X → ℂ),
+  ∑ x : StabilizerFlatness.Qutrit.X, Complex.normSq (φ x) = 1 →
+    ((∀ (j : StabilizerFlatness.Qutrit.Slope),
+        StabilizerFlatness.IsFlat fun (i : StabilizerFlatness.Labels (Fin 1) 3) =>
+          StabilizerFlatness.bornProbability (StabilizerFlatness.Qutrit.four.basis j i) φ) ↔
+      StabilizerFlatness.IsStabilizerState φ ∨
+        ∃ (u : ZMod 3) (v : ZMod 3), StabilizerFlatness.Qutrit.SameRay φ (StabilizerFlatness.Qutrit.orbit u v))
+'StabilizerFlatness.Qutrit.standard_single_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Qutrit.flat_equiv : {B : Type} →
+  (F : StabilizerFlatness.Qutrit.Family B) →
+    [inst : Fintype B] →
+      StabilizerFlatness.StabilizerBases.IsCompleteMUB F →
+        StabilizerFlatness.Qutrit.Index B ≃ ↑(StabilizerFlatness.Qutrit.flatRays F)
+'StabilizerFlatness.Qutrit.flat_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.stabilizer_iff_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.match_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.qutrit_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.two_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.orbit_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.two_each_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.flat_magic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.support_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Mixed.mixed_rigidity : ∀ (A : StabilizerFlatness.Mixed.Setup),
+  StabilizerFlatness.Mixed.Allowed A →
+    ∀ (ψ : A.X → ℂ),
+      ∑ x : A.X, Complex.normSq (ψ x) = 1 →
+        (A.weyl.MatrixJoint ψ ↔
+          ∀ (j : A.B),
+            (StabilizerFlatness.IsFlat fun (i : A.X) => StabilizerFlatness.bornProbability (A.data.basis j i) ψ) ∧
+              (StabilizerFlatness.Binary.supportCount fun (i : A.X) =>
+                  StabilizerFlatness.bornProbability (A.data.basis j i) ψ) ∣
+                Fintype.card A.X)
+'StabilizerFlatness.Mixed.mixed_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Mixed.mixed_flatness : ∀ (A : StabilizerFlatness.Mixed.Setup),
+  StabilizerFlatness.Mixed.Allowed A →
+    ¬3 ∣ Fintype.card A.X →
+      ∀ (ψ : A.X → ℂ),
+        ∑ x : A.X, Complex.normSq (ψ x) = 1 →
+          (A.weyl.MatrixJoint ψ ↔
+            ∀ (j : A.B),
+              StabilizerFlatness.IsFlat fun (i : A.X) => StabilizerFlatness.bornProbability (A.data.basis j i) ψ)
+'StabilizerFlatness.Mixed.mixed_flatness' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Mixed.flatness_complete_iff : ∀ (A : StabilizerFlatness.Mixed.Setup),
+  StabilizerFlatness.Mixed.Allowed A →
+    ((∀ (ψ : A.X → ℂ),
+        ∑ x : A.X, Complex.normSq (ψ x) = 1 →
+          (A.weyl.MatrixJoint ψ ↔
+            ∀ (j : A.B),
+              StabilizerFlatness.IsFlat fun (i : A.X) => StabilizerFlatness.bornProbability (A.data.basis j i) ψ)) ↔
+      ¬3 ∣ Fintype.card A.X)
+'StabilizerFlatness.Mixed.flatness_complete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Mixed.mixed_strange : ∀ (A : StabilizerFlatness.Mixed.Setup),
+  StabilizerFlatness.Mixed.Allowed A →
+    3 ∣ Fintype.card A.X →
+      ∃ (ψ : A.X → ℂ),
+        ∑ x : A.X, Complex.normSq (ψ x) = 1 ∧
+          (∀ (j : A.B),
+              StabilizerFlatness.IsFlat fun (i : A.X) => StabilizerFlatness.bornProbability (A.data.basis j i) ψ) ∧
+            (∃ (j : A.B),
+                3 * StabilizerFlatness.Mixed.count A.data ψ j = 2 * Fintype.card A.X ∧
+                  ¬StabilizerFlatness.Mixed.count A.data ψ j ∣ Fintype.card A.X) ∧
+              ¬A.weyl.MatrixJoint ψ
+'StabilizerFlatness.Mixed.mixed_strange' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive StabilizerFlatness.Mixed.Allowed : StabilizerFlatness.Mixed.Setup → Prop
+number of parameters: 0
+constructors:
+StabilizerFlatness.Mixed.Allowed.other : ∀ {p n : ℕ} [inst : Fact (Nat.Prime p)] {B : Type} [inst_1 : Fintype B],
+  p ≠ 3 →
+    ∀ (hn : 1 ≤ n) (F : StabilizerFlatness.StabilizerBases p n B (StabilizerFlatness.primeRoot p))
+      (hF : F.IsCompleteMUB), StabilizerFlatness.Mixed.Allowed (StabilizerFlatness.Mixed.block hn F hF)
+StabilizerFlatness.Mixed.Allowed.three : ∀ {n : ℕ} {K : Type} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : Algebra (ZMod 3) K] (hn : 1 ≤ n) (e : StabilizerFlatness.Labels (Fin n) 3 ≃ₗ[ZMod 3] K),
+  StabilizerFlatness.Mixed.Allowed (StabilizerFlatness.Mixed.block hn (StabilizerFlatness.Ternary.fieldBases e) ⋯)
+StabilizerFlatness.Mixed.Allowed.product : ∀ {A D : StabilizerFlatness.Mixed.Setup},
+  StabilizerFlatness.Mixed.Allowed A →
+    StabilizerFlatness.Mixed.Allowed D →
+      (Fintype.card A.X).Coprime (Fintype.card D.X) →
+        StabilizerFlatness.Mixed.Allowed (StabilizerFlatness.Mixed.join A D)
+def StabilizerFlatness.Mixed.System.MatrixJoint : {X : Type} →
+  [Fintype X] → StabilizerFlatness.Mixed.System X → (X → ℂ) → Prop :=
+fun {X : Type} [Fintype X] (A : StabilizerFlatness.Mixed.System X) (f : X → ℂ) =>
+  ∃ (L : AddSubgroup A.V),
+    Nat.card ↥L = Fintype.card X ∧
+      (∀ v ∈ L, ∀ w ∈ L, A.matrix v * A.matrix w = A.matrix w * A.matrix v) ∧
+        ∀ v ∈ L, ∃ (c : ℂ), (A.matrix v).mulVec f = c • f
+'StabilizerFlatness.Mixed.joint_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Mixed.flat_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Mixed.partial_transpose_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Mixed.Allowed.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Mixed.System.Physical.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Prime.stabilizerState_iff_joint_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Ternary.ternary_rigidity : ∀ {K : Type} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : Algebra (ZMod 3) K] {n : ℕ},
+  1 ≤ n →
+    ∀ (e : StabilizerFlatness.Labels (Fin n) 3 ≃ₗ[ZMod 3] K) (ψ : StabilizerFlatness.Labels (Fin n) 3 → ℂ),
+      ∑ x : StabilizerFlatness.Labels (Fin n) 3, Complex.normSq (ψ x) = 1 →
+        (StabilizerFlatness.IsStabilizerState ψ ↔
+          ∀ (j : Option K),
+            (StabilizerFlatness.IsFlat fun (i : StabilizerFlatness.Labels (Fin n) 3) =>
+                StabilizerFlatness.bornProbability ((StabilizerFlatness.Ternary.fieldBases e).basis j i) ψ) ∧
+              (StabilizerFlatness.Binary.supportCount fun (i : StabilizerFlatness.Labels (Fin n) 3) =>
+                  StabilizerFlatness.bornProbability ((StabilizerFlatness.Ternary.fieldBases e).basis j i) ψ) ∣
+                3 ^ n)
+'StabilizerFlatness.Ternary.ternary_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Ternary.standard_ternary_rigidity : ∀ {n : ℕ} (hn : 1 ≤ n)
+  (ψ : StabilizerFlatness.Labels (Fin n) 3 → ℂ),
+  ∑ x : StabilizerFlatness.Labels (Fin n) 3, Complex.normSq (ψ x) = 1 →
+    (StabilizerFlatness.IsStabilizerState ψ ↔
+      StabilizerFlatness.Ternary.Tests
+        (StabilizerFlatness.Ternary.fieldBases (StabilizerFlatness.Ternary.standardEquiv n hn)) ψ)
+'StabilizerFlatness.Ternary.standard_ternary_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.field_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.relative_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Ternary.measured_threshold : ∀ {K : Type} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : Algebra (ZMod 3) K] (T : K →ₗ[ZMod 3] ZMod 3),
+  T ≠ 0 →
+    ∀ {n : ℕ} {ψ : K → ℂ},
+      Fintype.card K = 3 ^ n →
+        StabilizerFlatness.Ternary.Good T ψ →
+          StabilizerFlatness.Ternary.Full ψ →
+            ∀ {z : K → StabilizerFlatness.Ternary.E},
+              (∀ (x : K), ψ x = ψ 0 * StabilizerFlatness.Ternary.emb (z x)) →
+                ∀ (a b : K) {m : ℕ},
+                  m ≤ n →
+                    (StabilizerFlatness.Binary.supportCount fun (t : K) =>
+                          Complex.normSq (StabilizerFlatness.Ternary.decode T (-a) ψ t)) =
+                        3 ^ m →
+                      StabilizerFlatness.Ternary.W T z a b ≠ 0 →
+                        ∀ (r : ℕ),
+                          StabilizerFlatness.Ternary.π₃ ^ r ∣ StabilizerFlatness.Ternary.W T z a b ↔ r ≤ 2 * n - m
+'StabilizerFlatness.Ternary.measured_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.measured_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.measured_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.full_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.decode_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Ternary.strange_qutrit : have ψ := fun (x : StabilizerFlatness.Labels (Fin 1) 3) =>
+  StabilizerFlatness.Ternary.strange (x 0);
+have F :=
+  StabilizerFlatness.Ternary.standardBases (Algebra.trace (ZMod 3) (ZMod 3)) ⋯ StabilizerFlatness.Ternary.strangeCoord;
+F.IsCompleteMUB ∧
+  ∑ x : StabilizerFlatness.Labels (Fin 1) 3, Complex.normSq (ψ x) = 1 ∧
+    (∀ (j : Option (ZMod 3)),
+        have P := fun (i : StabilizerFlatness.Labels (Fin 1) 3) => StabilizerFlatness.bornProbability (F.basis j i) ψ;
+        StabilizerFlatness.IsFlat P ∧
+          StabilizerFlatness.Binary.supportCount P = 2 ∧ ¬StabilizerFlatness.Binary.supportCount P ∣ 3 ^ 1) ∧
+      ¬StabilizerFlatness.Ternary.Tests F ψ ∧ ¬StabilizerFlatness.IsStabilizerState ψ
+'StabilizerFlatness.Ternary.strange_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.strangeBlock_finite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Ternary.strangeBlock_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.proposition_S2_12 : ∀ {n : ℕ} {B : Type u_1} [inst : Fintype B],
+  1 ≤ n →
+    ∀ (F : StabilizerFlatness.StabilizerBases 2 n B (StabilizerFlatness.primeRoot 2)),
+      F.IsCompleteMUB →
+        ∀ (ψ : StabilizerFlatness.Binary.Bits n → ℂ),
+          ∑ x : StabilizerFlatness.Binary.Bits n, Complex.normSq (ψ x) = 1 →
+            (StabilizerFlatness.IsStabilizerState ψ ↔
+              ∀ (j : B),
+                StabilizerFlatness.IsFlat fun (i : StabilizerFlatness.Labels (Fin n) 2) =>
+                  StabilizerFlatness.bornProbability (F.basis j i) ψ)
+'StabilizerFlatness.Binary.proposition_S2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.proposition_S2_12_of_spread : ∀ {n : ℕ} {B : Type u_1} [Fintype B],
+  1 ≤ n →
+    ∀ (F : StabilizerFlatness.StabilizerBases 2 n B (StabilizerFlatness.primeRoot 2)),
+      F.IsSpread →
+        ∀ (ψ : StabilizerFlatness.Binary.Bits n → ℂ),
+          ∑ x : StabilizerFlatness.Binary.Bits n, Complex.normSq (ψ x) = 1 →
+            (StabilizerFlatness.IsStabilizerState ψ ↔
+              ∀ (j : B),
+                StabilizerFlatness.IsFlat fun (i : StabilizerFlatness.Labels (Fin n) 2) =>
+                  StabilizerFlatness.bornProbability (F.basis j i) ψ)
+'StabilizerFlatness.Binary.proposition_S2_12_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.binary_complete_iff_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.binary_flat_of_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.exists_vertical_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.vertical_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.decoded_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.shear_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.decG_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.lemma_S2_2 : ∀ {n : ℕ} (L : Submodule (ZMod 2) (StabilizerFlatness.PhaseSpace (Fin n) 2)),
+  StabilizerFlatness.Lagrangian L →
+    ∀ (b : StabilizerFlatness.Binary.Bits n → StabilizerFlatness.Binary.Bits n → ℂ),
+      (∀ (i j : StabilizerFlatness.Binary.Bits n),
+          ∑ x : StabilizerFlatness.Binary.Bits n, (starRingEnd ℂ) (b i x) * b j x = if i = j then 1 else 0) →
+        (∀ (i : StabilizerFlatness.Binary.Bits n),
+            ∀ v ∈ L, ∃ (c : ℂ), StabilizerFlatness.EigenAt (StabilizerFlatness.primeRoot 2) 0 (b i) v c) →
+          ∃ (us : List (StabilizerFlatness.Binary.GateLattice.Gate n)) (vs :
+            List (StabilizerFlatness.Binary.GateLattice.Gate n)) (e : Equiv.Perm (StabilizerFlatness.Binary.Bits n)),
+            StabilizerFlatness.Binary.Decodes b us e ∧
+              (∀ (ψ : StabilizerFlatness.Binary.Bits n → ℂ),
+                  StabilizerFlatness.Binary.GateLattice.run vs (StabilizerFlatness.Binary.GateLattice.run us ψ) = ψ) ∧
+                (∀ (ψ : StabilizerFlatness.Binary.Bits n → ℂ),
+                    StabilizerFlatness.Binary.GateLattice.run us (StabilizerFlatness.Binary.GateLattice.run vs ψ) = ψ) ∧
+                  ∀ ws ∈ [us, vs],
+                    ∀ (x y : StabilizerFlatness.Binary.Bits n),
+                      ∃ (a : StabilizerFlatness.Binary.G),
+                        2 ^ n *
+                            StabilizerFlatness.Binary.GateLattice.run ws
+                              (fun (t : StabilizerFlatness.Binary.Bits n) => if y = t then 1 else 0) x =
+                          GaussianInt.toComplex a
+'StabilizerFlatness.Binary.lemma_S2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.Decodes.on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.GateLattice.gate_word_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.GateLattice.run_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.complex_pairing_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.decG_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.lemma_S2_8_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.lemma_S2_9 : ∀ {n : ℕ},
+  ∀ w ∈ StabilizerFlatness.Binary.lattice n,
+    ∀ (Q : ℕ),
+      Odd Q →
+        (∀ (x : StabilizerFlatness.Binary.Bits n), star (w x) * w x = ↑Q) →
+          ∃ (us : List (StabilizerFlatness.Binary.GateLattice.Gate n)) (d :
+            StabilizerFlatness.Binary.Bits n → StabilizerFlatness.Binary.G),
+            (∀ u ∈ us, StabilizerFlatness.Binary.GateLattice.phaseGate u) ∧
+              (∀ (ψ : StabilizerFlatness.Binary.Bits n → ℂ) (x : StabilizerFlatness.Binary.Bits n),
+                  StabilizerFlatness.Binary.GateLattice.run us ψ x = GaussianInt.toComplex (d x) * ψ x) ∧
+                (∀ (x : StabilizerFlatness.Binary.Bits n), IsUnit (d x)) ∧
+                  d * w ∈ StabilizerFlatness.Binary.lattice n ∧
+                    (∀ (x : StabilizerFlatness.Binary.Bits n), 4 ∣ d x * w x - w 0) ∧
+                      ∃ (b : StabilizerFlatness.Binary.G), 4 ∣ b * w 0 - 1
+'StabilizerFlatness.Binary.lemma_S2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.real_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.lemma_S2_10 : ∀ {n : ℕ} (M : StabilizerFlatness.Binary.BinMat n),
+  (∀ (j k : Fin n), M j k = M k j) →
+    ∀ {z : StabilizerFlatness.Binary.Bits n → StabilizerFlatness.Binary.G},
+      z ∈ StabilizerFlatness.Binary.lattice n →
+        StabilizerFlatness.Binary.residue (z 0) = 1 →
+          (∀ (x : StabilizerFlatness.Binary.Bits n), 4 ∣ z x - z 0) →
+            StabilizerFlatness.Binary.residue (StabilizerFlatness.Binary.decG M z 0) = 1 →
+              (∀ (x : StabilizerFlatness.Binary.Bits n),
+                  star (StabilizerFlatness.Binary.decG M z x) * StabilizerFlatness.Binary.decG M z x =
+                    star (StabilizerFlatness.Binary.decG M z 0) * StabilizerFlatness.Binary.decG M z 0) →
+                ∃ (N : StabilizerFlatness.Binary.BinMat n) (t : StabilizerFlatness.Binary.Bits n) (us :
+                  List (StabilizerFlatness.Binary.GateLattice.Gate n)),
+                  (∀ (j k : Fin n), N j k = N k j) ∧
+                    us = StabilizerFlatness.Binary.GateLattice.decoderWord M N t ∧
+                      (∀ (x : StabilizerFlatness.Binary.Bits n),
+                          4 ∣
+                            StabilizerFlatness.Binary.decG M z x -
+                              StabilizerFlatness.Binary.graph N t x * StabilizerFlatness.Binary.decG M z 0) ∧
+                        (∀ (ψ : StabilizerFlatness.Binary.Bits n → ℂ) (y : StabilizerFlatness.Binary.Bits n),
+                            StabilizerFlatness.Binary.GateLattice.run us ψ y =
+                              StabilizerFlatness.Binary.GateLattice.decoderPhase n *
+                                ∑ x : StabilizerFlatness.Binary.Bits n,
+                                  StabilizerFlatness.Binary.correctedDecoder M N t y x * ψ x) ∧
+                          ∀ (a : StabilizerFlatness.Binary.Bits n),
+                            ∃ (e : StabilizerFlatness.Binary.Bits n ≃ StabilizerFlatness.Binary.Bits n) (σ :
+                              StabilizerFlatness.Binary.Bits n → ℂ),
+                              (∀ (y : StabilizerFlatness.Binary.Bits n), σ y = 1 ∨ σ y = -1) ∧
+                                ∀ (y j : StabilizerFlatness.Binary.Bits n),
+                                  ∑ x : StabilizerFlatness.Binary.Bits n,
+                                      StabilizerFlatness.Binary.GateLattice.run us
+                                          (StabilizerFlatness.Binary.GateLattice.inputKet (x + a)) y *
+                                        (starRingEnd ℂ)
+                                          (StabilizerFlatness.Binary.GateLattice.run us
+                                            (StabilizerFlatness.Binary.GateLattice.inputKet x) j) =
+                                    if e y = j then σ y else 0
+'StabilizerFlatness.Binary.lemma_S2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.translation_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.lemma_S2_11 : ∀ {n : ℕ} {B : Type u_1} [Fintype B],
+  1 ≤ n →
+    ∀ (F : StabilizerFlatness.Binary.DecodedSpread n B)
+      {z : StabilizerFlatness.Binary.Bits n → StabilizerFlatness.Binary.G},
+      z ∈ StabilizerFlatness.Binary.lattice n →
+        StabilizerFlatness.Binary.residue (z 0) = 1 →
+          (∀ (x : StabilizerFlatness.Binary.Bits n), 4 ∣ z x - z 0) →
+            ∀ (k : B → ℕ),
+              (∀ (j : B), 0 < k j) →
+                (∀ (j : B) (y : StabilizerFlatness.Binary.Bits n),
+                    StabilizerFlatness.Binary.decG (F.matrix j) z y ≠ 0 →
+                      ↑(k j) *
+                          (star (StabilizerFlatness.Binary.decG (F.matrix j) z y) *
+                            StabilizerFlatness.Binary.decG (F.matrix j) z y) =
+                        2 ^ n * (star (z 0) * z 0)) →
+                  (∀ (a : StabilizerFlatness.Binary.Bits n),
+                      ∃ v ∈ StabilizerFlatness.Binary.lattice n,
+                        ∀ (x : StabilizerFlatness.Binary.Bits n),
+                          z x - z (x + a) = StabilizerFlatness.Binary.η ^ 2 * v x) ∧
+                    ∃ v ∈ StabilizerFlatness.Binary.lattice n,
+                      ∀ (x : StabilizerFlatness.Binary.Bits n), z x - 1 = StabilizerFlatness.Binary.η * v x
+'StabilizerFlatness.Binary.lemma_S2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.support_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.collision_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.canonical_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.decoded_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.flatness_iff_stabilizer : ∀ {p n : ℕ} [inst : Fact (Nat.Prime p)] {B : Type u_1}
+  [inst_1 : Fintype B],
+  5 ≤ p →
+    1 ≤ n →
+      ∀ (F : StabilizerFlatness.StabilizerBases p n B (StabilizerFlatness.primeRoot p)),
+        F.IsCompleteMUB →
+          ∀ (ψ : StabilizerFlatness.Labels (Fin n) p → ℂ),
+            ∑ x : StabilizerFlatness.Labels (Fin n) p, Complex.normSq (ψ x) = 1 →
+              ((∀ (j : B),
+                  StabilizerFlatness.IsFlat fun (i : StabilizerFlatness.Labels (Fin n) p) =>
+                    StabilizerFlatness.bornProbability (F.basis j i) ψ) ↔
+                StabilizerFlatness.IsStabilizerState ψ)
+'StabilizerFlatness.flatness_iff_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.flatness_iff_stabilizer_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.lemma_S2_7 : ∀ {n : ℕ} {B : Type u_1},
+  1 ≤ n →
+    ∀ (L : B → Submodule (ZMod 2) (StabilizerFlatness.PhaseSpace (Fin n) 2))
+      (hl : ∀ (j : B), StabilizerFlatness.Lagrangian (L j))
+      (hs : ∀ (v : StabilizerFlatness.PhaseSpace (Fin n) 2), v ≠ 0 → ∃! j : B, v ∈ L j) (j₀ : B)
+      (h0 : ∀ (h z : StabilizerFlatness.Labels (Fin n) 2), (h, z) ∈ L j₀ ↔ h = 0),
+      Submodule.span StabilizerFlatness.Binary.G
+          (Set.range (StabilizerFlatness.Binary.decode L hl hs j₀ h0).generators) =
+        StabilizerFlatness.Binary.lattice n
+'StabilizerFlatness.Binary.lemma_S2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.DecodedSpread.selected_reduction : ∀ {n : ℕ} {B : Type u_1}
+  (F : StabilizerFlatness.Binary.DecodedSpread n B) [inst : DecidableEq B],
+  1 ≤ n →
+    ∀ (y : B → StabilizerFlatness.Binary.Bits n),
+      (StabilizerFlatness.Binary.pairMatrix (F.selected y)).map ⇑StabilizerFlatness.Binary.residue =
+        1 + StabilizerFlatness.Binary.allOnes B
+'StabilizerFlatness.Binary.DecodedSpread.selected_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.DecodedSpread.selected_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.DecodedSpread.selected_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@StabilizerFlatness.Binary.DecodedSpread.selected_span_mod_eta : ∀ {n : ℕ} {B : Type u_1}
+  (F : StabilizerFlatness.Binary.DecodedSpread n B) [Fintype B],
+  1 ≤ n →
+    ∀ (y : B → StabilizerFlatness.Binary.Bits n),
+      StabilizerFlatness.Binary.lattice n =
+        Submodule.span StabilizerFlatness.Binary.G (Set.range (F.selected y)) ⊔
+          StabilizerFlatness.Binary.η • StabilizerFlatness.Binary.lattice n
+'StabilizerFlatness.Binary.DecodedSpread.selected_span_mod_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@StabilizerFlatness.Binary.lift_all_powers : ∀ {n : ℕ}
+  {H : Submodule StabilizerFlatness.Binary.G (StabilizerFlatness.Binary.Bits n → StabilizerFlatness.Binary.G)},
+  StabilizerFlatness.Binary.lattice n = H ⊔ StabilizerFlatness.Binary.η • StabilizerFlatness.Binary.lattice n →
+    ∀ (m : ℕ),
+      StabilizerFlatness.Binary.lattice n = H ⊔ StabilizerFlatness.Binary.η ^ m • StabilizerFlatness.Binary.lattice n
+'StabilizerFlatness.Binary.lift_all_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.lift_from_one_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.Binary.DecodedSpread.sparse_generation : ∀ {n : ℕ} {B : Type u_1} [inst : Fintype B]
+  [inst_1 : DecidableEq B] (F : StabilizerFlatness.Binary.DecodedSpread n B),
+  1 ≤ n →
+    ∀ (j₀ : B) (y : B → StabilizerFlatness.Binary.Bits n),
+      (StabilizerFlatness.Binary.chosenIndices j₀ y).card = 2 * 2 ^ n - 1 ∧
+        Submodule.span StabilizerFlatness.Binary.G (F.generators '' ↑(StabilizerFlatness.Binary.chosenIndices j₀ y)) =
+          StabilizerFlatness.Binary.lattice n
+'StabilizerFlatness.Binary.DecodedSpread.sparse_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.proposition_S2_13 : ∀ {p n : ℕ} [inst : Fact (Nat.Prime p)] {B : Type u_1} [inst_1 : Fintype B],
+  5 ≤ p →
+    1 ≤ n →
+      ∀ (F : StabilizerFlatness.StabilizerBases p n B (StabilizerFlatness.primeRoot p)),
+        F.IsCompleteMUB →
+          ∀ (ψ : StabilizerFlatness.Labels (Fin n) p → ℂ),
+            ∑ x : StabilizerFlatness.Labels (Fin n) p, Complex.normSq (ψ x) = 1 →
+              (StabilizerFlatness.IsStabilizerState ψ ↔
+                ∀ (j : B) (i : StabilizerFlatness.Labels (Fin n) p),
+                  ∃ (q : ℚ), ↑q = StabilizerFlatness.bornProbability (F.basis j i) ψ)
+'StabilizerFlatness.proposition_S2_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StabilizerFlatness.proposition_S2_13_of_spread : ∀ {p n : ℕ} [inst : Fact (Nat.Prime p)] {B : Type u_1},
+  5 ≤ p →
+    1 ≤ n →
+      ∀ (F : StabilizerFlatness.StabilizerBases p n B (StabilizerFlatness.primeRoot p)),
+        F.IsSpread →
+          ∀ (ψ : StabilizerFlatness.Labels (Fin n) p → ℂ),
+            ∑ x : StabilizerFlatness.Labels (Fin n) p, Complex.normSq (ψ x) = 1 →
+              (StabilizerFlatness.IsStabilizerState ψ ↔
+                ∀ (j : B) (i : StabilizerFlatness.Labels (Fin n) p),
+                  ∃ (q : ℚ), ↑q = StabilizerFlatness.bornProbability (F.basis j i) ψ)
+'StabilizerFlatness.proposition_S2_13_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.rational_iff_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.StabilizerBases.complete_iff_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.StabilizerBases.toCover_preserves_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.stabilizerState_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 1962 declarations in 147 project modules. Axioms [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,309 @@
+ℹ [776/817] Replayed StabilizerFlatness.FourierTransport
+info: StabilizerFlatness/FourierTransport.lean:25:0: 'StabilizerFlatness.inverseFourier_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [785/817] Replayed StabilizerFlatness.RankOne
+info: StabilizerFlatness/RankOne.lean:28:0: 'StabilizerFlatness.VanishingMinors.map' does not depend on any axioms
+info: StabilizerFlatness/RankOne.lean:29:0: 'StabilizerFlatness.VanishingMinors.factor' depends on axioms: [propext]
+ℹ [2403/2498] Replayed StabilizerFlatness.CyclotomicTransfer
+info: StabilizerFlatness/CyclotomicTransfer.lean:44:0: 'StabilizerFlatness.primitive_root_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/CyclotomicTransfer.lean:45:0: 'StabilizerFlatness.root_squaring_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2404/2498] Replayed StabilizerFlatness.BornPolynomials
+info: StabilizerFlatness/BornPolynomials.lean:77:0: 'StabilizerFlatness.eval_spectrumPolynomial_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornPolynomials.lean:79:0: 'StabilizerFlatness.eval_fourierEntryPolynomial_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2405/2498] Replayed StabilizerFlatness.ComputationalFourier
+info: StabilizerFlatness/ComputationalFourier.lean:90:0: 'StabilizerFlatness.sum_coordinateCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/ComputationalFourier.lean:92:0: 'StabilizerFlatness.coordinate_fourier_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2406/2498] Replayed StabilizerFlatness.CenteredKernel
+info: StabilizerFlatness/CenteredKernel.lean:135:0: 'StabilizerFlatness.centeredKernel_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/CenteredKernel.lean:137:0: 'StabilizerFlatness.centeredKernel_minors_of_rational_spectra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2407/2498] Replayed StabilizerFlatness.BornSpectrum
+info: StabilizerFlatness/BornSpectrum.lean:145:0: 'StabilizerFlatness.weightedPermutation_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornSpectrum.lean:146:0: 'StabilizerFlatness.centeredSpectrum_pureKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornSpectrum.lean:147:0: 'StabilizerFlatness.reshuffle_minors_of_rational_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BornSpectrum.lean:149:0: 'StabilizerFlatness.reshuffle_factors_of_rational_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2408/2498] Replayed StabilizerFlatness.ReshuffleNorm
+info: StabilizerFlatness/ReshuffleNorm.lean:71:0: 'StabilizerFlatness.reshuffleEquiv' depends on axioms: [propext, Quot.sound]
+info: StabilizerFlatness/ReshuffleNorm.lean:72:0: 'StabilizerFlatness.reshuffle_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2410/2498] Replayed StabilizerFlatness.Purity
+info: StabilizerFlatness/Purity.lean:53:0: 'StabilizerFlatness.purity_product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Purity.lean:54:0: 'StabilizerFlatness.purity_product_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2411/2498] Replayed StabilizerFlatness.Bound
+info: StabilizerFlatness/Bound.lean:101:0: 'StabilizerFlatness.expectation_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Bound.lean:102:0: 'StabilizerFlatness.expectation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Bound.lean:103:0: 'StabilizerFlatness.eigen_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2412/2498] Replayed StabilizerFlatness.Orbit
+info: StabilizerFlatness/Orbit.lean:94:0: 'StabilizerFlatness.displace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Orbit.lean:95:0: 'StabilizerFlatness.displace_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Orbit.lean:96:0: 'StabilizerFlatness.displace_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Orbit.lean:97:0: 'StabilizerFlatness.displace_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2413/2498] Replayed StabilizerFlatness.Basis
+info: StabilizerFlatness/Basis.lean:39:0: 'StabilizerFlatness.basis_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Basis.lean:40:0: 'StabilizerFlatness.basis_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2414/2498] Replayed StabilizerFlatness.Convention
+info: StabilizerFlatness/Convention.lean:45:0: 'StabilizerFlatness.eigen_exists_centered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Convention.lean:46:0: 'StabilizerFlatness.isStabilizer_centered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2415/2498] Replayed StabilizerFlatness.Parseval
+info: StabilizerFlatness/Parseval.lean:104:0: 'StabilizerFlatness.centered_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Parseval.lean:105:0: 'StabilizerFlatness.centered_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2416/2498] Replayed StabilizerFlatness.EigenAlgebra
+info: StabilizerFlatness/EigenAlgebra.lean:90:0: 'StabilizerFlatness.eigen_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/EigenAlgebra.lean:91:0: 'StabilizerFlatness.eigen_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/EigenAlgebra.lean:92:0: 'StabilizerFlatness.eigen_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/EigenAlgebra.lean:93:0: 'StabilizerFlatness.eigen_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2417/2498] Replayed StabilizerFlatness.Exponent
+info: StabilizerFlatness/Exponent.lean:54:0: 'StabilizerFlatness.eigen_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2418/2498] Replayed StabilizerFlatness.Structure
+info: StabilizerFlatness/Structure.lean:110:0: 'StabilizerFlatness.stabilizer_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Structure.lean:111:0: 'StabilizerFlatness.stabilizer_of_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2423/2498] Replayed StabilizerFlatness.Overlap
+info: StabilizerFlatness/Overlap.lean:130:0: 'StabilizerFlatness.overlap_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Overlap.lean:131:0: 'StabilizerFlatness.overlap_iff_trivial_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Overlap.lean:132:0: 'StabilizerFlatness.stabilizer_overlap_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Overlap.lean:133:0: 'StabilizerFlatness.stabilizer_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2424/2498] Replayed StabilizerFlatness.Lagrangian
+info: StabilizerFlatness/Lagrangian.lean:42:0: 'StabilizerFlatness.lagrangian_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Lagrangian.lean:43:0: 'StabilizerFlatness.isStabilizer_iff_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2425/2498] Replayed StabilizerFlatness.SpreadCount
+info: StabilizerFlatness/SpreadCount.lean:59:0: 'StabilizerFlatness.spread_iff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2426/2498] Replayed StabilizerFlatness.MUB
+info: StabilizerFlatness/MUB.lean:143:0: 'StabilizerFlatness.StabilizerBases.complete_iff_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/MUB.lean:144:0: 'StabilizerFlatness.StabilizerBases.toCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/MUB.lean:145:0: 'StabilizerFlatness.StabilizerBases.toCover_preserves_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2427/2498] Replayed StabilizerFlatness.Transport
+info: StabilizerFlatness/Transport.lean:177:0: 'StabilizerFlatness.transport_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Transport.lean:178:0: 'StabilizerFlatness.transport_two_arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Transport.lean:179:0: 'StabilizerFlatness.transport_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2428/2498] Replayed StabilizerFlatness.Rigidity
+info: StabilizerFlatness/Rigidity.lean:69:0: 'StabilizerFlatness.binary_of_reshuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Rigidity.lean:70:0: 'StabilizerFlatness.stabilizer_of_rational_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2429/2498] Replayed StabilizerFlatness.Rationality
+info: StabilizerFlatness/Rationality.lean:58:0: 'StabilizerFlatness.rational_of_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Rationality.lean:59:0: 'StabilizerFlatness.rational_iff_stabilizer_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Rationality.lean:60:0: 'StabilizerFlatness.rational_iff_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2430/2498] Replayed StabilizerFlatness.Reps
+info: StabilizerFlatness/Reps.lean:35:0: 'StabilizerFlatness.exists_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2431/2498] Replayed StabilizerFlatness.PropositionS213
+info: StabilizerFlatness/PropositionS213.lean:80:0: 'StabilizerFlatness.stabilizerState_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/PropositionS213.lean:81:0: 'StabilizerFlatness.proposition_S2_13_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/PropositionS213.lean:82:0: 'StabilizerFlatness.proposition_S2_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2432/2498] Replayed StabilizerFlatness.Flatness
+info: StabilizerFlatness/Flatness.lean:102:0: 'StabilizerFlatness.IsFlat.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Flatness.lean:103:0: 'StabilizerFlatness.sum_bornProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Flatness.lean:104:0: 'StabilizerFlatness.flatness_of_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Flatness.lean:105:0: 'StabilizerFlatness.flatness_iff_stabilizer_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Flatness.lean:106:0: 'StabilizerFlatness.flatness_iff_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2436/2498] Replayed StabilizerFlatness.GraphSpread
+info: StabilizerFlatness/GraphSpread.lean:93:0: 'StabilizerFlatness.Binary.DecodedSpread.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphSpread.lean:94:0: 'StabilizerFlatness.Binary.DecodedSpread.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphSpread.lean:95:0: 'StabilizerFlatness.Binary.DecodedSpread.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphSpread.lean:96:0: 'StabilizerFlatness.Binary.DecodedSpread.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2437/2498] Replayed StabilizerFlatness.Decode
+info: StabilizerFlatness/Decode.lean:61:0: 'StabilizerFlatness.Binary.spread_iff_nonvertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Decode.lean:62:0: 'StabilizerFlatness.Binary.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Decode.lean:63:0: 'StabilizerFlatness.Binary.decode_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2438/2498] Replayed StabilizerFlatness.Walsh
+info: StabilizerFlatness/Walsh.lean:125:0: 'StabilizerFlatness.Binary.walsh_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Walsh.lean:126:0: 'StabilizerFlatness.Binary.chirp_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Walsh.lean:127:0: 'StabilizerFlatness.Binary.graph_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Walsh.lean:128:0: 'StabilizerFlatness.Binary.graph_fourier_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2439/2498] Replayed StabilizerFlatness.Polarization
+info: StabilizerFlatness/Polarization.lean:89:0: 'StabilizerFlatness.Binary.chirp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Polarization.lean:90:0: 'StabilizerFlatness.Binary.graph_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2440/2498] Replayed StabilizerFlatness.GraphOverlap
+info: StabilizerFlatness/GraphOverlap.lean:61:0: 'StabilizerFlatness.Binary.graph_point_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphOverlap.lean:62:0: 'StabilizerFlatness.Binary.graph_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2441/2498] Replayed StabilizerFlatness.GraphEigen
+info: StabilizerFlatness/GraphEigen.lean:79:0: 'StabilizerFlatness.Binary.graph_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphEigen.lean:80:0: 'StabilizerFlatness.Binary.DecodedSpread.graph_eigen_on_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: StabilizerFlatness/GraphEigen.lean:81:0: 'StabilizerFlatness.Binary.normalizedGraph_orthonormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphEigen.lean:82:0: 'StabilizerFlatness.Binary.DecodedSpread.normalizedGraph_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2442/2498] Replayed StabilizerFlatness.GaussianResidue
+info: StabilizerFlatness/GaussianResidue.lean:64:0: 'StabilizerFlatness.Binary.residue_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GaussianResidue.lean:65:0: 'StabilizerFlatness.Binary.residue_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GaussianResidue.lean:66:0: 'StabilizerFlatness.Binary.norm_one_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GaussianResidue.lean:67:0: 'StabilizerFlatness.Binary.diag_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GaussianResidue.lean:68:0: 'StabilizerFlatness.Binary.offdiag_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2443/2498] Replayed StabilizerFlatness.PairingIntegral
+info: StabilizerFlatness/PairingIntegral.lean:67:0: 'StabilizerFlatness.Binary.pairing_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2444/2498] Replayed StabilizerFlatness.PairMatrix
+info: StabilizerFlatness/PairMatrix.lean:106:0: 'StabilizerFlatness.Binary.reduce_pairMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/PairMatrix.lean:107:0: 'StabilizerFlatness.Binary.identity_add_allOnes_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/PairMatrix.lean:108:0: 'StabilizerFlatness.Binary.independent_mod_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2445/2498] Replayed StabilizerFlatness.Lattice
+info: StabilizerFlatness/Lattice.lean:214:0: 'StabilizerFlatness.Binary.lattice_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Lattice.lean:215:0: 'StabilizerFlatness.Binary.lattice_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Lattice.lean:216:0: 'StabilizerFlatness.Binary.lattice_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Lattice.lean:217:0: 'StabilizerFlatness.Binary.graph_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2446/2498] Replayed StabilizerFlatness.ModularSpan
+info: StabilizerFlatness/ModularSpan.lean:103:0: 'StabilizerFlatness.Binary.coefficient_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/ModularSpan.lean:104:0: 'StabilizerFlatness.Binary.lift_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/ModularSpan.lean:105:0: 'StabilizerFlatness.Binary.span_mod_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2447/2498] Replayed StabilizerFlatness.Lifting
+info: StabilizerFlatness/Lifting.lean:62:0: 'StabilizerFlatness.Binary.lift_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Lifting.lean:63:0: 'StabilizerFlatness.Binary.lift_all_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Lifting.lean:64:0: 'StabilizerFlatness.Binary.graph_absorbs_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Lifting.lean:65:0: 'StabilizerFlatness.Binary.lift_from_one_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2448/2498] Replayed StabilizerFlatness.MonomialBasis
+info: StabilizerFlatness/MonomialBasis.lean:133:0: 'StabilizerFlatness.Binary.monomial_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/MonomialBasis.lean:134:0: 'StabilizerFlatness.Binary.monomial_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/MonomialBasis.lean:135:0: 'StabilizerFlatness.Binary.lattice_iff_coeff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2449/2498] Replayed StabilizerFlatness.LemmaS27
+info: StabilizerFlatness/LemmaS27.lean:117:0: 'StabilizerFlatness.Binary.DecodedSpread.selected_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/LemmaS27.lean:118:0: 'StabilizerFlatness.Binary.DecodedSpread.selected_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/LemmaS27.lean:119:0: 'StabilizerFlatness.Binary.DecodedSpread.selected_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: StabilizerFlatness/LemmaS27.lean:120:0: 'StabilizerFlatness.Binary.DecodedSpread.selected_span_mod_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: StabilizerFlatness/LemmaS27.lean:121:0: 'StabilizerFlatness.Binary.DecodedSpread.one_basis_and_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: StabilizerFlatness/LemmaS27.lean:122:0: 'StabilizerFlatness.Binary.lemma_S2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2450/2498] Replayed StabilizerFlatness.SparseGeneration
+info: StabilizerFlatness/SparseGeneration.lean:53:0: 'StabilizerFlatness.Binary.DecodedSpread.sparse_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2452/2498] Replayed StabilizerFlatness.BinaryLiftReconstruction
+info: StabilizerFlatness/BinaryLiftReconstruction.lean:115:0: 'StabilizerFlatness.Binary.graph_reconstruct_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BinaryLiftReconstruction.lean:116:0: 'StabilizerFlatness.Binary.graph_reconstruct_offdiag_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2453/2498] Replayed StabilizerFlatness.BinaryLiftCoordinates
+info: StabilizerFlatness/BinaryLiftCoordinates.lean:116:0: 'StabilizerFlatness.Binary.lift_eta_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2454/2498] Replayed StabilizerFlatness.BinaryLiftFinal
+info: StabilizerFlatness/BinaryLiftFinal.lean:80:0: 'StabilizerFlatness.Binary.canonical_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2455/2498] Replayed StabilizerFlatness.PairCriterion
+info: StabilizerFlatness/PairCriterion.lean:97:0: 'StabilizerFlatness.Binary.pairing_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/PairCriterion.lean:98:0: 'StabilizerFlatness.Binary.mem_lattice_iff_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2456/2498] Replayed StabilizerFlatness.TranslationBasic
+info: StabilizerFlatness/TranslationBasic.lean:134:0: 'StabilizerFlatness.Binary.xlate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/TranslationBasic.lean:135:0: 'StabilizerFlatness.Binary.Translation.canonical_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2457/2498] Replayed StabilizerFlatness.DecodedCases
+info: StabilizerFlatness/DecodedCases.lean:79:0: 'StabilizerFlatness.Binary.eta_pow_dvd_iff_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/DecodedCases.lean:80:0: 'StabilizerFlatness.Binary.decoded_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2458/2498] Replayed StabilizerFlatness.BinaryLift
+info: StabilizerFlatness/BinaryLift.lean:157:0: 'StabilizerFlatness.Binary.lift_graph_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BinaryLift.lean:158:0: 'StabilizerFlatness.Binary.lemma_S2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2459/2498] Replayed StabilizerFlatness.GraphDecoder
+info: StabilizerFlatness/GraphDecoder.lean:155:0: 'StabilizerFlatness.Binary.decG_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphDecoder.lean:156:0: 'StabilizerFlatness.Binary.decInvG_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphDecoder.lean:157:0: 'StabilizerFlatness.Binary.decInvG_decG' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphDecoder.lean:158:0: 'StabilizerFlatness.Binary.decG_decInvG' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphDecoder.lean:159:0: 'StabilizerFlatness.Binary.decG_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2460/2498] Replayed StabilizerFlatness.DecodedNorm
+info: StabilizerFlatness/DecodedNorm.lean:93:0: 'StabilizerFlatness.Binary.decoded_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/DecodedNorm.lean:94:0: 'StabilizerFlatness.Binary.decoded_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/DecodedNorm.lean:95:0: 'StabilizerFlatness.Binary.decoded_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2461/2498] Replayed StabilizerFlatness.BinaryLiftValuation
+info: StabilizerFlatness/BinaryLiftValuation.lean:83:0: 'StabilizerFlatness.Binary.decoded_eta_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BinaryLiftValuation.lean:84:0: 'StabilizerFlatness.Binary.lemma_S2_8_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2462/2498] Replayed StabilizerFlatness.GateLattice
+info: StabilizerFlatness/GateLattice.lean:233:0: 'StabilizerFlatness.Binary.GateLattice.hadamard_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GateLattice.lean:234:0: 'StabilizerFlatness.Binary.GateLattice.gate_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GateLattice.lean:235:0: 'StabilizerFlatness.Binary.GateLattice.gate_word_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2463/2498] Replayed StabilizerFlatness.Canonical
+info: StabilizerFlatness/Canonical.lean:321:0: 'StabilizerFlatness.Binary.upgrade_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Canonical.lean:322:0: 'StabilizerFlatness.Binary.canonicalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Canonical.lean:323:0: 'StabilizerFlatness.Binary.affine_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2464/2498] Replayed StabilizerFlatness.GatePhase
+info: StabilizerFlatness/GatePhase.lean:174:0: 'StabilizerFlatness.Binary.GateLattice.run_graphPhaseWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GatePhase.lean:175:0: 'StabilizerFlatness.Binary.lemma_S2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2465/2498] Replayed StabilizerFlatness.TranslationDecode
+info: StabilizerFlatness/TranslationDecode.lean:115:0: 'StabilizerFlatness.Binary.Translation.dec_xlate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/TranslationDecode.lean:116:0: 'StabilizerFlatness.Binary.Translation.inv_mod_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/TranslationDecode.lean:117:0: 'StabilizerFlatness.Binary.translation_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2466/2498] Replayed StabilizerFlatness.RealLattice
+info: StabilizerFlatness/RealLattice.lean:126:0: 'StabilizerFlatness.Binary.square_even_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/RealLattice.lean:127:0: 'StabilizerFlatness.Binary.real_lattice_of_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/RealLattice.lean:128:0: 'StabilizerFlatness.Binary.real_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2467/2498] Replayed StabilizerFlatness.TranslationFull
+info: StabilizerFlatness/TranslationFull.lean:142:0: 'StabilizerFlatness.Binary.translation_reality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/TranslationFull.lean:143:0: 'StabilizerFlatness.Binary.translation_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2468/2498] Replayed StabilizerFlatness.TranslationComplex
+info: StabilizerFlatness/TranslationComplex.lean:110:0: 'StabilizerFlatness.Binary.correctedDecoder_orthonormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/TranslationComplex.lean:111:0: 'StabilizerFlatness.Binary.translation_reality_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/TranslationComplex.lean:112:0: 'StabilizerFlatness.Binary.translation_signed_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/TranslationComplex.lean:113:0: 'StabilizerFlatness.Binary.exists_signed_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2469/2498] Replayed StabilizerFlatness.DecoderCircuit
+info: StabilizerFlatness/DecoderCircuit.lean:196:0: 'StabilizerFlatness.Binary.GateLattice.run_walshWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/DecoderCircuit.lean:197:0: 'StabilizerFlatness.Binary.GateLattice.decoderPhase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/DecoderCircuit.lean:198:0: 'StabilizerFlatness.Binary.GateLattice.run_decoderWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/DecoderCircuit.lean:199:0: 'StabilizerFlatness.Binary.GateLattice.run_decoderWord_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: StabilizerFlatness/DecoderCircuit.lean:200:0: 'StabilizerFlatness.Binary.lemma_S2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2470/2498] Replayed StabilizerFlatness.BinaryOverlap
+info: StabilizerFlatness/BinaryOverlap.lean:242:0: 'StabilizerFlatness.Binary.binary_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BinaryOverlap.lean:243:0: 'StabilizerFlatness.Binary.binary_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BinaryOverlap.lean:244:0: 'StabilizerFlatness.Binary.binary_flat_of_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2471/2498] Replayed StabilizerFlatness.GraphState
+info: StabilizerFlatness/GraphState.lean:86:0: 'StabilizerFlatness.Binary.graph_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GraphState.lean:87:0: 'StabilizerFlatness.Binary.graph_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2473/2498] Replayed StabilizerFlatness.HadamardGeometry
+info: StabilizerFlatness/HadamardGeometry.lean:131:0: 'StabilizerFlatness.Binary.swapLabel_symp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/HadamardGeometry.lean:132:0: 'StabilizerFlatness.Binary.transverse_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/HadamardGeometry.lean:133:0: 'StabilizerFlatness.Binary.lagrangian_swap_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2474/2498] Replayed StabilizerFlatness.HadamardCovariance
+info: StabilizerFlatness/HadamardCovariance.lean:80:0: 'StabilizerFlatness.Binary.hadamard_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2475/2498] Replayed StabilizerFlatness.GateUnitary
+info: StabilizerFlatness/GateUnitary.lean:74:0: 'StabilizerFlatness.Binary.GateLattice.act_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GateUnitary.lean:75:0: 'StabilizerFlatness.Binary.GateLattice.run_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GateUnitary.lean:76:0: 'StabilizerFlatness.Binary.GateLattice.run_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2476/2498] Replayed StabilizerFlatness.ComplexPairing
+info: StabilizerFlatness/ComplexPairing.lean:100:0: 'StabilizerFlatness.Binary.complex_pairing_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/ComplexPairing.lean:101:0: 'StabilizerFlatness.Binary.complex_pairing_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2477/2498] Replayed StabilizerFlatness.BinaryFrameGeometry
+info: StabilizerFlatness/BinaryFrameGeometry.lean:139:0: 'StabilizerFlatness.Binary.Frame.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2479/2498] Replayed StabilizerFlatness.BinaryFrameOrbit
+info: StabilizerFlatness/BinaryFrameOrbit.lean:95:0: 'StabilizerFlatness.Binary.Frame.adapted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2480/2498] Replayed StabilizerFlatness.BinaryFrameUnitary
+info: StabilizerFlatness/BinaryFrameUnitary.lean:98:0: 'StabilizerFlatness.Binary.Frame.Adapted.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BinaryFrameUnitary.lean:99:0: 'StabilizerFlatness.Binary.Frame.Adapted.coords_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2481/2498] Replayed StabilizerFlatness.BinaryFrame
+info: StabilizerFlatness/BinaryFrame.lean:89:0: 'StabilizerFlatness.Binary.exists_vertical_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2482/2498] Replayed StabilizerFlatness.BinaryMeasurements
+info: StabilizerFlatness/BinaryMeasurements.lean:65:0: 'StabilizerFlatness.Binary.vertical_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/BinaryMeasurements.lean:66:0: 'StabilizerFlatness.Binary.decoded_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2483/2498] Replayed StabilizerFlatness.TranslationHalf
+info: StabilizerFlatness/TranslationHalf.lean:95:0: 'StabilizerFlatness.Binary.translation_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2484/2498] Replayed StabilizerFlatness.Translation
+info: StabilizerFlatness/Translation.lean:27:0: 'StabilizerFlatness.Binary.translation_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2485/2498] Replayed StabilizerFlatness.LatticeDescent
+info: StabilizerFlatness/LatticeDescent.lean:132:0: 'StabilizerFlatness.Binary.graph_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/LatticeDescent.lean:133:0: 'StabilizerFlatness.Binary.lattice_descent_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/LatticeDescent.lean:134:0: 'StabilizerFlatness.Binary.lattice_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2486/2498] Replayed StabilizerFlatness.LemmaS211
+info: StabilizerFlatness/LemmaS211.lean:33:0: 'StabilizerFlatness.Binary.lemma_S2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2487/2498] Replayed StabilizerFlatness.SupportCompareSelector
+info: StabilizerFlatness/SupportCompareSelector.lean:108:0: 'StabilizerFlatness.Binary.affine_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2488/2498] Replayed StabilizerFlatness.SupportCompareUniform
+info: StabilizerFlatness/SupportCompareUniform.lean:123:0: 'StabilizerFlatness.Binary.uniform_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/SupportCompareUniform.lean:124:0: 'StabilizerFlatness.Binary.uniform_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2489/2498] Replayed StabilizerFlatness.SupportCompare
+info: StabilizerFlatness/SupportCompare.lean:152:0: 'StabilizerFlatness.Binary.support_compare_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/SupportCompare.lean:153:0: 'StabilizerFlatness.Binary.support_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2490/2498] Replayed StabilizerFlatness.BinaryCollision
+info: StabilizerFlatness/BinaryCollision.lean:124:0: 'StabilizerFlatness.Binary.collision_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2491/2498] Replayed StabilizerFlatness.SupportEquality
+info: StabilizerFlatness/SupportEquality.lean:58:0: 'StabilizerFlatness.Binary.support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/SupportEquality.lean:59:0: 'StabilizerFlatness.Binary.support_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2492/2498] Replayed StabilizerFlatness.Shear
+info: StabilizerFlatness/Shear.lean:95:0: 'StabilizerFlatness.Binary.decG_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/Shear.lean:96:0: 'StabilizerFlatness.Binary.shear_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2493/2498] Replayed StabilizerFlatness.DecodedRigidity
+info: StabilizerFlatness/DecodedRigidity.lean:66:0: 'StabilizerFlatness.Binary.canonical_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/DecodedRigidity.lean:67:0: 'StabilizerFlatness.Binary.decoded_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2494/2498] Replayed StabilizerFlatness.PropositionS212
+info: StabilizerFlatness/PropositionS212.lean:84:0: 'StabilizerFlatness.Binary.binary_complete_iff_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/PropositionS212.lean:85:0: 'StabilizerFlatness.Binary.proposition_S2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/PropositionS212.lean:86:0: 'StabilizerFlatness.Binary.proposition_S2_12_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2495/2498] Built StabilizerFlatness.GateDyadic (13s)
+info: StabilizerFlatness/GateDyadic.lean:127:0: 'StabilizerFlatness.Binary.GateLattice.run_eta_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GateDyadic.lean:128:0: 'StabilizerFlatness.Binary.GateLattice.run_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StabilizerFlatness/GateDyadic.lean:129:0: 'StabilizerFlatness.Binary.GateLattice.run_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2496/2498] Built StabilizerFlatness.CliffordDecoder (4.7s)
+info: StabilizerFlatness/CliffordDecoder.lean:103:0: 'StabilizerFlatness.Binary.lemma_S2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2497/2498] Built StabilizerFlatness (2.3s)
+Build completed successfully (2498 jobs).
