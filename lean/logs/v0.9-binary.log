@@ -1,0 +1,31 @@
+@proposition_S2_12 : ∀ {n : ℕ} {B : Type u_1} [inst : Fintype B],
+  1 ≤ n →
+    ∀ (F : StabilizerFlatness.StabilizerBases 2 n B (StabilizerFlatness.primeRoot 2)),
+      F.IsCompleteMUB →
+        ∀ (ψ : Bits n → ℂ),
+          ∑ x, Complex.normSq (ψ x) = 1 →
+            (StabilizerFlatness.IsStabilizerState ψ ↔
+              ∀ (j : B), StabilizerFlatness.IsFlat fun i => StabilizerFlatness.bornProbability (F.basis j i) ψ)
+'StabilizerFlatness.Binary.proposition_S2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Binary.proposition_S2_12_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Binary.lemma_S2_8 uses StabilizerFlatness.Binary.DecodedSpread.generation
+StabilizerFlatness.Binary.lemma_S2_8 uses StabilizerFlatness.Binary.mem_lattice_iff_pairing
+StabilizerFlatness.Binary.lemma_S2_11 uses StabilizerFlatness.Binary.DecodedSpread.generation
+StabilizerFlatness.Binary.lemma_S2_11 uses StabilizerFlatness.Binary.pairing_criterion
+StabilizerFlatness.Binary.lemma_S2_11 uses StabilizerFlatness.Binary.graph_descent
+StabilizerFlatness.Binary.lemma_S2_11 uses StabilizerFlatness.Binary.translation_reality
+StabilizerFlatness.Binary.lemma_S2_11 uses StabilizerFlatness.Binary.translation_half
+StabilizerFlatness.Binary.lemma_S2_11 uses StabilizerFlatness.Binary.lattice_descent
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.binary_spread
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.binary_flat_of_stabilizer
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.exists_vertical_frame
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.decoded_born
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.lemma_S2_8
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.canonicalize
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.shear_matrix
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.lemma_S2_11
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.support_eq
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.collision_sum
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.canonical_constant
+StabilizerFlatness.Binary.proposition_S2_12 uses StabilizerFlatness.Binary.graph_state
+Binary dependency checks passed. Neither branch uses Proposition S2.13.

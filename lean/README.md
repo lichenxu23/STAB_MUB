@@ -1,4 +1,10 @@
-# Stabilizer flatness · Lean v0.8.0
+# Stabilizer flatness · Lean v0.8.0 with 2026-12-28 addendum
+
+**新增三 qutrit 的九点支撑几何刚性。** 仅假设原稿 Fourier 界导出的两个明确几何条件，对任意 F₃³ 中的九点集，已证明它是一个仿射平面。结构归约至 729 个归一图，全部局部证书由 Lean 内核检查，未使用额外公理。详见 [S3 九点支撑 TeX ↔ Lean 对照](S3-TernaryNine-TeX-Lean.md)；独立声明和公理审计见 [TERNARY-NINE.log](TERNARY-NINE.log)。此增补不声称整个 arbitrary ternary spread 命题或 Theorem 3 已形式化。
+
+新环境全量构建通过 2564 项，Audit.lean 检查 152 个项目模块的 2127 项声明，仅依赖 propext、Classical.choice、Quot.sound；BinaryAudit、TernaryAudit、QutritAudit 也重新通过。见 logs/v0.9-build.log、logs/v0.9-axioms.log 与三个专项日志。
+
+原 v0.8 的历史说明如下（原有日志与验证范围保留）。
 
 **单 qutrit 分类已完成。** 对任意一套完备的单 qutrit stabilizer MUB，四组基上均平坦的纯态，按整体相位取商后恰好有 21 条射线。它们由 12 条稳定子射线和 9 条 Strange 平移射线组成。两类互斥，每个 Strange 平移在每个基中恰有两个正概率，均为二分之一。详见 [§S3 单 qutrit 分类对照](S3-Qutrit-TeX-Lean.md)。
 

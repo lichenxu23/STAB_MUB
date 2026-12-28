@@ -1,0 +1,71 @@
+@eisenstein_from_born : ∀ {K : Type} [inst : Field K] [inst_1 : Fintype K] [inst_2 : Algebra (ZMod 3) K] {n : ℕ},
+  1 ≤ n →
+    ∀ (e : Labels (Fin n) 3 ≃ₗ[ZMod 3] K) (ψ : Labels (Fin n) 3 → ℂ),
+      ∑ x, Complex.normSq (ψ x) = 1 →
+        (∀ (j : Option K),
+            (IsFlat fun i => bornProbability ((fieldBases e).basis j i) ψ) ∧
+              (Binary.supportCount fun i => bornProbability ((fieldBases e).basis j i) ψ) ∣ 3 ^ n) →
+          ∃ j φ z,
+            (∀ (i : Labels (Fin n) 3), φ (e i) = ∑ x, (starRingEnd ℂ) ((fieldBases e).basis j i x) * ψ x) ∧
+              Full φ ∧
+                (∀ (x : K), φ x = φ 0 * emb (z x)) ∧
+                  (∀ (x : K), star (z x) * z x = 1) ∧
+                    Uniform (Algebra.trace (ZMod 3) K) z n ∧
+                      DiffBound (Algebra.trace (ZMod 3) K) z n ∧
+                        ∀ (a : K),
+                          ∃ m ≤ n,
+                            (Binary.supportCount fun i => Complex.normSq (decode (Algebra.trace (ZMod 3) K) (-a) φ i)) =
+                                3 ^ m ∧
+                              (∀ (b : K),
+                                  W (Algebra.trace (ZMod 3) K) z a b ≠ 0 →
+                                    ∀ (r : ℕ), π₃ ^ r ∣ W (Algebra.trace (ZMod 3) K) z a b ↔ r ≤ 2 * n - m) ∧
+                                (m < n → ∀ (b : K), π₃ ^ (n + 1) ∣ W (Algebra.trace (ZMod 3) K) z a b)
+'StabilizerFlatness.Ternary.eisenstein_from_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Ternary.eisenstein_from_born uses StabilizerFlatness.Ternary.good_iff
+StabilizerFlatness.Ternary.eisenstein_from_born uses StabilizerFlatness.Ternary.full_chart
+StabilizerFlatness.Ternary.eisenstein_from_born uses StabilizerFlatness.Ternary.relative_units
+StabilizerFlatness.Ternary.eisenstein_from_born uses StabilizerFlatness.Ternary.measured_threshold
+StabilizerFlatness.Ternary.eisenstein_from_born uses StabilizerFlatness.Ternary.measured_dvd
+StabilizerFlatness.Ternary.eisenstein_from_born uses StabilizerFlatness.Ternary.measured_difference
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.good_iff
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.full_chart
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.decode_good
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.decode_back
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.relative_six
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.reconstruct_offdiag
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.six_units
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.measured_threshold
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.measured_norm
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.constant_sign
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.measured_difference
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.phase_bounds
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.uniform_moment
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.enhanced_moment
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.phase_weight_le_two
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.square_isolation
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.phase_quadratic
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Ternary.quadratic_stabilizer
+StabilizerFlatness.Ternary.ternary_rigidity uses StabilizerFlatness.Prime.stabilizer_pass
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Ternary.ternary_rigidity
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Ternary.field_complete
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Binary.proposition_S2_12
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.proposition_S2_13_of_spread
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Prime.recon
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Prime.projector_poly
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.certified_prod
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.split
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.selective_polynomial
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.partial_transpose_minors
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.ket_minors
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.count_prod
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.divides_left
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.divides_right
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.System.tensor_joint
+StabilizerFlatness.Mixed.mixed_rigidity uses StabilizerFlatness.Mixed.System.Physical.joint_iff
+StabilizerFlatness.Mixed.mixed_strange uses StabilizerFlatness.Ternary.strangeBlock_finite_probability
+StabilizerFlatness.Mixed.mixed_strange uses StabilizerFlatness.Ternary.strangeBlock_finite_count
+StabilizerFlatness.Mixed.mixed_strange uses StabilizerFlatness.Mixed.Allowed.basis_joint
+StabilizerFlatness.Mixed.mixed_strange uses StabilizerFlatness.Mixed.two_thirds_not_dvd
+StabilizerFlatness.Mixed.flatness_complete_iff uses StabilizerFlatness.Mixed.mixed_flatness
+StabilizerFlatness.Mixed.flatness_complete_iff uses StabilizerFlatness.Mixed.mixed_strange
+Ternary and product dependency checks passed.

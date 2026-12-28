@@ -114,6 +114,10 @@ set_option pp.piBinderTypes true
 #print axioms StabilizerFlatness.StabilizerBases.toCover_preserves_data
 #print axioms StabilizerFlatness.stabilizerState_iff_joint
 
+#check @StabilizerFlatness.TernaryGraphNine.nine_support_affine
+#print axioms StabilizerFlatness.TernaryGraphNine.nine_support_affine
+#print axioms StabilizerFlatness.TernaryGraphNine.normalized_slice
+
 open Lean in
 -- Check every declaration in the project modules, including private helpers.
 run_cmd do
@@ -146,7 +150,8 @@ run_cmd do
       ``StabilizerFlatness.Qutrit.flat_equiv, ``StabilizerFlatness.Qutrit.standard_single_qutrit,
       ``StabilizerFlatness.Mixed.mixed_rigidity, ``StabilizerFlatness.Mixed.mixed_flatness,
       ``StabilizerFlatness.Mixed.mixed_strange, ``StabilizerFlatness.Mixed.flatness_complete_iff,
-      ``StabilizerFlatness.Ternary.ternary_rigidity, ``StabilizerFlatness.Ternary.strange_qutrit] do
+      ``StabilizerFlatness.Ternary.ternary_rigidity, ``StabilizerFlatness.Ternary.strange_qutrit,
+      ``StabilizerFlatness.TernaryGraphNine.nine_support_affine] do
     unless roots.contains name do throwError "Missing theorem {name}"
   let (_, s) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]

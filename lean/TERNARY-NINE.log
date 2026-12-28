@@ -1,0 +1,51 @@
+def StabilizerFlatness.TernaryGraphNine.intersection : Finset StabilizerFlatness.TernaryGraphNine.V →
+  StabilizerFlatness.TernaryGraphNine.V → Finset StabilizerFlatness.TernaryGraphNine.V :=
+fun (S : Finset StabilizerFlatness.TernaryGraphNine.V) (h : StabilizerFlatness.TernaryGraphNine.V) =>
+  {x ∈ S | x + h ∈ S}
+def StabilizerFlatness.TernaryGraphNine.line : StabilizerFlatness.TernaryGraphNine.V →
+  StabilizerFlatness.TernaryGraphNine.V → Finset StabilizerFlatness.TernaryGraphNine.V :=
+fun (x d : StabilizerFlatness.TernaryGraphNine.V) => {x, x + d, x + d + d}
+def StabilizerFlatness.TernaryGraphNine.Independent : StabilizerFlatness.TernaryGraphNine.V →
+  StabilizerFlatness.TernaryGraphNine.V → Prop :=
+fun (h k : StabilizerFlatness.TernaryGraphNine.V) => h ≠ 0 ∧ k ≠ 0 ∧ h ≠ k ∧ h ≠ -k
+def StabilizerFlatness.TernaryGraphNine.SetSmall : Finset StabilizerFlatness.TernaryGraphNine.V → Prop :=
+fun (S : Finset StabilizerFlatness.TernaryGraphNine.V) =>
+  ∀ (h : StabilizerFlatness.TernaryGraphNine.V),
+    h ≠ 0 →
+      (StabilizerFlatness.TernaryGraphNine.intersection S h).card ≠ 1 ∧
+        (StabilizerFlatness.TernaryGraphNine.intersection S h).card ≠ 2 ∧
+          ((StabilizerFlatness.TernaryGraphNine.intersection S h).card = 3 →
+            StabilizerFlatness.TernaryGraphNine.IsLine (StabilizerFlatness.TernaryGraphNine.intersection S h))
+def StabilizerFlatness.TernaryGraphNine.SetParallel : Finset StabilizerFlatness.TernaryGraphNine.V → Prop :=
+fun (S : Finset StabilizerFlatness.TernaryGraphNine.V) =>
+  ∃ (h : StabilizerFlatness.TernaryGraphNine.V) (k : StabilizerFlatness.TernaryGraphNine.V),
+    StabilizerFlatness.TernaryGraphNine.Independent h k ∧
+      (StabilizerFlatness.TernaryGraphNine.intersection S h).card = 3 ∧
+        (StabilizerFlatness.TernaryGraphNine.intersection S k).card = 3 ∧
+          ∃ x ∈ StabilizerFlatness.TernaryGraphNine.intersection S h,
+            ∃ y ∈ StabilizerFlatness.TernaryGraphNine.intersection S k,
+              ∃ (d : StabilizerFlatness.TernaryGraphNine.V),
+                d ≠ 0 ∧
+                  StabilizerFlatness.TernaryGraphNine.intersection S h = StabilizerFlatness.TernaryGraphNine.line x d ∧
+                    StabilizerFlatness.TernaryGraphNine.intersection S k = StabilizerFlatness.TernaryGraphNine.line y d
+def StabilizerFlatness.TernaryGraphNine.SetAdmissible : Finset StabilizerFlatness.TernaryGraphNine.V → Prop :=
+fun (S : Finset StabilizerFlatness.TernaryGraphNine.V) =>
+  StabilizerFlatness.TernaryGraphNine.SetSmall S ∧ ¬StabilizerFlatness.TernaryGraphNine.SetParallel S
+def StabilizerFlatness.TernaryGraphNine.scale : StabilizerFlatness.TernaryGraphNine.F →
+  StabilizerFlatness.TernaryGraphNine.V → StabilizerFlatness.TernaryGraphNine.V :=
+fun (a : StabilizerFlatness.TernaryGraphNine.F) (v : StabilizerFlatness.TernaryGraphNine.V) =>
+  ((a * v.1.1, a * v.1.2), a * v.2)
+StabilizerFlatness.TernaryGraphNine.nine_support_affine : ∀ (S : Finset StabilizerFlatness.TernaryGraphNine.V),
+  S.card = 9 →
+    StabilizerFlatness.TernaryGraphNine.SetAdmissible S →
+      ∃ (x : StabilizerFlatness.TernaryGraphNine.V) (u : StabilizerFlatness.TernaryGraphNine.V) (v :
+        StabilizerFlatness.TernaryGraphNine.V),
+        StabilizerFlatness.TernaryGraphNine.Independent u v ∧
+          S =
+            Finset.image
+              (fun (k : StabilizerFlatness.TernaryGraphNine.U) =>
+                x + StabilizerFlatness.TernaryGraphNine.scale k.1 u + StabilizerFlatness.TernaryGraphNine.scale k.2 v)
+              Finset.univ
+'StabilizerFlatness.TernaryGraphNine.nine_support_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.TernaryGraphNine.normalized_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+All six roots checked; axioms [propext, Quot.sound, Classical.choice]

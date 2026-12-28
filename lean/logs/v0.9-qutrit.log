@@ -1,0 +1,95 @@
+def StabilizerFlatness.Qutrit.SameRay : (X → ℂ) → (X → ℂ) → Prop :=
+fun f g => ∃ c, Complex.normSq c = 1 ∧ ∀ (x : X), f x = c * g x
+def StabilizerFlatness.Qutrit.phaseSetoid : Setoid UnitKet :=
+{ r := fun f g => SameRay ↑f ↑g, iseqv := phaseSetoid._proof_1 }
+def StabilizerFlatness.Qutrit.orbit : ZMod 3 → ZMod 3 → X → ℂ :=
+fun u v => displace (primeRoot 3) (fun x => u, fun x => v) fun x => Ternary.strange (x 0)
+def StabilizerFlatness.Qutrit.four : Family Slope :=
+Ternary.standardBases (Algebra.trace (ZMod 3) (ZMod 3)) four._proof_2 Ternary.strangeCoord
+def StabilizerFlatness.Qutrit.gap : ZMod 3 → ZMod 3 → Slope → ZMod 3 :=
+fun u v x =>
+  match x with
+  | none => u
+  | some a => v - 2 * a * u
+def StabilizerFlatness.Qutrit.raysOf : ((X → ℂ) → Prop) → Set Ray :=
+fun P => {r | ∃ ψ, ∃ (hn : ∑ x, Complex.normSq (ψ x) = 1), P ψ ∧ r = ray ψ hn}
+def StabilizerFlatness.Qutrit.stabilizerRays : Set Ray :=
+raysOf IsStabilizerState
+def StabilizerFlatness.Qutrit.strangeRays : Set Ray :=
+raysOf fun ψ => ∃ u v, SameRay ψ (orbit u v)
+def StabilizerFlatness.Qutrit.flatRays : {B : Type} → Family B → Set Ray :=
+fun {B} F => raysOf (AllFlat F)
+@support_cases : ∀ {B : Type u_1} [inst : Fintype B] (F : StabilizerBases 3 1 B (primeRoot 3)),
+  F.IsCompleteMUB →
+    ∀ (ψ : Labels (Fin 1) 3 → ℂ),
+      ∑ x, Complex.normSq (ψ x) = 1 →
+        (∀ (j : B), IsFlat fun i => bornProbability (F.basis j i) ψ) →
+          (∃ j, (Binary.supportCount fun i => bornProbability (F.basis j i) ψ) = 1) ∨
+            ∀ (j : B), (Binary.supportCount fun i => bornProbability (F.basis j i) ψ) = 2
+qutrit_phase : ∀ (u v : ZMod 3) (f : ZMod 3 → ℂ),
+  f u = 0 → Ternary.decode LinearMap.id 0 f v = 0 → f (u - 1) = -phaseValue (primeRoot 3) (-2 * v) * f (u + 1)
+orbit_born : ∀ (u v : ZMod 3) (j : Slope) (i : X),
+  bornProbability (four.basis j i) (orbit u v) = if i 0 = gap u v j then 0 else 1 / 2
+from_gaps : ∀ (ψ : X → ℂ),
+  ∑ x, Complex.normSq (ψ x) = 1 →
+    ∀ (i k : X),
+      bornProbability (four.basis none i) ψ = 0 →
+        bornProbability (four.basis (some 0) k) ψ = 0 → SameRay ψ (orbit (i 0) (k 0))
+@two_each_iff : ∀ {B : Type} [inst : Fintype B] (F : Family B),
+  StabilizerBases.IsCompleteMUB F →
+    ∀ (ψ : X → ℂ), ∑ x, Complex.normSq (ψ x) = 1 → (TwoEach F ψ ↔ ∃ u v, SameRay ψ (orbit u v))
+standard_single_qutrit : ∀ (φ : X → ℂ),
+  ∑ x, Complex.normSq (φ x) = 1 →
+    ((∀ (j : Slope), IsFlat fun i => bornProbability (four.basis j i) φ) ↔
+      IsStabilizerState φ ∨ ∃ u v, SameRay φ (orbit u v))
+@single_qutrit : ∀ {B : Type} [inst : Fintype B] (F : Family B),
+  StabilizerBases.IsCompleteMUB F →
+    ∀ (ψ : X → ℂ),
+      ∑ x, Complex.normSq (ψ x) = 1 →
+        ((∀ (j : B), IsFlat fun i => bornProbability (F.basis j i) ψ) ↔
+          IsStabilizerState ψ ∨ ∃ u v, SameRay ψ (orbit u v))
+@flat_equiv : {B : Type} →
+  (F : Family B) → [inst : Fintype B] → StabilizerBases.IsCompleteMUB F → Index B ≃ ↑(flatRays F)
+@qutrit_classification : ∀ {B : Type} (F : Family B) [inst : Fintype B],
+  StabilizerBases.IsCompleteMUB F →
+    flatRays F = stabilizerRays ∪ strangeRays ∧
+      Disjoint stabilizerRays strangeRays ∧
+        stabilizerRays.ncard = 12 ∧
+          strangeRays.ncard = 9 ∧
+            (flatRays F).ncard = 21 ∧
+              ∀ (u v : ZMod 3) (j : B), (Binary.supportCount fun i => bornProbability (F.basis j i) (orbit u v)) = 2
+'StabilizerFlatness.Qutrit.qutrit_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.standard_single_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabilizerFlatness.Qutrit.flat_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.four_complete
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.single_qutrit
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.support_cases
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.reciprocal_sum
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.collision_sum
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Prime.second_moment
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.singleton_basis
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.match_basis
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.from_gaps
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.two_zeros
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.qutrit_phase
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.translated_eq_displace
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.orbit_born
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Qutrit.decode_displaced
+StabilizerFlatness.Qutrit.standard_single_qutrit uses StabilizerFlatness.Ternary.strange_finite_probability
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.enumerate_range
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.enumerate_injective
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.basis_distinct
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.orbit_distinct
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.branches_disjoint
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.orbit_magic
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.ray_eq
+StabilizerFlatness.Qutrit.flat_equiv uses StabilizerFlatness.Qutrit.stabilizer_iff_basis
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.single_qutrit
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.flat_partition
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.branches_disjoint
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.stabilizer_count
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.strange_count
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.flat_count
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.flat_equiv
+StabilizerFlatness.Qutrit.qutrit_classification uses StabilizerFlatness.Qutrit.orbit_two
+Single-qutrit dependency checks passed.

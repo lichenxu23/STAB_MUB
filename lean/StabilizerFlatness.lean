@@ -30,3 +30,5 @@ import StabilizerFlatness.MixedWeylProduct
 import StabilizerFlatness.MixedRigidity
 import StabilizerFlatness.MixedStrange
 import StabilizerFlatness.QutritCount
+
+import StabilizerFlatness.TernaryNineSupport
