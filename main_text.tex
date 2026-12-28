@@ -1,0 +1,224 @@
+
+\input{APShead}
+\renewcommand{\dh}[1]{\textcolor{purple}{#1}}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\begin{document}
+
+\title{Flat states are exactly stabilizer states, except in dimensions divisible by three}
+\author{xxx}
+\date{\today}
+
+% ============================================================
+% Main text: abstract, introduction, body and End Matter (PRL letter).
+% APShead supplies the document class and packages; the three
+% \usepackage lines above add what the End Matter figure and the
+% split equations need (harmless if APShead already loads them).
+%
+% Needed in the preamble:
+%   \usepackage{amsmath,amssymb}
+%   \newtheorem{theorem}{Theorem}     % amsthm or revtex's own
+%   \usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,fit,calc}  % Fig. fig:proof
+% Bibliography: ref.bib on Overleaf (= refs.bib in the Claude Project).
+% The key SM is the usual APS "See Supplemental Material at [URL]" entry.
+% ============================================================
+
+\begin{abstract}
+Stabilizer states are the pure states whose quantum computations a classical computer can simulate efficiently; every other pure state carries magic. Stabilizer states have flat outcome distributions, with all nonzero probabilities equal, in every stabilizer basis, and flatness has long served as a diagnostic of magic. Whether it characterizes the stabilizer states, however, was known only for qubits, and only when all stabilizer bases are used. We prove that in every dimension not divisible by three, flatness in a small fixed family of bases already singles out the stabilizer states; for prime-power dimension $d$ these are the $d+1$ bases of any complete set of mutually unbiased stabilizer bases. Surprisingly, the only obstruction is the prime three: for a single qutrit, the Strange state and its Pauli translates are flat in all four bases and yet magic, and flat magic states exist in every dimension divisible by three. Even there, flatness misses magic only through support sizes. As an application, consider sending a uniformly random vector of such a complete set. A single measurement can extract less than one bit about which vector was sent, and among prime-power dimensions this bound is reached exactly when $d$ is a power of three, by flat magic states.
+\end{abstract}
+
+\maketitle
+
+% ------------------------------------------------------------
+% Introduction
+% ------------------------------------------------------------
+
+Stabilizer states and Clifford operations make up the part of quantum computation that a classical computer can simulate efficiently~\cite{Gottesman1998Heisenberg,Aaronson2004Improved}. Universal quantum computation needs a further resource, magic, which every pure non-stabilizer state carries~\cite{Bravyi2005Universal,Veitch2014Resource}. How magic shows up in measurement statistics is therefore a basic question: which features of the outcome distributions of a state single out the stabilizer states?
+
+A feature noticed early is flatness. Call a probability distribution flat if its nonzero entries are all equal. Stabilizer states are uniform superpositions of computational basis states, with phases given by a quadratic form~\cite{Dehaene2003Clifford,Hostens2005Stabilizer}, so their outcome distribution in the computational basis is flat; since Clifford unitaries map stabilizer bases onto one another, the same holds in every stabilizer basis. Flatness is also familiar from many-body physics, where its absence, multifractality of wave functions, is central to Anderson localization and to many-body ground states~\cite{Evers2008Anderson,Luitz2014Universal}. Since stabilizer states are flat, multifractal states are necessarily magic. Turkeshi, Schir\`o and Sierant made this connection quantitative~\cite{Turkeshi2023Measuring}: for qubits, the flatness of a state averaged over its Clifford orbit is fixed by its stabilizer R\'enyi entropy~\cite{Leone2022Stabilizer}, and a state is a stabilizer state exactly when its whole Clifford orbit is flat in the computational basis. Orbit averages of flatness have since been studied for qudits~\cite{Magni2025Quantum}.
+
+These results leave two questions open. The qubit criterion uses all stabilizer bases, of which there are $\prod_{k=1}^n(2^k+1)$ for $n$ qubits, of order $2^{n(n+1)/2}$, and its proof rests on the Clifford group being a unitary 3-design, which it is for qubits~\cite{Zhu2017Multiqubit} but not for odd primes~\cite{Zhu2024Third}. Does flatness single out the stabilizer states beyond qubits, and does it need all stabilizer bases? The natural small family to test is a complete set of mutually unbiased bases (MUBs): $d+1$ bases, the most possible, in which a definite outcome in one basis means uniform outcomes in every other~\cite{Wootters1989Optimal}. In prime-power dimensions such a set can be built from stabilizer bases, since the nonidentity Pauli operators split into $d+1$ classes of commuting operators whose joint eigenbases are mutually unbiased~\cite{Lawrence2002Mutually,Bandyopadhyay2002New}; we call it a stabilizer MUB. For qubits, Klimov, Mu\~noz and Sainz conjectured that flatness in any stabilizer MUB singles out the stabilizer states, and proved it for up to two qubits~\cite{Klimov2026Optimized}. The question is not trivial, because flatness sees only the unordered list of outcome probabilities in each basis. Pauli expectation values would settle it at once: a pure state with $d$ Pauli expectation values of unit modulus is a stabilizer state, and the stabilizer R\'enyi entropy built from them vanishes exactly on stabilizer states~\cite{Leone2022Stabilizer}. The unordered lists, however, do not determine these values.
+
+In this Letter, we answer both questions. In every dimension $d$ not divisible by three, a pure state is a stabilizer state if and only if it is flat in every basis of a fixed family of stabilizer bases: for $d=p^n$, the $d+1$ bases of any stabilizer MUB, and for composite $d$, their products across the prime factors. This proves the conjecture for every number of qubits and every stabilizer MUB, and extends it to all dimensions coprime to three. Since every stabilizer state is flat in every stabilizer basis, flatness in these few bases forces flatness in all of them, so the Clifford-orbit criterion holds in every dimension coprime to three, without any appeal to the 3-design property. The only obstruction is the prime three, and this is unexpected: in the theory of magic it is usually the qubits that behave exceptionally, whereas here they behave like every prime from five on. For a single qutrit, the Strange state and its eight Pauli translates, which form the Hesse SIC, are flat in all four bases and yet magic, and the reason is an elementary parity symmetry that only the prime three can exploit. Flat magic states exist in every dimension divisible by three. Even there, flatness misses magic only through support sizes: for a canonical choice of bases on the ternary part, a flat state whose support sizes all divide $d$ is a stabilizer state.
+
+As an application, we determine when a stabilizer MUB conveys as much information as it possibly can. Suppose Alice sends one of its $d(d+1)$ vectors, chosen uniformly at random, and Bob performs a single measurement. The most Bob can learn, the accessible information, is known never to exceed $\log\frac{2d}{d+1}$ (logarithms are to base two throughout), less than one bit however large $d$ is, and reaching this ceiling requires a pure state that is flat in every basis with support size $(d+1)/2$. For $d=p^n$ with $p\neq3$, our main result makes such a state a stabilizer state, whose support sizes are powers of $p$, so the ceiling is out of reach. For every power of three it is reached in the canonical stabilizer MUB, and the states that reach it are flat magic states.
+
+% ------------------------------------------------------------
+% Stabilizer MUBs and the tested bases
+% ------------------------------------------------------------
+
+\emph{Stabilizer MUBs.}---Consider $n$ systems of prime dimension $p$, with total dimension $q=p^n$. Up to phases, the Pauli operators are
+\begin{equation}
+D_{h,z}|x\rangle=\omega_p^{z\cdot x}|x+h\rangle,\qquad h,z\in\mathbb F_p^n,\quad \omega_p=e^{2\pi i/p}.
+\end{equation}
+The joint eigenbasis of a maximal set of $q-1$ commuting nonidentity Pauli operators is a stabilizer basis, and the pure stabilizer states are the elements of stabilizer bases. Two stabilizer states whose commuting sets share $s$ operators, the identity included, have overlap $|\langle\psi|\phi\rangle|^2$ equal to $s/q$ or zero~\cite{SM}. Two stabilizer bases are therefore mutually unbiased exactly when their commuting sets share no nonidentity operator, and a stabilizer MUB partitions the $q^2-1$ nonidentity Pauli operators into $q+1$ commuting classes of $q-1$ operators each (mathematically, a symplectic spread). For two qubits, for instance, the 15 nonidentity Pauli operators split into the five classes
+\begin{equation}
+\begin{gathered}
+\{XI,IX,XX\},\ \{YI,IY,YY\},\ \{ZI,IZ,ZZ\},\\
+\{XY,YZ,ZX\},\ \{XZ,YX,ZY\},
+\end{gathered}
+\end{equation}
+where $XY=X\otimes Y$. The first three classes give product bases and the last two give entangled bases. Such partitions exist for every $p$ and $n$~\cite{Wootters1989Optimal,Bandyopadhyay2002New}. For odd $p$ there is a canonical choice built from the finite field $\mathbb F_q$. Identifying the computational labels with elements of $\mathbb F_q$, its bases are the computational basis and the $q$ bases
+\begin{equation}
+|a,b\rangle=\frac{1}{\sqrt q}\sum_{x\in\mathbb F_q}\omega_p^{T(ax^2+bx)}|x\rangle,\qquad a\in\mathbb F_q,
+\label{eq:field}
+\end{equation}
+with outcomes labeled by $b\in\mathbb F_q$~\cite{Wootters1989Optimal,Klappenecker2005Mutually}. Here $T(y)=y+y^p+\cdots+y^{p^{n-1}}$ is the field trace, which maps $\mathbb F_q$ onto $\mathbb F_p$ and is the identity for $n=1$. For a general dimension $d=\prod_p q_p$ with $q_p=p^{n_p}$, the system splits into blocks of $n_p$ systems of dimension $p$. Commutation phases from different primes cannot cancel, so maximal commuting classes, and with them stabilizer states, factor across the blocks. On each block we fix a stabilizer MUB. A tested basis $B$ is a product of one basis from each block, giving $\prod_p(q_p+1)$ tested bases. For $d=p^n$ these are the bases of the chosen stabilizer MUB; for composite $d$ they are no longer mutually unbiased. For a pure state $|\psi\rangle$ we write $P_B$ for its outcome distribution in $B$ and $k_B$ for its support size, the number of outcomes with $P_B>0$; $P_B$ is flat if all its nonzero entries equal $1/k_B$.
+
+\emph{Flatness of stabilizer states.}---The forward direction follows from the overlap formula. Within a block, let a stabilizer state and a stabilizer basis have commuting sets that share $s$ operators. The state then has overlap $s/q$ with $q/s$ elements of the basis and is orthogonal to the rest, so its distribution is flat with support size $q/s$, a power of $p$. Across blocks both the state and the basis factor, and a product of flat distributions is flat. Every stabilizer state is therefore flat in every stabilizer basis, with support sizes dividing $d$.
+
+% ------------------------------------------------------------
+% Main result
+% ------------------------------------------------------------
+
+\emph{Main result.}---
+
+\begin{theorem}
+\label{thm:main}
+Let $3\nmid d$, and fix a stabilizer MUB on each block. For a pure state $|\psi\rangle$ in dimension $d$, the following are equivalent:
+\begin{itemize}
+\item[(a)] $|\psi\rangle$ is a stabilizer state;
+\item[(b)] $P_B$ is flat for every tested basis $B$;
+\item[(c)] $C|\psi\rangle$ is flat in the computational basis for every Clifford unitary $C$.
+\end{itemize}
+\end{theorem}
+
+For qubits, the equivalence of (a) and (c) was proved in Ref.~\cite{Turkeshi2023Measuring}. Since $|\langle x|C\psi\rangle|=|\langle C^\dagger x|\psi\rangle|$ and the Clifford images of the computational basis are exactly the stabilizer bases, (c) says that $P_B$ is flat in every stabilizer basis. The forward direction above therefore gives (a)$\Rightarrow$(c), and (c)$\Rightarrow$(b) holds because the tested bases are stabilizer bases. The nontrivial part is (b)$\Rightarrow$(a), which we prove in the Supplemental Material~\cite{SM}. It assumes nothing about where the supports lie, how large they are, or how the state is correlated across blocks: flatness in the $\prod_p(q_p+1)$ tested bases alone makes the state a stabilizer state, and in particular a product across blocks. For $n$ qubits, $2^n+1$ bases thus control all $\prod_{k=1}^n(2^k+1)$, and (a)$\Leftrightarrow$(b) proves the conjecture of Ref.~\cite{Klimov2026Optimized} for every stabilizer MUB. Theorem~\ref{thm:main} shows that neither equivalence is special to qubits.
+
+% ------------------------------------------------------------
+% Why three
+% ------------------------------------------------------------
+
+\emph{Why three.}---Theorem~\ref{thm:main} excludes dimensions divisible by three, and this restriction cannot be removed. The obstruction already appears for a single qutrit. There the Strange state
+\begin{equation}
+|S\rangle=\frac{|1\rangle-|2\rangle}{\sqrt2}
+\end{equation}
+has computational distribution $(0,\tfrac12,\tfrac12)$, and in the bases~\eqref{eq:field}, with $\omega=\omega_3$,
+\begin{equation}
+\langle a,b|S\rangle=\frac{\omega^{-a}\left(\omega^{-b}-\omega^{b}\right)}{\sqrt6},
+\end{equation}
+which vanishes for $b=0$ and has squared modulus $\tfrac12$ for $b=1,2$. Thus $|S\rangle$ is flat in all four bases, each time with support size two. It is nevertheless magic: each of the 12 qutrit stabilizer states belongs to one of the four bases and therefore has support size one there. The flatness comes from parity. The reflection $J|x\rangle=|{-x}\rangle$, which exchanges $|1\rangle$ and $|2\rangle$, maps $|a,b\rangle$ to $|a,-b\rangle$, and $|S\rangle$ is odd, $J|S\rangle=-|S\rangle$. In every basis an odd state has zero amplitude on the outcome fixed by $J$ and equal probabilities on the two outcomes it exchanges, so oddness alone forces flatness. The nine Pauli translates $X^uZ^v|S\rangle$ are flat as well, since Pauli operators permute the outcomes of every basis. They form the Hesse SIC~\cite{Stacey2016SIC} and a single Clifford orbit, and they are the only flat magic states of a qutrit~\cite{SM}. For a qutrit, even flatness along the whole Clifford orbit therefore cannot detect magic.
+
+\emph{Every multiple of three.}---The obstruction persists in every dimension $d=3^n m$ with $3\nmid m$. Take the Strange state on one qutrit, $|0\rangle$ on the other qutrits of the ternary block, and any stabilizer state on each of the other blocks. This state is flat in every tested basis~\cite{SM}, yet it is magic. On a block of dimension $q=p^n$, the commuting set of a stabilizer state contains $q-1$ nonidentity Pauli operators, and each of them lies in exactly one of the $q+1$ classes of the stabilizer MUB. At least two bases of the block therefore share no nonidentity operator with it, and by the overlap formula its distribution in each of them is uniform with full support. (A basis that merely does not contain the state need not suffice in a multi-qudit block: $|0{+}\rangle$ has support size two in the basis of $\{XI,IX,XX\}$.) Measure the ternary block in the computational basis, where its support size is two, and every other block in such a basis. The joint support size is then $2m$, which does not divide $d$. In dimension six, for instance, $|0\rangle\otimes|S\rangle$ has support size two in the tested bases that use the qubit $Z$ basis, and two divides six; with the qubit $X$ or $Y$ basis the support size is four, which reveals the magic.
+
+\begin{theorem}
+\label{thm:three}
+Let $3\mid d$. Take the canonical stabilizer MUB~\eqref{eq:field} on the ternary block and any stabilizer MUB on the other blocks. For a pure state $|\psi\rangle$ in dimension $d$, the following are equivalent:
+\begin{itemize}
+\item[(a)] $|\psi\rangle$ is a stabilizer state;
+\item[(b)] for every tested basis $B$, $P_B$ is flat and $k_B$ divides $d$;
+\item[(c)] for every Clifford unitary $C$, $C|\psi\rangle$ is flat in the computational basis with support size dividing $d$.
+\end{itemize}
+\end{theorem}
+
+As in Theorem~\ref{thm:main}, (a)$\Rightarrow$(c)$\Rightarrow$(b) is elementary, and we prove (b)$\Rightarrow$(a) in the Supplemental Material~\cite{SM}. The states constructed above are flat in every tested basis, so the divisibility condition in (b) cannot be dropped. In (c) the canonical choice on the ternary block plays no role, because the Clifford orbit reaches every stabilizer basis. Taken together, Theorems~\ref{thm:main} and~\ref{thm:three} show that flatness misses magic only when three divides the dimension, and even then only through support sizes.
+
+% ------------------------------------------------------------
+% Accessible information
+% ------------------------------------------------------------
+
+\emph{Accessible information.}---Let $d$ be a prime power. Alice picks one of the $d(d+1)$ vectors $|B,b\rangle$ of a stabilizer MUB uniformly at random and sends it to Bob, who performs a single measurement $\{M_y\}$. The most Bob can learn about which vector was sent is the accessible information
+\begin{equation}
+I_{\rm acc}=\sup_{\{M_y\}} I\big((B,b):y\big).
+\end{equation}
+The same ensemble is the signal ensemble of quantum key distribution with all $d+1$ bases, the six-state protocol for qubits and its extension to qudits~\cite{Bruss1998Optimal,Cerf2002Security}. However large $d$ is, $I_{\rm acc}\le\log\frac{2d}{d+1}<1$ bit~\cite{DallArno2014Accessible}. Is this bound attained? It is not for $d=2$ and it is for $d=3$~\cite{DallArno2014Accessible}. We show that the answer is decided by the characteristic of the field.
+
+To evaluate $I_{\rm acc}$, write $P^\phi_B(b)=|\langle B,b|\phi\rangle|^2$ for the outcome distribution of a pure state $|\phi\rangle$ in basis $B$, and $\bar H(\phi)=\frac{1}{d+1}\sum_B H(P^\phi_B)$ for its Shannon entropy averaged over the $d+1$ bases. Splitting the elements of Bob's measurement into rank-one pieces cannot decrease the mutual information, so we may take $M_y=c_y|\phi_y\rangle\langle\phi_y|$ with $\sum_y c_y=d$. The probability of sending $|B,b\rangle$ and obtaining $y$ is then $c_yP^{\phi_y}_B(b)/[d(d+1)]$, so
+\begin{align}
+I\big((B,b):y\big)&=\sum_y\frac{c_y}{d}\,\frac{1}{d+1}\sum_{B,b}P^{\phi_y}_B(b)\log\!\big[d\,P^{\phi_y}_B(b)\big]\nonumber\\
+&=\log d-\sum_y \frac{c_y}{d}\,\bar H(\phi_y)\le \log d-\min_\phi \bar H(\phi).
+\end{align}
+The bound is attained. If $|\phi\rangle$ minimizes $\bar H$, its $d^2$ Pauli translates $D|\phi\rangle$, each with weight $1/d$, form a measurement. A Pauli operator permutes the vectors of each basis up to phases, so every translate has the same $\bar H$. Hence
+\begin{equation}
+I_{\rm acc}=\log d-\min_\phi\bar H(\phi),
+\label{eq:A}
+\end{equation}
+which is also the informational power of the stabilizer-MUB measurement~\cite{DallArno2011Informational}.
+
+The minimum of $\bar H$ is controlled by the complete-MUB counterpart of the Maassen--Uffink entropic uncertainty relation~\cite{MaassenUffink1988Generalized}. Write $H_2(P)=-\log\sum_b P(b)^2$ for the R\'enyi-2 entropy of a distribution. It never exceeds the Shannon entropy, and equals it exactly when $P$ is flat. For a pure state and any complete set of MUBs, the squared probabilities sum to $\sum_B\sum_b P_B(b)^2=2$~\cite{Ivanovic1992Inequality}, so convexity of $-\log$ gives
+\begin{equation}
+\bar H(\phi)\ \ge\ \frac{1}{d+1}\sum_B H_2\big(P^\phi_B\big)\ \ge\ \log\frac{d+1}{2}
+\end{equation}
+\cite{Ivanovic1992Inequality,Sanchez1993Entropic}. Inserted into Eq.~\eqref{eq:A}, this recovers $I_{\rm acc}\le\log\frac{2d}{d+1}$. The first inequality is an equality exactly when every $P^\phi_B$ is flat, and the second exactly when all $H_2(P^\phi_B)$ agree. Together, these force every support to have size $(d+1)/2$. Hence the accessible information reaches its ceiling if and only if the entropic uncertainty relation is tight, and this happens if and only if some pure state is flat in all $d+1$ bases with support $(d+1)/2$ in each. In the communication picture, every outcome of an optimal readout then rules out, in every basis at once, $(d-1)/2$ of the $d$ vectors and leaves the other $(d+1)/2$ equally likely; for $d=3$ it excludes exactly one vector per basis. Flatness in every basis is precisely what Theorems~\ref{thm:main} and~\ref{thm:three} characterize.
+
+\begin{theorem}
+\label{thm:info}
+Let $d=p^n$ with $p$ prime, fix a stabilizer MUB $\{|B,b\rangle\}$, and let $I_{\rm acc}$ be the accessible information of the ensemble in which each of its $d(d+1)$ vectors is sent with probability $1/[d(d+1)]$. If $p\neq3$, then $I_{\rm acc}<\log\frac{2d}{d+1}$. If $p=3$ and the stabilizer MUB is the canonical one~\eqref{eq:field}, then $I_{\rm acc}=\log\frac{2d}{d+1}$.
+\end{theorem}
+
+By the equivalence above, Theorem~\ref{thm:info} equally says that the entropic uncertainty relation is strict for $p\neq3$ and tight for the canonical ternary stabilizer MUB. For $p=2$ the support size $(d+1)/2$ is not an integer. For $p\ge5$, a state attaining the bound would be flat in every basis of the stabilizer MUB and hence, by Theorem~\ref{thm:main}, a stabilizer state. Its support sizes would then be powers of $p$, whereas $(d+1)/2>1$ is coprime to $p$. For $p=3$ we use a construction of Katz~\cite{Katz2012Rigid}: for a nonsquare $a\in\mathbb F_q$, a real symmetric matrix built from the quadratic character of $ax-x^3$ is $q+1$ times a pure state. In characteristic three the map $x\mapsto ax-x^3$ is $\mathbb F_3$-linear, and it is a bijection because a nonzero element of its kernel would satisfy $x^2=a$. As a result, the outcome probabilities of this state in every basis~\eqref{eq:field} are $0$ or $2/(q+1)$~\cite{SM}, so it is flat with support size $(q+1)/2$. For $d=3$ it is the Strange state, up to sign, so the optimal readout of Eq.~\eqref{eq:A} is formed by the nine Pauli translates of $|S\rangle$, which make up the Hesse SIC. Two special cases were known before: strictness for the standard MUB in prime dimensions $p\ge5$, which follows from a bound on the total support size~\cite{Li2026Sharp}, and the optimality of a SIC readout for $d=3$~\cite{DallArno2014Accessible}. Theorem~\ref{thm:info} also confirms the numerical finding of Ref.~\cite{DallArno2014Accessible} that the bound is not reached for $d=4$ and $5$.
+
+For $d=9$ such a state can be written down directly. Every element of $\mathbb F_9$ can be written as $a+b\theta$, where $\theta^2=-1$ and $a,b\in\mathbb F_3$. Labeling the computational basis by $\mathbb F_9$, we identify $|a+b\theta\rangle$ with the two-qutrit state $|a\rangle|b\rangle$. The state
+\begin{equation}
+|C\rangle=\frac{|0\rangle-|1\rangle-|{-1}\rangle-|\theta\rangle-|{-\theta}\rangle}{\sqrt5}
+\end{equation}
+is then supported on a cross in the $3\times3$ grid, with amplitude $+1$ at the center and $-1$ at its four neighbors. Its distribution is flat with support size five in each of the ten bases~\eqref{eq:field}~\cite{SM}, so $I_{\rm acc}=\log\frac95$ and the entropic uncertainty relation is tight. Since five does not divide nine, $|C\rangle$ is also a magic state that is flat in every tested basis, a second witness that the divisibility condition in Theorem~\ref{thm:three} cannot be dropped. This is no accident: $(d+1)/2$ never divides $d$, so every state that attains the bound is a flat magic state of this kind. Such states exist only when three divides the dimension; in prime-power dimension $d=p^n$ this means characteristic three, and there they are exactly what allows the ceiling to be reached.
+
+% ------------------------------------------------------------
+% Discussion
+% ------------------------------------------------------------
+
+\emph{Discussion.}---Theorems~\ref{thm:main} and~\ref{thm:three} have the shape of Hudson's theorem~\cite{Hudson1974When} and its discrete version~\cite{Gross2006Hudson}: the condition holds for stabilizer states by a short computation, and the nontrivial part is the converse. The exceptional primes, however, differ. The discrete Hudson theorem, which characterizes the pure stabilizer states by a nonnegative Wigner function, holds only in odd dimensions. The averaging argument behind the Clifford-orbit criterion of Ref.~\cite{Turkeshi2023Measuring} is its mirror image: it works only for qubits, because it requires a unitary 3-design, which the Clifford group is for qubits but not for odd primes~\cite{Zhu2017Multiqubit,Zhu2024Third}. Both thus separate two from the odd primes. Our results instead separate three from all other primes: flatness alone characterizes the stabilizer states for qubits and for every prime from five on, and fails only at three. By Theorem~\ref{thm:main}, the Clifford-orbit criterion nevertheless holds for every prime from five on, where the Clifford group is not a 3-design, so its validity does not rest on the 3-design property. At three it fails: the Strange orbit is flat throughout and yet magic, so any orbit average of a flatness measure vanishes on the Strange state while its stabilizer R\'enyi entropy does not. This is why the orbit-averaged flatness of qutrits cannot be proportional to the stabilizer R\'enyi entropy~\cite{Magni2025Quantum}. As for why three is singled out, the reason is parity. In every basis $J$ fixes one outcome and pairs the others as $\{b,-b\}$; only for $p=3$ is there a single pair, so only there does oddness alone force flatness. For $p\ge5$ the odd state $(|1\rangle-|{-1}\rangle)/\sqrt2$ has probabilities $2\sin^2(2\pi b/p)/p$, which already differ at $b=1$ and $b=2$.
+
+Theorems~\ref{thm:three} and~\ref{thm:info} use the canonical stabilizer MUB on the ternary block. We conjecture that Theorem~\ref{thm:three} holds for every ternary stabilizer MUB, with the same divisibility condition; this is true for up to three qutrits~\cite{SM}. Whether every ternary stabilizer MUB also reaches the ceiling of Theorem~\ref{thm:info} is an open question.
+
+\bibliography{ref}
+
+% ------------------------------------------------------------
+% End Matter (PRL): proof outline -- placed after the references, as APS asks
+% ------------------------------------------------------------
+
+\section*{End Matter}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=5mm},
+  branch/.style={box, minimum width=22mm, minimum height=12mm},
+  hl/.style={line width=0.9pt},
+  arr/.style={-{Stealth[length=2mm]}},
+  node distance=4.5mm and 2mm]
+\node[box] (flat) {flat in every tested basis};
+\node[box, below=of flat] (rat) {every tested probability is rational};
+\node[box, below=of rat] (prod) {product over prime-power blocks\\[-1pt]{\scriptsize (Lemma S1.1)}};
+\node[branch, hl, below=7mm of prod] (p5) {$p\ge5$: rationality\\ alone (Prop.~S2.13)};
+\node[branch, left=of p5] (p2) {$p=2$\\ (Prop.~S2.12)};
+\node[branch, hl, right=of p5] (p3) {$p=3$, $k_B\mid d$\\ Eq.~\eqref{eq:sumk}, Sec.~S3};
+\node[box, fit={($(p2.south west)+(0,-6mm)$) ($(p3.south east)+(0,-11mm)$)}, inner sep=0pt,
+      label=center:{each block factor is a stabilizer state}] (blk) {};
+\node[box, below=of blk] (stab) {stabilizer state};
+\coordinate (L) at ([xshift=-3mm]p2.west);
+\draw[arr] (flat) -- (rat);
+\draw[arr] (rat) -- (prod);
+\foreach \b in {p2,p5,p3} {
+  \draw[arr] (prod.south) -- (\b.north);
+  \draw[arr] (\b.south) -- (\b.south |- blk.north);
+}
+\draw[arr] (blk) -- (stab);
+\draw[arr, dashed] (stab.west) -- (stab.west -| L) -- node[midway, sloped, above] {\scriptsize overlap formula} (flat.west -| L) -- (flat.west);
+\end{tikzpicture}
+\caption{Structure of the proofs of (b)$\Rightarrow$(a) in Theorems~\ref{thm:main} and~\ref{thm:three}. Only the ternary branch uses the divisibility condition; the qubit branch is given in the Supplemental Material~\cite{SM}. The dashed arrow is the converse direction, which follows from the overlap formula.}
+\label{fig:proof}
+\end{figure}
+
+\emph{Proof outline.}---Figure~\ref{fig:proof} summarizes the proofs of (b)$\Rightarrow$(a) in Theorems~\ref{thm:main} and~\ref{thm:three}; full proofs are in the Supplemental Material~\cite{SM}. Flatness in every tested basis makes every outcome probability rational. Rationality alone already forces the state to factorize over the prime-power blocks, and on each block a separate argument shows that the factor is a stabilizer state: for $p\ge5$ an argument that again uses only rationality, and for qubits and, with the divisibility condition, for the ternary block, divisibility arguments on the amplitudes.
+
+\emph{Factorization over the blocks.}---A state that is flat in every tested basis could a priori be entangled across the prime-power blocks, for instance between the qubit and the qutrit in dimension six. That it is not is the content of Lemma~S1.1 of the Supplemental Material~\cite{SM}, and the proof uses only that the tested probabilities are rational. We sketch it for $d=6$. On each block the tested bases form a complete set of MUBs, so the state is reconstructed from its outcome probabilities,
+\begin{equation}
+\rho=\sum_{j}P(j)\,F_{2,j_2}\otimes F_{3,j_3},\qquad F_{p,j_p}=\Pi_{p,j_p}-\frac{I_p}{p+1},
+\label{eq:recon}
+\end{equation}
+where $j_p$ runs over the basis-outcome pairs of block $p$, $\Pi_{p,j_p}$ is the corresponding projector and $P(j)$ the tested probability. The qubit projectors have entries built from $\tfrac12$ and $i$, and the qutrit projectors from $\tfrac13$ and $\omega=e^{2\pi i/3}$. Every entry of $\rho$ is therefore a rational expression in $i$ and $\omega$. Replacing $\omega$ by $\bar\omega=\omega^2$ everywhere while keeping $i$ respects sums and products of such expressions~\cite{SM}, and it leaves the rational $P(j)$ unchanged. It complex-conjugates the qutrit operators, which for Hermitian matrices is the same as transposing them, and leaves the qubit operators alone, so it maps $\rho$ to its partial transpose on the qutrit. Like any such replacement it preserves rank, so this partial transpose has rank one, like $\rho$. The partial transpose of a pure state with Schmidt rank $r$ has rank $r^2$, so $r=1$: the state is a product of a qubit state and a qutrit state. In general dimension the same replacement, applied to the roots of unity of one block at a time, shows that the state is a product over the blocks, and since its outcome probabilities then factor, each factor is flat in every tested basis of its block.
+
+\emph{Rationality rigidity for $p\ge5$.}---On a block of dimension $q=p^n$ with $p\ge5$, a stronger statement holds: a pure state whose outcome probabilities are rational in every basis of a stabilizer MUB is a stabilizer state, whether or not it is flat. Since flat probabilities are rational, this settles these blocks. The argument is again a replacement of roots of unity, now $\omega_p\to\omega_p^2$. With a suitable choice of phases for the Pauli operators~\cite{SM}, each Pauli expectation value $\langle P\rangle$ is a combination of tested probabilities with powers of $\omega_p$ as coefficients, and the replacement turns $\langle P\rangle$ into $\langle P^2\rangle$. In the computational basis it maps $\rho_{x,y}$ to $\rho_{(3x-y)/2,\,(3y-x)/2}$, with arithmetic modulo $p$, which is the coefficient matrix of the two-copy state obtained from $|\psi\rangle\otimes|\bar\psi\rangle$ by relabeling the computational basis of the pair. The replacement preserves rank, so this two-copy state is a product. Comparing the Pauli expectation values of its two factors then shows that $|\psi\rangle$ has $q$ Pauli expectation values of unit modulus, so it is a stabilizer state~\cite{SM}. For qubits and qutrits this step degenerates. The only replacements of roots of unity there are $i\to-i$ and $\omega_3\to\omega_3^2=\bar\omega_3$, both complex conjugation, and conjugation turns $\langle P\rangle$ into $\langle P\rangle^*=\langle P^\dagger\rangle$, which holds for every state and constrains nothing.
+
+\emph{The ternary block.}---For qubits a different divisibility argument on the amplitudes replaces this step; it is more technical, and we refer to the Supplemental Material~\cite{SM}. For a ternary block we sketch the argument, starting from a single qutrit, where it is short and shows exactly where the Strange state sits. For a flat pure state each basis contributes $\sum_bP_B(b)^2=1/k_B$, so the identity $\sum_B\sum_bP_B(b)^2=2$ becomes
+\begin{equation}
+\sum_B\frac{1}{k_B}=2 .
+\label{eq:sumk}
+\end{equation}
+With four bases and support sizes in $\{1,2,3\}$, only two patterns satisfy Eq.~\eqref{eq:sumk}, up to the order of the bases: $(1,3,3,3)$, where the state is a vector of one basis and hence a stabilizer state, and $(2,2,2,2)$, the pattern of the Strange state and its Pauli translates. Requiring every support size to divide three removes the second pattern, and this is Theorem~\ref{thm:three} for one qutrit. For $n$ qutrits, Eq.~\eqref{eq:sumk} together with support sizes that are powers of three guarantees a basis with full support. In Clifford coordinates where it is the computational basis, all amplitudes have equal modulus and turn out to be sixth roots of unity. Their overlaps with the vectors of the bases~\eqref{eq:field} are then sums of cube roots of unity, and each support size fixes how many factors of $1-\omega$ such an overlap contains. These divisibility conditions force the phase of the amplitudes to be a quadratic function of the label, so the state is a stabilizer state~\cite{SM}.
+
+\end{document}

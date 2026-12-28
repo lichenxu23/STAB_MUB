@@ -1,0 +1,3287 @@
+\documentclass[aps,10pt,onecolumn,prl,superscriptaddress,longbibliography,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\setcounter{secnumdepth}{2}
+\newtheorem{smlemma}{Lemma}[section]
+\newtheorem{smproposition}[smlemma]{Proposition}
+\newtheorem{smdefinition}[smlemma]{Definition}
+\newenvironment{proof}{\par\noindent\emph{Proof.}\ }{\hfill\(\square\)\par}
+
+\begin{document}
+\title{Flat states are exactly stabilizer states, except in dimensions divisible by three}
+\maketitle
+
+We derive the stabilizer overlap formula and prove the converses of
+Theorems~1 and~2. We also classify the pure states with flat outcome
+distributions on one qutrit, verify the Strange-state construction
+in every dimension divisible by three, and show that the converse of
+Theorem~2 holds for every ternary stabilizer MUB on up to three
+qutrits. Finally, we prove that the states used for Theorem~3 are
+flat in every basis of the finite-field family.
+
+For a Hilbert space of dimension $d=\prod_p p^{n_p}$, the tested
+bases are products of complete sets of mutually unbiased stabilizer
+bases (stabilizer MUBs), one for each prime-power block. The stabilizer MUB on each
+nonternary block may come from any symplectic spread. On the
+ternary block we use the finite-field family in
+Eq.~\eqref{sm:ternary-field}. A distribution is flat when all its
+positive probabilities are equal. For pure inputs, Theorem~1
+characterizes stabilizers by flatness in every tested basis when
+$3\nmid d$. Theorem~2 adds the requirement that every tested support
+size divide $d$ when $3\mid d$.
+
+\medskip
+\tableofcontents
+\medskip
+
+
+\section{Preliminaries}\label{sm:preliminaries}
+This section derives the main-text overlap formula and the block
+reduction used in both theorems. Table~\ref{sm:notation} lists the
+shared notation.
+\begin{table}[ht]
+\caption{Shared notation.}\label{sm:notation}
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+\hline\hline
+Symbol & Meaning \\
+\hline
+$d$, $p$, $n_p$, $q_p$ & Total dimension, block prime, block system count, and block dimension $p^{n_p}$. \\
+$n$, $q$ & Number of systems and dimension $q=p^n$ for a single block. \\
+$\mathbb F_p$, $\mathbb F_q$ & Fields with $p$ and $q$ elements. \\
+$x$, $h$, $z$ & Computational label, translation label, and modulation label in $\mathbb F_p^n$. \\
+$\omega_p$, $D_{h,z}$ & Primitive $p$th root of unity and the main-text Pauli representative. \\
+$V_p$, $[v,w]$ & Pauli label space and its alternating commutation form. \\
+$L$, $\chi$, $\Pi_{L,\chi}$ & Lagrangian, character, and outcome projector. \\
+$|\psi\rangle$, $\rho$ & Normalized pure state and density operator. \\
+$B$, $P_B$, $k_B$ & Tested basis, outcome distribution, and number of positive outcomes. \\
+$a$, $b$, $T$ & Slope, outcome label, and field trace in the main-text finite-field bases. \\
+$|S\rangle$, $m$ & Single-qutrit Strange state and the part of $d=3^n m$ coprime to three. \\
+\hline\hline
+\end{tabular}
+\end{table}
+\clearpage
+% Source: memo Sec. 2.1, p. 2 (commutation, outcome projectors, and forward implication).
+\subsection{Stabilizer overlaps}
+\label{sm:overlap}
+
+The overlap between two stabilizer states depends on the Pauli
+operators common to their two commuting classes. If the states
+assign different eigenvalues to any shared operator, they are
+orthogonal. Otherwise, the size of the intersection determines
+their squared overlap.
+
+Consider a block of \(n\) systems of prime dimension \(p\).
+Set \(q=p^n\) and \(\omega_p=\exp(2\pi i/p)\). Following the
+main-text convention, the Pauli operator
+with label \(v=(h,z)\in V_p=\mathbb F_p^n\oplus\mathbb F_p^n\)
+acts on the computational basis as
+\begin{equation}
+D_v|x\rangle=D_{h,z}|x\rangle
+=\omega_p^{z\cdot x}|x+h\rangle,
+\qquad x\in\mathbb F_p^n.
+\label{sm:pauli}
+\end{equation}
+Here \(h\) and \(z\) label the translation and modulation,
+respectively, and the dot product is taken in \(\mathbb F_p\).
+For \(w=(h',z')\), Eq.~\eqref{sm:pauli} gives
+\(D_vD_w=\omega_p^{z\cdot h'}D_{v+w}\). Thus
+\begin{equation}
+D_vD_w=\omega_p^{[v,w]}D_wD_v,\qquad
+[v,w]=z\cdot h'-z'\cdot h.
+\end{equation}
+In particular, \(D_v\) and \(D_w\) commute exactly when
+\([v,w]=0\).
+A \emph{Lagrangian subspace} \(L\subset V_p\) is an
+\(n\)-dimensional subspace on which this symplectic form vanishes.
+Its symplectic orthogonal
+\[
+L^\perp=\{w\in V_p\mid [v,w]=0\text{ for every }v\in L\}
+\]
+contains \(L\) and has dimension \(2n-n=n\) by nondegeneracy.
+Hence \(L^\perp=L\), so the corresponding Pauli operators form
+a maximal commuting class. A joint orthonormal eigenbasis of
+this class is a stabilizer basis, and its vectors are stabilizer
+states. A Clifford unitary permutes the Pauli operators up to
+phases under conjugation and therefore maps stabilizer bases
+to stabilizer bases.
+
+For \(v,w\in L\), the product \(D_vD_w\) can still differ from
+\(D_{v+w}\) by a phase. To choose consistent phases on \(L\),
+fix a basis \(v_1,\ldots,v_n\) of \(L\). Iterating the Pauli
+product rule gives
+\[
+D_{h,z}^{\,t}=\omega_p^{\binom{t}{2}z\cdot h}D_{th,tz}
+\qquad(t\ge1).
+\]
+For odd \(p\), \(D_v^p=I\), where \(I\) is the block identity.
+For \(p=2\), however, \(D_{h,z}^2=(-1)^{z\cdot h}I\).
+Set \(W_{v_j}=D_{v_j}\) except when \(p=2\) and
+\(D_{v_j}^2=-I\), in which case set \(W_{v_j}=iD_{v_j}\).
+Then \(W_{v_j}^p=I\) for every generator.
+For \(v=\sum_j t_jv_j\), define
+\[
+W_v=\prod_{j=1}^n W_{v_j}^{t_j},\qquad t_j\in\mathbb F_p.
+\]
+Commutativity and \(W_{v_j}^p=I\) ensure that
+\(W_vW_w=W_{v+w}\) on \(L\). Each \(W_v\) differs from \(D_v\)
+only by a phase, so the joint eigenvectors are unchanged.
+
+For a fixed joint eigenvector, let \(\chi(v)\) be its eigenvalue
+under \(W_v\). The multiplication law implies
+\[
+\chi(v+w)=\chi(v)\chi(w),\qquad \chi(v)^p=1.
+\]
+Such a map from \(L\) to the unit circle is called a
+\emph{character} of \(L\). Each character specifies one
+measurement outcome, with projector
+\begin{equation}
+\Pi_{L,\chi}=\frac1q\sum_{v\in L}\overline{\chi(v)}W_v.
+\label{sm:char-projector}
+\end{equation}
+Indeed, on a joint eigenvector with character \(\chi'\), the
+right-hand side acts by the scalar
+\[
+\frac1q\sum_{v\in L}\overline{\chi(v)}\chi'(v)
+=\begin{cases}
+1,&\chi'=\chi,\\
+0,&\chi'\ne\chi.
+\end{cases}
+\]
+For \(\chi'\ne\chi\), choose \(u\in L\) with
+\(\chi'(u)\ne\chi(u)\). Replacing \(v\) by \(v+u\) permutes
+the summands and multiplies the sum by
+\(\overline{\chi(u)}\chi'(u)\ne1\), so the sum vanishes.
+
+To see that each projector has rank one, note that
+\(\operatorname{tr}(D_v)=0\) for \(v\ne0\). If \(h\ne0\), all
+diagonal entries vanish. If \(h=0\) and \(z\ne0\), the trace is
+the sum of the nontrivial character \(x\mapsto\omega_p^{z\cdot x}\).
+Thus only \(W_0=I\) contributes to the trace in
+Eq.~\eqref{sm:char-projector}, giving
+\(\operatorname{tr}(\Pi_{L,\chi})=1\). The same trace rule and
+the Pauli product law also give
+\[
+\operatorname{tr}(D_v^\dagger D_w)=q\delta_{v,w}.
+\]
+
+Now let \(|\phi\rangle\) be a stabilizer state associated with
+a Lagrangian \(L_0\), and consider a measurement in the basis
+associated with \(L\). Set
+\[
+H=L\cap L_0,\qquad r=\dim_{\mathbb F_p}H,\qquad s=|H|=p^r.
+\]
+For \(v\in H\), the state \(|\phi\rangle\) is an eigenvector of
+\(W_v\). Using the representatives chosen for \(L\), define the
+character \(\chi_0\) on \(H\) by
+\[
+W_v|\phi\rangle=\chi_0(v)|\phi\rangle,\qquad v\in H.
+\]
+For \(v\in L\setminus H\), the equality \(L_0^\perp=L_0\)
+ensures that some \(w\in L_0\) satisfies \([v,w]\ne0\).
+Since \(|\phi\rangle\) is an eigenvector of \(D_w\),
+\[
+\langle\phi|W_v|\phi\rangle
+=\langle\phi|D_w^\dagger W_vD_w|\phi\rangle
+=\omega_p^{[v,w]}\langle\phi|W_v|\phi\rangle.
+\]
+The phase is different from one, so this expectation vanishes.
+Consequently, only the labels in \(H\) contribute to the outcome
+probability. Equation~\eqref{sm:char-projector} and character
+orthogonality on \(H\) give
+\begin{equation}
+\begin{aligned}
+\langle\phi|\Pi_{L,\chi}|\phi\rangle
+&=\frac1q\sum_{v\in H}\overline{\chi(v)}\chi_0(v)\\
+&=\begin{cases}
+s/q,&\chi|_H=\chi_0,\\
+0,&\text{otherwise}.
+\end{cases}
+\end{aligned}
+\label{sm:overlap-value}
+\end{equation}
+
+To describe the support, extend a basis of \(H\) to a basis
+of \(L\) and write the eigenvalue of each generator as a power
+of \(\omega_p\). The condition \(\chi|_H=\chi_0\) fixes the first
+\(r\) exponents and leaves the remaining \(n-r\) free in
+\(\mathbb F_p\). Thus the support is an affine subspace of
+dimension \(n-r\) in the character labels, and the distribution
+is flat on exactly \(k_L=p^{n-r}=q/s\) outcomes.
+For the computational basis, \(W_{(0,z)}=D_{0,z}\) and
+\(\chi_x(0,z)=\omega_p^{z\cdot x}\), so the support is affine
+in the computational labels \(x\) themselves.
+
+In particular, if \(L\cap L_0=\{0\}\), the restriction on
+\(\chi\) is vacuous and \(s=1\). Every pair of vectors from
+the two bases then has squared overlap \(1/q\), so the bases
+are mutually unbiased.
+
+Finally, let \(d=\prod_p q_p\), where \(q_p=p^{n_p}\) and
+the product runs over distinct primes. Two tensor Pauli operators
+commute exactly when their local factors commute on every block.
+Indeed, the local commutation phases are roots of unity of
+pairwise coprime orders, so their product can equal one only
+if each phase equals one.
+
+Let \(M\) be a maximal subgroup of pairwise commuting labels.
+For each \(p\mid d\), the Chinese remainder theorem gives an
+integer \(a_p\) congruent to one modulo \(p\) and zero modulo
+all other primes dividing \(d\). For any \(v=(v_{p'})_{p'}\in M\),
+the multiple \(a_pv\) belongs to \(M\) and agrees with \(v\)
+on block \(p\) while vanishing on all other blocks. Thus \(M\)
+contains each component separately and is the product of its
+block projections.
+Each projection must be maximal commuting, since enlarging it
+would enlarge \(M\). Hence each is a Lagrangian on its block.
+
+Since the local joint eigenspaces are one-dimensional, every
+joint stabilizer state factors into block stabilizer states.
+In a tested product basis \(B=(L_p)_p\), their probabilities
+multiply, so the joint distribution is flat on the Cartesian
+product of the local supports. If \(r_p\) is the dimension of
+the intersection of the state and measurement Lagrangians on
+block \(p\), the support size is
+\[
+k_B=\prod_p p^{n_p-r_p},
+\qquad
+\frac{d}{k_B}=\prod_p p^{r_p}\in\mathbb Z.
+\]
+This proves the forward implications of Theorems~1 and~2.
+
+
+\subsection{MUB constructions and block reconstruction of general states}
+\label{sm:block-reduction}
+
+We first recall the construction of a complete set of MUBs for a
+single block of dimension \(q=p^n\). A symplectic spread \(\Sigma\)
+is a collection of Lagrangian subspaces of the Pauli label space
+such that every nonzero label belongs to exactly one member.
+It contains \(q+1\) members \cite{Kantor2012MUBs}.
+For each \(L\in\Sigma\), let \(\Pi_{L,x}\) denote the rank-one
+projector for outcome \(x\) in the joint eigenbasis of its commuting
+Pauli operators, and let \(I\) denote the block identity.
+
+Distinct members \(L,L'\in\Sigma\) intersect only at zero, so
+Eq.~\eqref{sm:overlap-value} gives
+\(\operatorname{tr}(\Pi_{L,x}\Pi_{L',y})=1/q\) for all outcomes
+\(x,y\). These \(q+1\) bases therefore form a complete set of MUBs.
+
+For a fixed \(L\), let \(\chi_x\) be the character associated with
+outcome \(x\). Thus \(W_v\) has eigenvalue \(\chi_x(v)\) on the
+corresponding basis vector, and its spectral decomposition is
+\begin{equation}
+W_v=\sum_x\chi_x(v)\Pi_{L,x},
+\qquad v\in L.
+\label{sm:pauli-spectral}
+\end{equation}
+In the binary case, these eigenvalues are \(\pm1\).
+Since the spread covers all nonzero Pauli labels, every Hermitian
+Pauli \(P\) agrees up to sign with a representative in a tested
+class. Consequently, in one of the tested bases it has the form
+\begin{equation}
+P=\sum_x\varepsilon_x(P)\Pi_{L,x},
+\qquad \varepsilon_x(P)\in\{1,-1\}.
+\label{sm:binary-pauli-spectral}
+\end{equation}
+
+For general \(q=p^n\), the projectors \(\{\Pi_{L,x}\}_x\) also form
+a Hilbert--Schmidt orthonormal basis for the operators diagonal in
+the measurement basis associated with \(L\). Thus the diagonal part
+of any block operator \(A\) in that basis is
+\[
+\mathcal D_L(A)
+=\sum_x\operatorname{tr}(A\Pi_{L,x})\,\Pi_{L,x}.
+\] Mutual unbiasedness gives $\operatorname{tr}\!\left[
+(\Pi_{L,x}-I/q)(\Pi_{L',y}-I/q)\right]=0 $ when $L\ne L'$. Thus the \(q+1\) traceless diagonal subspaces are pairwise orthogonal. Each has dimension \(q-1\), so together they span the full traceless operator space of dimension \(q^2-1\). Summing the traceless diagonal
+parts of \(A\) and adding its identity component therefore gives
+\begin{equation}
+\begin{aligned}
+A&=\frac{\operatorname{tr}(A)}{q}I
++\sum_{L\in\Sigma}
+\left[\mathcal D_L(A)-\frac{\operatorname{tr}(A)}{q}I\right]\\
+&=\sum_{L\in\Sigma}\mathcal D_L(A)-\operatorname{tr}(A)I.
+\end{aligned}
+\label{sm:mub-reconstruction}
+\end{equation}
+Setting \(A=\rho=|\psi\rangle\langle\psi|\) in Eq.~\eqref{sm:mub-reconstruction}, multiplying by \(\rho\), and taking the trace gives the collision identity
+\begin{equation}
+\sum_{L,x}\bigl[\operatorname{tr}(\rho\Pi_{L,x})\bigr]^2
+=1+\operatorname{tr}(\rho^2)=2 .
+\label{sm:mub-moment}
+\end{equation}
+
+To obtain a constraint on support sizes, suppose now that the outcome distribution is flat in every tested basis. Let \(k_L\) denote the number of outcomes with nonzero probability in the basis associated with \(L\). Each of these outcomes then has probability \(1/k_L\), so $\sum_x\bigl[\operatorname{tr}(\rho\Pi_{L,x})\bigr]^2 =k_L(1/k_L)^2=\frac{1}{k_L}.$ Equation~\eqref{sm:mub-moment} therefore becomes $\sum_{L\in\Sigma}\frac{1}{k_L}=2.$
+
+We now consider a system of dimension \(d=\prod_p q_p\), with \(q_p=p^{n_p}\), and let \(\rho\) be the density operator of a joint pure state. On block \(p\), let \(j_p=(L_p,x_p)\) run over all tested
+basis--outcome pairs, with corresponding projectors \(\Pi_{p,j_p}\).
+Denote the block identity by \(I_p\). Since each tested basis resolves
+\(I_p\), summing over all \(q_p+1\) bases gives \(\sum_{j_p}\operatorname{tr}(A\Pi_{p,j_p})
+=(q_p+1)\operatorname{tr}(A)\) for any block operator \(A\).
+Defining \(F_{p,j_p}=\Pi_{p,j_p}-I_p/(q_p+1)\), we can therefore
+absorb the identity term in Eq.~\eqref{sm:mub-reconstruction} into
+the sum and obtain \(A=\sum_{j_p}\operatorname{tr}(A\Pi_{p,j_p})F_{p,j_p}\).
+
+To extend this reconstruction to the full system, first consider a product operator \(A=\bigotimes_p A_p\). Multiplying the local expansions and using the factorization of the trace gives
+\[
+A=\sum_j
+\operatorname{tr}\left(A\bigotimes_p\Pi_{p,j_p}\right)
+\bigotimes_p F_{p,j_p},
+\]
+where \(j=(j_p)_p\) is a multi-index. Since product operators span
+the joint operator space, this formula extends to every joint operator
+by linearity. In particular,
+\begin{align}
+\rho
+&=\sum_j P(j)\bigotimes_p F_{p,j_p},
+\label{sm:joint-reconstruction}\\
+P(j)
+&=\operatorname{tr}\left(\rho\bigotimes_p\Pi_{p,j_p}\right).
+\notag
+\end{align}
+For each fixed product basis \(B=(L_p)_p\), \(P(j)\) is the probability
+of outcome \((x_p)_p\). Under joint flatness, this probability is either
+zero or \(1/k_B\), where \(k_B\) is the support size in that basis.
+Hence all reconstruction coefficients are rational.
+
+We next use the rationality of the reconstruction coefficients to show
+that the joint pure state factors across the prime-power blocks.
+
+
+\begin{smlemma}
+\label{sm:flat-block-reduction}
+Let \(d=\prod_p q_p\), where \(q_p=p^{n_p}\) and \(p\) runs over
+the distinct prime divisors of \(d\). On each block, fix a complete
+set of stabilizer MUBs, and test all products of these local bases.
+If a normalized pure state \(\rho=|\psi\rangle\langle\psi|\) has
+flat outcome distributions in every tested product basis, then
+\[
+\rho=\bigotimes_p\rho_p,
+\]
+where each \(\rho_p\) is pure and has flat outcome distributions
+in every tested basis on its block.
+\end{smlemma}
+
+\noindent\emph{Proof.}
+Joint flatness implies that every coefficient \(P(j)\) in
+Eq.~\eqref{sm:joint-reconstruction} is zero or the reciprocal of
+an integer, and hence is rational.
+
+We first identify the number fields containing the block projector
+entries in the computational basis. For odd \(p\), the nonzero
+matrix entries and eigenvalues of the commuting representatives
+\(W_v\) are \(p\)th roots of unity. The projector expansion in
+Eq.~\eqref{sm:char-projector} therefore gives entries in
+\(\mathbb Q(\omega_p)\).
+For \(p=2\), some unadjusted representatives satisfy \(D_v^2=-I\),
+so choosing \(W_v^2=I\) may require multiplying by \(i\).
+The resulting representatives have eigenvalues \(\pm1\) and may
+have matrix entries \(\pm i\), giving projector entries in
+\(\mathbb Q(i)\). The same field inclusions hold for \(F_{p,j_p}\),
+since their identity corrections are rational.
+
+Set \(N_p=p\) for odd \(p\), \(N_2=4\) when a binary block is present,
+and \(N=\prod_pN_p\). All block fields are contained in
+\(K=\mathbb Q(\zeta_N)\), where \(\zeta_N\) is a primitive \(N\)th
+root of unity. Equation~\eqref{sm:joint-reconstruction} consequently
+places all entries of \(\rho\) in \(K\).
+
+Fix a block \(p\). Since the moduli \(N_{p'}\) are pairwise coprime,
+the Chinese remainder theorem provides an integer \(a\) satisfying
+\[
+a\equiv-1\pmod{N_p},
+\qquad
+a\equiv1\pmod{N_{p'}}
+\quad (p'\ne p).
+\]
+These congruences imply \(\gcd(a,N)=1\), so
+\(\sigma_p(\zeta_N)=\zeta_N^a\) defines an automorphism of \(K\).
+It sends every \(N_p\)th root of unity to its complex conjugate
+and fixes every \(N_{p'}\)th root for \(p'\ne p\).
+Thus it complex conjugates the entries of \(F_{p,j_p}\) and fixes
+those of all other block factors.
+
+Applying \(\sigma_p\) entrywise to
+Eq.~\eqref{sm:joint-reconstruction} fixes the rational coefficients
+\(P(j)\). Since \(F_{p,j_p}\) is Hermitian,
+\(\overline{F_{p,j_p}}=F_{p,j_p}^{T}\), and therefore
+\[
+\sigma_p(\rho)=\rho^{T_p},
+\]
+where \(T_p\) denotes partial transposition in the computational
+product basis. A field automorphism preserves the vanishing of
+every minor, and hence preserves matrix rank. Purity then gives
+\[
+\operatorname{rank}(\rho^{T_p})
+=\operatorname{rank}(\rho)=1.
+\]
+
+To relate this rank to entanglement, write the Schmidt decomposition
+across block \(p\) and its complement as
+\[
+|\psi\rangle
+=\sum_{\ell=1}^{r}\lambda_\ell
+|e_\ell\rangle\otimes|f_\ell\rangle,
+\qquad \lambda_\ell>0.
+\]
+Both sets of Schmidt vectors are orthonormal, and \(r\) is the
+Schmidt rank. Partial transposes defined in different local bases
+are unitarily equivalent, so we may compute their rank in the
+Schmidt bases. In these coordinates,
+\(|e_\ell\rangle|f_\ell\rangle\) has eigenvalue \(\lambda_\ell^2\).
+For each \(\ell<j\), the partial transpose exchanges
+\(|e_\ell\rangle|f_j\rangle\) and
+\(|e_j\rangle|f_\ell\rangle\) with coefficient
+\(\lambda_\ell\lambda_j\), giving eigenvalues
+\(\pm\lambda_\ell\lambda_j\).
+These are all its nonzero eigenvalues, so
+\[
+\operatorname{rank}(\rho^{T_p})
+=r+2\binom{r}{2}=r^2.
+\]
+Hence \(r=1\). Applying this argument to every block gives
+\(\rho=\bigotimes_p\rho_p\), with each \(\rho_p\) pure.
+
+It remains to establish local flatness. In a tested product basis
+\(B=(L_p)_p\), the probabilities factor as
+\[
+P(j)=\prod_p P_{p,L_p}(x_p),
+\qquad
+P_{p,L_p}(x_p)=\operatorname{tr}(\rho_p\Pi_{p,j_p}).
+\]
+Fix a block \(p\) and choose an outcome of positive probability
+in every other block. Let \(C>0\) be the product of these fixed
+probabilities. Any two positive local probabilities \(u,v\) then
+give positive joint probabilities \(Cu,Cv\). Joint flatness implies
+\(Cu=Cv\), so \(u=v\). Since the block and its tested basis were
+arbitrary, every tested local distribution is flat.
+\hfill\(\square\)
+
+
+
+
+%%%%%%
+
+% Source: memo Sec. 2.2, final paragraph (full support).
+\paragraph{Full-support bases.}
+Each nonternary stabilizer factor has at least one full-support tested
+basis. If every tested support in a block of dimension $q_p$ were
+proper, each size would be at most $q_p/p$ by
+Eq.~\eqref{sm:overlap-value}. The sum of reciprocal support sizes
+would then be at least $(q_p+1)p/q_p>2$, contradicting
+Eq.~\eqref{sm:mub-moment}.
+
+\section{Proof of Theorem~1}
+\label{sm:nonternary}
+This section proves Theorem~1(b)\(\Rightarrow\)(a).
+By Sec.~\ref{sm:block-reduction}, joint flatness implies
+\(\rho=\bigotimes_p\rho_p\), where each \(\rho_p\) is pure and has
+flat distributions in every tested basis on its block.
+Since \(3\nmid d\), every prime divisor of \(d\) is either \(2\)
+or a prime \(p\ge5\). It therefore suffices to prove that, on a
+qubit block of dimension \(2^n\) or a block of dimension \(p^n\)
+with \(p\ge5\), flatness in all tested bases forces a pure state
+to be a stabilizer. Each factor \(\rho_p\) will then be a stabilizer
+state, and their tensor product is also a stabilizer state,
+establishing (a).
+
+\subsection{Qubit case}
+\label{sm:binary}
+Let \(q=2^n\), with \(n\ge1\), and fix an arbitrary binary
+symplectic spread. Suppose that the pure state \(|\psi\rangle\)
+has a flat outcome distribution in every basis of the associated
+stabilizer MUB.
+
+The proof uses a Clifford-invariant lattice over the Gaussian
+integers to compare \(|\psi\rangle\) with the uniform stabilizer
+state \(|+\rangle^{\otimes n}\). In suitable Clifford coordinates,
+the support size of \(|\psi\rangle\) is at least that of the
+uniform state in every tested basis. The MUB collision identity
+forces equality in each basis. The reconstruction formula and
+the phase constraints then show that the two states agree up to
+a global phase.
+
+\subsubsection{Gaussian arithmetic and the common lattice}
+
+ We first introduce the Gaussian
+arithmetic and the lattice that will turn constraints on measurement
+overlaps into divisibility conditions on state coordinates.
+
+
+To accommodate the qubit Pauli phases \(\pm1,\pm i\), we work over
+the Gaussian integers
+\[
+G=\mathbb Z[i]=\{a+bi\mid a,b\in\mathbb Z\}.
+\]
+We also use
+\[
+G[1/2]
+=\left\{\frac{a+bi}{2^m}\;\middle|\;
+a,b\in\mathbb Z,\ m\ge0\right\},
+\]
+which contains the matrix entries of the chosen Clifford
+representatives and their inverses.
+
+Since \(2=-i(1+i)^2\), we therefore set \(\eta=1+i\) and study divisibility by powers of this Gaussian prime to analyze the factors of \(2\). For a nonzero \(c\in G\), define \(v_\eta(c)\) as the largest integer \(k\ge0\) such that \(\eta^k\) divides \(c\). Extend this definition to nonzero Gaussian rationals by
+\[
+v_\eta(a/b)=v_\eta(a)-v_\eta(b),
+\qquad a,b\in G\setminus\{0\}.
+\]
+For a nonzero rational number \(r\), write \(r=2^k a/b\), where \(a,b\) are odd integers, and define \(v_2(r)=k\), the analogous valuation at \(2\). Here we set \(v_\eta(0)=v_2(0)=+\infty\). Since \(2=-i\eta^2\) and odd integers are not divisible by \(\eta\), each factor of \(2\) contributes two factors of \(\eta\). Thus, $v_\eta(r)=2v_2(r).$
+
+Moreover, \(\bar\eta=-i\eta\), so conjugation preserves the exponent
+of \(\eta\). Hence \(v_\eta(\bar c)=v_\eta(c)\) for every nonzero
+\(c\in\mathbb Q(i)\). Since \(c\bar c=|c|^2\) is rational, we obtain
+\begin{equation}
+    \label{eq:vetarelation}
+    2v_\eta(c)
+=v_\eta(c)+v_\eta(\bar c)
+=v_\eta(c\bar c)
+=2v_2(|c|^2).
+\end{equation}
+Dividing by two gives $v_\eta(c)=v_2(|c|^2).$
+
+
+We now organize these divisibility conditions into a lattice of
+coordinate vectors. Identify a vector in \(G^q\) with a function
+\(f:\{0,1\}^n\to G\). All polynomials below are evaluated on bits
+regarded as ordinary integers zero and one.
+
+\begin{smdefinition}[Common Gaussian lattice]
+\label{sm:common-gaussian-lattice}
+\normalfont
+For \(T\subseteq\{1,\ldots,n\}\), define
+\[
+x_T=\prod_{j\in T}x_j,\qquad
+x_\varnothing=1,\qquad
+e_T(x)=\eta^{|T|}x_T.
+\]
+The common Gaussian lattice is
+\[
+R=\bigoplus_{T\subseteq\{1,\ldots,n\}}G e_T.
+\]
+\end{smdefinition}
+
+Every function on \(\{0,1\}^n\) has a unique multilinear expansion
+\(f(x)=\sum_T c_Tx_T\) with \(c_T\in G\) and consequently, 
+\[
+f\in R
+\quad\Longleftrightarrow\quad
+c_T\in\eta^{|T|}G
+\quad\text{for every }T.
+\]
+Thus \(R\) imposes stronger divisibility on coefficients of higher
+degree. For example, when \(n=1\), the lattice \(R\) consists precisely of
+the vectors
+\[
+(a,a+\eta b),\qquad a,b\in G,
+\]
+whose coordinates are the function values \(f(0)\) and \(f(1)\).
+
+Define pointwise multiplication by $(fg)(x)=f(x)g(x).$ The lattice \(R\) is a ring under this product, since
+\(1=e_\varnothing\in R\) and $e_Te_J=\eta^{|T\cap J|}e_{T\cup J}\in R.$ It is also closed under conjugation, because \(\bar e_T=(-i)^{|T|}e_T\) and conjugation preserves \(G\). Moreover, every nonconstant basis function \(e_T\) contains a factor
+of \(\eta\). Consequently, every \(f\in R\) satisfies
+\[
+f(x)\equiv f(0)\pmod{\eta}
+\qquad\text{for all }x\in\{0,1\}^n,
+\]
+which means all coordinate values of \(f\) have the same residue modulo \(\eta\).
+
+\subsubsection{Clifford coordinates and tested bases}
+
+We now relate the common Gaussian lattice \(R\) to the tested
+bases. We first construct Clifford decoders and primitive representatives
+of the state in each basis. We then show that the decoders preserve
+\(R\), describe the remaining bases in graph form, and use their
+overlaps to obtain a full-support coordinate system.
+
+
+A Clifford decoder for a stabilizer basis is a Clifford unitary
+that maps its basis vectors to computational basis vectors, up to
+phases and a permutation. For a tested basis \(L\), applying a
+decoder \(U_L\) before measurement in the computational basis gives,
+after relabelling the outcomes,
+\[
+P_L(x)=|\langle x|U_L|\psi\rangle|^2.
+\]
+
+\begin{smlemma}[Clifford decoders]
+\label{sm:binary-decoders}
+Every \(n\)-qubit stabilizer basis admits a Clifford decoder \(U\) constructed
+from a finite sequence of the single-qubit gates \(H'\), \(S\) and the two-qubit CNOT gate,
+\begin{equation}
+H'=\eta^{-1}
+\begin{pmatrix}
+1&1\\
+1&-1
+\end{pmatrix},
+\qquad
+S=\operatorname{diag}(1,i),
+\qquad
+\mathrm{CNOT}.
+\label{sm:binary-gates}
+\end{equation}
+Both \(U\) and \(U^{-1}\) have matrix entries in \(G[1/2]\).
+\end{smlemma}
+\begin{proof}
+We use the standard facts that every stabilizer basis is Clifford
+equivalent to the computational basis and that Clifford unitaries
+are generated, up to global phase, by \(H\), \(S\), and CNOT \cite{Gottesman1997Stabilizer}.
+
+Choose such a decoder as a finite gate sequence. Replacing each
+\(H\) by \(H'=e^{-i\pi/4}H\) changes only the overall phase, so the
+resulting unitary \(U\) is still a decoder.
+The gates \(H'\), \(S\), and CNOT have entries in \(G[1/2]\).
+Since this ring is closed under addition, multiplication, and
+conjugation, both their product \(U\) and its inverse
+\(U^{-1}=U^\dagger\) have entries in \(G[1/2]\).
+\end{proof}
+
+For a flat distribution, the squared norm of an unnormalized state
+vector equals its support size times the common squared modulus
+of its nonzero coordinates. To compare these quantities across
+tested bases, we use Gaussian-integer representatives with all
+common factors removed. A nonzero vector \(z\in G^q\) is called
+\emph{primitive} if its coordinates have no common Gaussian prime
+divisor.
+
+\begin{smlemma}[A common odd norm factor]
+\label{sm:binary-primitive-norm}
+Let \(\rho=|\psi\rangle\langle\psi|\) be a normalized pure state
+with flat distributions in every basis of a binary stabilizer
+MUB. For each tested basis \(L\), choose a decoder \(U_L\)
+constructed as in Lemma~\ref{sm:binary-decoders}, and write $k_L=2^{b_L}s_L,$ with $ s_L$ odd.
+Each \(U_L|\psi\rangle\) is proportional to a primitive vector \(z_L\in G^q\). The squared norms of these representatives have
+the same positive odd part \(Q\), independent of the tested basis and the chosen decoder. More precisely,
+\[
+\|z_L\|^2=2^{b_L}Q,
+\qquad
+|z_L(x)|^2=\frac{Q}{s_L}
+\quad\text{whenever }z_L(x)\ne0.
+\]
+Consequently, \(s_L\mid Q\) for every tested basis \(L\).
+\end{smlemma}
+
+\noindent\emph{Proof.}
+By Eq.~\eqref{sm:binary-pauli-spectral} and flatness,
+\[
+\operatorname{tr}(\rho P)
+=\sum_x\varepsilon_x(P)P_L(x)\in\mathbb Q
+\]
+for every Hermitian Pauli \(P\), where \(L\) is a tested basis
+in which \(P\) is diagonal. The Hermitian Pauli expansion of
+\(\rho\) therefore has rational coefficients. Since each Pauli
+matrix has entries in \(G\), every matrix entry of \(\rho\)
+belongs to \(\mathbb Q(i)\).
+
+For this pure state, choose an index \(j\) such that \(\psi_j=\langle j|\psi\rangle\ne0\). The corresponding column of
+\(\rho\) is
+\[
+\rho|j\rangle=\overline{\psi_j}\,|\psi\rangle,
+\]
+so it is nonzero and proportional to \(|\psi\rangle\). Since every entry of \(\rho\) lies in \(\mathbb Q(i)\),  its real
+and imaginary parts are rational. We can therefore choose a positive
+integer \(D\) that clears all their denominators. Multiplying the
+column by \(D\) gives a vector in \(G^q\). Dividing its coordinates by their Gaussian greatest common
+divisor produces a primitive vector \(z\in G^q\) proportional to \(|\psi\rangle\).
+
+For each chosen decoder \(U_L\), the vector \(U_Lz\) has entries in
+\(\mathbb Q(i)\), because \(U_L\) has entries in \(G[1/2]\).
+ Clearing its denominators and dividing by the Gaussian
+greatest common divisor of its coordinates gives a primitive vector
+\(z_L\in G^q\) proportional to \(U_L|\psi\rangle\). This establishes the existence of a primitive representative in
+every tested basis.
+
+We next show that for a fixed decoder \(U_L\), any two primitive representatives differ by a Gaussian unit. Indeed, if \(z'=(a/b)z\), with \(a,b\in G\) coprime,
+integrality of \(z'\) forces \(b\) to divide every coordinate of
+\(z\). Primitivity makes \(b\) a unit. Primitivity of \(z'\) then
+makes \(a\) a unit as well. Thus \(z'=uz\), with
+\(u\in\{\pm1,\pm i\}\), and $\|z\|^2=\|z'\|^2$ .
+
+Now we compare representatives obtained from two chosen decoders.
+Set \(V=U_{L'}U_L^\dagger\). Then \(Vz_L\) is proportional to
+\(U_{L'}|\psi\rangle\), and both \(V\) and \(V^{-1}\) have entries
+in \(G[1/2]\). Clear the denominators by choosing \(m\ge0\) such that
+\[
+w=\eta^mVz_L\in G^q.
+\]
+We claim that the greatest common divisor of the coordinates of
+\(w\) is a power \(\eta^t\), with \(t\ge0\), up to a Gaussian unit belonging to $\{\pm1,\pm i\}$.
+Suppose, to the contrary, that a Gaussian prime \(\pi\) coprime
+to \(\eta\) divides every coordinate of \(w\).
+
+Since the denominators in \(\eta^{-m}V^{-1}\) are powers of
+\(\eta\), choose \(r\ge0\) large enough that
+\(A=\eta^{r-m}V^{-1}\) has entries in \(G\).
+Multiplying \(z_L=\eta^{-m}V^{-1}w\) by \(\eta^r\) gives $\eta^r z_L=Aw.$
+Every coordinate of \(Aw\) is a linear combination of the
+coordinates of \(w\) with coefficients in \(G\), and is therefore
+divisible by \(\pi\). Thus \(\pi\mid\eta^r z_L(x)\) for every \(x\).
+Coprimality of \(\pi\) and \(\eta\) then gives
+\(\pi\mid z_L(x)\) for every \(x\), contradicting primitivity.
+
+Since a Gaussian gcd is defined up to a unit, we may choose it
+to be \(\eta^t\). Dividing \(w\) by \(\eta^t\) gives a primitive
+representative of \(U_{L'}|\psi\rangle\). Uniqueness up to a
+Gaussian unit therefore gives
+\[
+z_{L'}=u\eta^{m-t}Vz_L
+      =u\eta^jVz_L,
+\qquad
+u\in\{\pm1,\pm i\},\quad j=m-t\in\mathbb Z.
+\]
+Since \(z_L,z_{L'}\in G^q\) are nonzero, we obtain
+\[
+\|z_{L'}\|^2
+=|u|^2|\eta|^{2j}\|Vz_L\|^2
+=2^j\|z_L\|^2.
+\]
+Removing all factors of \(2\) from either squared norm therefore gives the same positive odd integer, denoted by \(Q\).
+
+The same argument applies to two different chosen decoders for
+a fixed tested basis, since their transition matrix and its inverse
+also have entries in \(G[1/2]\). Thus \(Q\) is independent of both
+the tested basis and the choice of decoder.
+
+Now fix a tested basis \(L\). By flatness,
+\[
+|z_L(x)|^2=\frac{\|z_L\|^2}{k_L}=:M_L
+\qquad\text{whenever }z_L(x)\ne0.
+\]Since these coordinates are Gaussian integers, \(M_L\) is a positive integer. If \(M_L\) were even, the identity
+\(v_\eta(c)=v_2(|c|^2)\) would imply that every nonzero coordinate
+is divisible by \(\eta\). Then \(\eta\) would divide all coordinates
+of \(z_L\), contradicting primitivity. Hence \(M_L\) is odd.
+
+There are \(k_L=2^{b_L}s_L\) nonzero coordinates, so
+\[
+\|z_L\|^2=k_LM_L=2^{b_L}s_LM_L.
+\]
+Since \(s_LM_L\) is odd, it is precisely the odd part \(Q\). Consequently,
+\[
+\|z_L\|^2=2^{b_L}Q,
+\qquad
+|z_L(x)|^2=M_L=\frac{Q}{s_L}
+\quad\text{whenever }z_L(x)\ne0.
+\]
+In particular, \(s_L\mid Q\).
+\hfill\(\square\)
+
+The preceding lemma relates the support sizes in different tested
+bases through the same odd integer \(Q\). We now study the
+divisibility relations among coordinates encoded by \(R\).
+To use these relations across the tested bases, we first show
+that the chosen Clifford decoders preserve \(R\).
+
+\begin{smlemma}[Clifford invariance of the common lattice]
+\label{sm:binary-lattice-invariance}
+Any unitary \(U\) obtained by a finite sequence of the gates in
+Eq.~\eqref{sm:binary-gates} satisfies
+\[
+U(R)=R.
+\]
+In particular, this holds for every chosen Clifford decoder.
+\end{smlemma}
+
+\noindent\emph{Proof.}
+For one bit, write a vector in \(R\) as \((a,a+\eta b)\).
+The gate \(H'\) sends it to
+\[
+H'(a,a+\eta b)=(\bar\eta a+b,-b).
+\]
+Both coordinates lie in \(G\), and their difference is
+\(\bar\eta a+2b\in\eta G\), so the image belongs to \(R\).
+Since \((H')^2=-iI\), its inverse preserves \(R\) as well.
+
+The gates \(S\) and \(S^{-1}\) multiply the second coordinate
+by \(i\) and \(-i\). They preserve the difference condition because
+\(i-1,-i-1\in\eta G\). Each basis function \(e_T\) is a product of the one-bit functions
+\(1\) and \(\eta x_j\). Thus the same calculations show that these
+gates preserve \(R\) when applied to any single qubit.
+
+For CNOT, the target-bit substitution satisfies
+\[
+\eta(x\oplus y)
+=\eta x+\eta y-\frac{2}{\eta}(\eta x)(\eta y).
+\]
+The coefficient \(2/\eta=\bar\eta\) lies in \(G\), so this
+substitution sends the generators \(\eta x_j\) of \(R\) into
+\(R\). Closure under pointwise multiplication gives invariance
+under CNOT. Since CNOT is its own inverse, every generating gate
+and its inverse preserve \(R\).
+\hfill\(\square\)
+
+To establish membership in \(R\) from conditions on overlaps, we introduce
+a scaled inner product. For coordinate vectors \(f,g\in\mathbb C^q\), define
+\[
+\mathcal B(f,g)
+=\eta^{-n}\sum_{x\in\{0,1\}^n}\overline{f(x)}g(x).
+\]
+The following criterion relates the divisibility of these pairings to the divisibility of the
+coefficients in the lattice basis \(\{e_T\}\).
+
+\begin{smlemma}[Pairing criterion]
+\label{sm:binary-perfect-pairing}
+For every \(g\in\mathbb C^q\) and integer \(a\ge0\),
+\begin{equation}
+\mathcal B(R,g)\subseteq\eta^aG
+\quad\Longleftrightarrow\quad
+g\in\eta^aR.
+\label{sm:binary-pairing}
+\end{equation}
+The left-hand side means that \(\mathcal B(f,g)\in\eta^aG\) for every \(f\in R\).
+\end{smlemma}
+
+\noindent\emph{Proof.}
+For one bit, let \(b_0(x)=1\) and \(b_1(x)=\eta x\). Denote the pairing matrix \(A_1\) by
+\[
+(A_1)_{rs}=\mathcal B(b_r,b_s),
+\qquad r,s\in\{0,1\}.
+\]
+Thus \(A_1\) records the values of the pairing on pairs of basis vectors. By linearity, if
+\(g=d_0b_0+d_1b_1\), then
+\[
+\begin{pmatrix}
+\mathcal B(b_0,g)\\
+\mathcal B(b_1,g)
+\end{pmatrix}
+=
+A_1
+\begin{pmatrix}
+d_0\\d_1
+\end{pmatrix}.
+\]
+In other words, \(A_1\) converts the coefficients of \(g\) into its pairings with the basis vectors.
+
+Using \(b_0=(1,1)\) and \(b_1=(0,\eta)\), we obtain
+\[
+A_1
+=\eta^{-1}
+\begin{pmatrix}
+2&\eta\\
+\bar\eta&2
+\end{pmatrix}
+=
+\begin{pmatrix}
+\bar\eta&1\\
+-i&\bar\eta
+\end{pmatrix}.
+\]
+Its determinant is the Gaussian unit \(-i\), and its inverse is
+\[
+A_1^{-1}
+=
+\begin{pmatrix}
+\eta&-i\\
+-1&\eta
+\end{pmatrix},
+\]
+which also has entries in \(G\). Hence the coefficients of \(g\)
+can be recovered from these pairing values using
+Gaussian-integer coefficients.
+
+For \(n\) bits, each basis function \(e_T\) is a product of
+one-bit basis functions, and the pairing of two such products
+factors into the corresponding one-bit pairings.
+In the corresponding tensor-product ordering, the pairing
+matrix is therefore $A=A_1^{\otimes n}$. Its inverse is \((A_1^{-1})^{\otimes n}\), which again has
+entries in \(G\).
+
+Write \(g=\sum_T d_Te_T\), with \(d_T\in\mathbb C\). Denote \(A=(A_{ST})_{S,T}\) by the pairing matrix in the basis
+\(\{e_T\}\), given by \(A_{ST}=\mathcal B(e_S,e_T).\) By linearity in the second argument,
+\[
+\mathcal B(e_S,g)=\sum_T A_{ST}d_T.
+\]
+Thus the pairing values are Gaussian-integer linear combinations of the coefficients \(d_T\). Conversely, since \(A^{-1}\) also has entries in \(G\), each coefficient \(d_T\) is a Gaussian-integer linear combination of these pairing values. Consequently,
+\[
+\mathcal B(e_S,g)\in\eta^aG\ \text{for every }S
+\quad\Longleftrightarrow\quad
+d_T\in\eta^aG\ \text{for every }T.
+\]
+Since \(\{e_S\}\) is a \(G\)-basis of \(R\), the left-hand condition is equivalent to \(\mathcal B(R,g)\subseteq\eta^aG\).
+The right-hand condition is precisely \(g\in\eta^aR\), proving the claim.
+\hfill\(\square\)
+
+To connect the pairing criterion with measurement overlaps,
+choose one tested basis and apply a Clifford decoder to make
+it computational. Its label space is $L_{\mathrm{comp}}=\{(0,z):z\in\mathbb F_2^n\}.$
+
+Every other member \(L\) of the transformed spread satisfies
+\(L\cap L_{\mathrm{comp}}=\{0\}\). Thus projection onto the first coordinate
+is injective on \(L\). Since both \(L\) and \(\mathbb F_2^n\) have dimension \(n\), this projection is an isomorphism. Consequently,
+\[
+L=L_M=\{(h,Mh):h\in\mathbb F_2^n\},
+\qquad M\in\mathbb F_2^{n\times n}.
+\]
+The Pauli commutation condition further implies \(M=M^{\mathsf T}\) \cite{Bandyopadhyay2002New}.
+
+For each \(M\) and each \(y\in\mathbb F_2^n\), define the unnormalized computational-basis coordinate function,
+\[
+f_{M,y}(x)=i^{Q_M(x)}(-1)^{y\cdot x},
+\qquad x\in\mathbb F_2^n,
+\]
+where
+\[
+Q_M(x)=
+\sum_j M_{jj}x_j
++2\sum_{j<k}M_{jk}x_jx_k
+\pmod 4.
+\]
+Here \(Q_M\) is evaluated using the integer representatives \(0,1\) of the matrix entries and bits, while \(y\cdot x\)
+is computed modulo \(2\). 
+
+Define the diagonal unitary $A_M|x\rangle=i^{Q_M(x)}|x\rangle.$ The unitary \(A_M\) implements the discrete symplectic shear \((h,z)\mapsto(h,z+Mh)\), analogous to a quadratic phase gate in continuous-variable Gaussian systems. Recall from Eq.~\eqref{sm:pauli} that, in the binary case, $D_{h,Mh}|x\rangle
+=(-1)^{(Mh)\cdot x}|x\oplus h\rangle$. Using \(x_j\oplus h_j=x_j+h_j-2x_jh_j\) in the definition of \(Q_M\) gives
+\[
+Q_M(x\oplus h)-Q_M(x)
+=Q_M(h)+2(Mh)\cdot x\pmod4.
+\]
+Consequently,
+\[
+A_MD_{h,0}A_M^\dagger
+=i^{Q_M(h)}D_{h,Mh}.
+\]
+This identity expresses the covariance of Pauli displacement
+operators under the symplectic shear implemented by \(A_M\). 
+
+\begin{smlemma}[Tested basis vectors in the common lattice]
+\label{sm:binary-graph-vectors}
+For each remaining tested class \(L_M\), the vectors $\bigl\{q^{-1/2}f_{M,y}:y\in\mathbb F_2^n\bigr\}$ form an orthonormal joint eigenbasis. Moreover, \(f_{M,y}\in R\) for every \(y\in\mathbb F_2^n\).
+\end{smlemma}
+
+\noindent\emph{Proof.}
+The Fourier vectors \(\chi_y(x)=(-1)^{y\cdot x}\) satisfy $D_{h,0}\chi_y=(-1)^{y\cdot h}\chi_y.$
+Thus, \(A_M\chi_y=f_{M,y}\) and
+\[
+\begin{aligned}
+D_{h,Mh}f_{M,y}
+&=i^{-Q_M(h)}(-1)^{y\cdot h}f_{M,y},
+\end{aligned}
+\]
+which implies that they are joint eigenvectors of the Pauli operators with labels in \(L_M\). Since the vectors \(q^{-1/2}\chi_y\) form an orthonormal basis and \(A_M\) is unitary, the vectors \(q^{-1/2}f_{M,y}\) do as well.
+
+It remains to show that \(f_{M,y}\in R\). For any nonzero complex number \(a\) and \(t\in\{0,1\}\),
+we have \(a^t=1+(a-1)t\). Applying this identity with \(a=i\) or \(a=-1\) gives
+\[
+i^{x_j}=1+(i-1)x_j,\qquad
+(-1)^{x_j}=1-2x_j,\qquad
+(-1)^{x_jx_k}=1-2x_jx_k.
+\]Each belongs to \(R\), because \(i-1=i\eta\) and \(2=-i\eta^2\) give the required divisibility of its
+multilinear coefficients. Moreover,
+\[
+f_{M,y}(x)=
+\prod_j\bigl(i^{x_j}\bigr)^{M_{jj}}
+\prod_{j<k}\bigl((-1)^{x_jx_k}\bigr)^{M_{jk}}
+\prod_j\bigl((-1)^{x_j}\bigr)^{y_j}.
+\]
+Closure of \(R\) under pointwise multiplication therefore gives \(f_{M,y}\in R\).
+\hfill\(\square\)
+
+The preceding lemma places every graph vector \(f_{M,y}\) in \(R\). We now show that their Gaussian-integer linear combinations exhaust \(R\). This will allow us to apply the
+pairing criterion using overlaps with the tested basis vectors.
+
+\begin{smlemma}[Generation of the common lattice]
+\label{sm:binary-generation}
+After any tested basis has been made computational, the unnormalized vectors \(f_{M,y}\) from all \(q\) remaining
+tested bases generate \(R\) over \(G\).
+\end{smlemma}
+
+\noindent\emph{Proof.}
+Let \(H\subseteq R\) be the \(G\)-span of all these vectors \(f_{M,y}\).
+We first show that
+\[
+R=H+\eta R.
+\]
+
+Choose one vector \(v_r\) from each of the \(q\) remaining tested bases, with \(r=1,\ldots,q\), and define
+\[
+K_{rs}=\mathcal B(v_r,v_s)
+=\eta^{-n}\langle v_r,v_s\rangle.
+\]
+Each \(v_r\) has squared norm \(q\). For \(r\ne s\), mutual unbiasedness gives
+\[
+|\langle v_r,v_s\rangle|^2=q.
+\]
+Using \(q=2^n\) and the relation \(v_\eta(c)=v_2(|c|^2)\), we therefore obtain
+\[
+v_\eta(K_{rs})=
+\begin{cases}
+n,&r=s,\\
+0,&r\ne s.
+\end{cases}
+\]
+The ordinary overlaps belong to \(G\), so these valuations
+also show that every entry of \(K\) belongs to \(G\).
+
+Let \(K=(K_{rs})_{r,s=1}^q\) be the corresponding pairing matrix, and reduction modulo \(\eta\) gives
+\[
+K\bmod\eta=I_q+J,
+\]
+where \(J\) is the \(q\times q\) all-ones matrix. Over \(\mathbb F_2\), the evenness of \(q\) implies
+\[
+J^2=qJ=0,
+\qquad
+(I_q+J)^2=I_q.
+\]
+Thus \(K\bmod\eta\) is invertible and $
+(K\bmod\eta)^{-1}=I_q+J.$
+
+To see the independence of selected vectors, suppose
+\[
+\sum_{s=1}^q c_sv_s\in\eta R,
+\qquad c_s\in G.
+\]
+Because \(\mathcal B(R,R)\subseteq G\), pairing with each \(v_r\) gives
+\[
+\sum_{s=1}^q K_{rs}c_s\in\eta G.
+\]
+Invertibility of \(K\bmod\eta\) then forces every \(c_s\in\eta G\). Hence the selected vectors are linearly
+independent in \(R/\eta R\). This quotient has dimension \(q\) over \(\mathbb F_2\), so
+their residue classes form a basis. Consequently, \(R=H+\eta R\).
+
+We next show that \(H\) contains \(qG^q\).
+Fix any one graph basis. For every
+\(x_0\in\mathbb F_2^n\), Fourier orthogonality gives
+\[
+\begin{aligned}
+\sum_y(-1)^{y\cdot x_0}f_{M,y}(x)
+&=i^{Q_M(x)}
+  \sum_y(-1)^{y\cdot(x+x_0)}\\
+&=q\,i^{Q_M(x_0)}\delta_{x,x_0}.
+\end{aligned}
+\]
+The phase \(i^{Q_M(x_0)}\in\{1,i,-1,-i\}\) is a Gaussian unit. Thus \(q\) times every computational coordinate vector
+belongs to \(H\), proving
+\[
+qG^q\subseteq H.
+\]
+
+Finally, since \(H\) is a \(G\)-module, iteration of
+\(R=H+\eta R\) yields
+\[
+R=H+\eta^mR
+\qquad\text{for every }m\ge1.
+\]
+Taking \(m=2n\) and using \(\eta^{2n}=i^nq\), we have
+\[
+\eta^{2n}R\subseteq qG^q\subseteq H.
+\]
+Therefore \(R=H\), as required.
+\hfill\(\square\)
+
+
+The generation lemma allows us to test the pairing criterion
+using overlaps with the remaining tested bases.
+Combining it with the primitive norm formula, we now identify
+a tested basis in which every state coordinate is nonzero. 
+
+Under the assumptions of
+Lemma~\ref{sm:binary-primitive-norm}, write
+\(k_L=2^{b_L}s_L\) with \(s_L\) odd, and let \(Q\) be the
+common positive odd integer from that lemma.
+
+Choose a tested basis \(L_0\) maximizing \(b_L\), and apply
+a chosen decoder to make it computational, transforming
+the state and all tested bases accordingly.
+Let \(z\in G^q\) be a primitive representative in these coordinates.
+For each transformed tested basis \(L\), choose a decoder
+\(U_L\) as in Lemma~\ref{sm:binary-decoders}.
+
+Here \(U_Lz\) is the directly decoded vector, without further
+rescaling, and need not be primitive, whereas \(z_L\) denotes
+a primitive representative of the same decoded state.
+
+\begin{smlemma}[Full-support coordinates]
+\label{sm:binary-full-support}
+The support size in \(L_0\) is \(k_{L_0}=q\), and the primitive representative \(z\) satisfies
+\[
+z\in R,\qquad
+|z(x)|^2=Q,\quad \forall x,\qquad
+\|z\|^2=qQ.
+\]
+For each tested basis \(L\), let \(U_L\) be a decoder chosen
+as in Lemma~\ref{sm:binary-decoders}. Then \(U_Lz\in R\), and
+for every \(y\) such that \((U_Lz)(y)\ne0\),
+\begin{align}
+|(U_Lz)(y)|^2
+&=\frac{qQ}{k_L}
+ =2^{n-b_L}\frac{Q}{s_L},\notag\\
+v_\eta((U_Lz)(y))
+&=n-b_L.
+\label{sm:binary-decoded-valuation}
+\end{align}
+\end{smlemma}
+
+\noindent\emph{Proof.}
+Choose any tested basis \(L_0\) maximizing \(b_L\), and put \(b=b_{L_0}\).
+Apply a chosen decoder $U_{L_0}$ to make \(L_0\) computational,
+transforming the state and all tested bases accordingly.
+Let \(z\in G^q\) be a primitive representative in these
+coordinates. By Lemma~\ref{sm:binary-primitive-norm},
+\[
+\|z\|^2=2^bQ.
+\]
+
+Consider any remaining tested basis, whose normalized vectors
+are \(q^{-1/2}f_{M,y}\), and write its support size as \(k_M=2^{b_M}s_M\).
+For an outcome of positive probability, flatness gives
+\[
+\frac{|\langle f_{M,y},z\rangle|^2}
+     {q\|z\|^2}
+=\frac1{k_M}.
+\]
+Consequently,
+\[
+|\langle f_{M,y},z\rangle|^2
+=2^{n+b-b_M}\frac{Q}{s_M}.
+\]
+The quotient \(Q/s_M\) is an odd integer by
+Lemma~\ref{sm:binary-primitive-norm}. Hence
+\[
+v_\eta(\langle f_{M,y},z\rangle)
+=v_2\!\left(|\langle f_{M,y},z\rangle|^2\right)
+=n+b-b_M\ge n,
+\]
+where the inequality follows from the maximality of \(b\).
+Zero overlaps satisfy the same lower bound by convention.
+
+Both \(f_{M,y}\) and \(z\) have Gaussian-integer coordinates,
+so their ordinary overlap belongs to \(G\).
+The valuation bound therefore implies
+\[
+\mathcal B(f_{M,y},z)
+=\eta^{-n}\langle f_{M,y},z\rangle\in G.
+\]
+By Lemma~\ref{sm:binary-generation}, the graph vectors
+generate \(R\), so \(\mathcal B(R,z)\subseteq G\).
+The pairing criterion, Eq.~\eqref{sm:binary-pairing} with
+\(a=0\), now gives \(z\in R\).
+
+All coordinates of a vector in \(R\) agree modulo \(\eta\).
+Since \(z\) is primitive, at least one coordinate is not
+divisible by \(\eta\), and therefore none is.
+In particular, every coordinate is nonzero.
+Thus \(k_{L_0}=q=2^n\), which gives \(b=n\).
+The norm formula and flatness then yield
+\[
+\|z\|^2=qQ,
+\qquad
+|z(x)|^2=Q
+\quad\text{for every }x.
+\]
+Since \(L_0\) was an arbitrary maximizing basis, every such
+basis has full support.
+
+Finally, every chosen decoder \(U_L\) preserves \(R\) by
+Lemma~\ref{sm:binary-lattice-invariance}, so \(U_Lz\in R\).
+Unitarity preserves its squared norm \(qQ\), and flatness gives
+\[
+|(U_Lz)(y)|^2
+=\frac{qQ}{k_L}
+=2^{n-b_L}\frac{Q}{s_L}
+\]
+on every occupied coordinate. Since \(Q/s_L\) is odd, the valuation identity gives
+\[
+v_\eta((U_Lz)(y))=n-b_L,
+\]
+proving Eq.~\eqref{sm:binary-decoded-valuation}.
+\hfill\(\square\)
+
+The following lemma shows that a diagonal Clifford can adjust
+the coordinate phases of a vector \(w\in R\), while preserving their squared
+moduli, so that all coordinates have the same invertible residue
+modulo \(4G\).
+Equivalently, their real parts agree modulo \(4\), as do their
+imaginary parts.
+A vector with this common-residue property is called
+\emph{canonical}.
+
+\begin{smlemma}[Canonical phases]
+\label{sm:binary-canonical}
+Let \(w\in R\) satisfy \(|w(x)|^2=Q\) for every \(x\), where
+\(Q\) is a positive odd integer. There exists a diagonal Clifford \(D\), generated by the gates
+in Eq.~\eqref{sm:binary-gates} and with Gaussian-unit diagonal
+entries, such that
+\[
+(Dw)(x)\equiv w(0)\pmod{4G}
+\qquad\text{for every }x.
+\]
+In particular, \(Dw\in R\) is canonical.
+\end{smlemma}
+
+\noindent\emph{Proof.}
+Let \(c=w(0)\) and \(h=\bar c\,w\in R\). Since \(Q=|c|^2\) is an odd sum of two integer squares,
+\(Q\equiv1\pmod4\). Thus,
+\[
+h(0)=Q\equiv1\pmod4,
+\qquad
+|h(x)|^2=Q^2\equiv1\pmod8.
+\]
+A Gaussian integer whose squared modulus is \(1\) modulo \(8\)
+has one odd component and one component divisible by \(4\).
+Its residue modulo \(4G\) is therefore one of \(1,-1,i,-i\).
+Consequently, there are unique Boolean functions
+\(\alpha,\beta:\mathbb F_2^n\to\{0,1\}\) such that
+\[
+h(x)\equiv i^{\alpha(x)}(-1)^{\beta(x)}\pmod{4G},
+\qquad
+\alpha(0)=\beta(0)=0.
+\]
+
+Multilinear coefficients on the Boolean cube are recovered by
+integer inclusion--exclusion, so coordinatewise congruences
+also hold coefficientwise.
+Reducing the preceding congruence modulo \(\eta^2G=2G\) gives
+\[
+h(x)\equiv1+(i-1)\alpha(x)\pmod{\eta^2G}.
+\]
+Write \(\alpha(x)=\sum_T a_Tx_T\), with \(a_T\in\mathbb Z\).
+Since \(h\in R\), every coefficient of degree at least two
+is divisible by \(\eta^2\). Hence
+\[
+(i-1)a_T\in\eta^2G
+\qquad (|T|\ge2).
+\]
+Using \(i-1=i\eta\), this implies
+\(a_T\in\eta G\cap\mathbb Z=2\mathbb Z\).
+Thus \(\alpha\) is affine over \(\mathbb F_2\), and
+\(\alpha(0)=0\) makes it linear.
+
+Let \(A\) be the diagonal unitary with entries
+\(i^{\alpha(x)}\).
+For some subset \(J_\alpha\) of the bit positions,
+\[
+\alpha(x)\equiv
+\sum_{j\in J_\alpha}x_j
+-2\sum_{\substack{j<k\\j,k\in J_\alpha}}x_jx_k
+\pmod4.
+\]
+Therefore \(A\) is a product of \(S\) gates and
+controlled-\(Z\) gates.
+Here \(\mathrm{CZ}=\operatorname{diag}(1,1,1,-1)\) is obtained
+by conjugating CNOT with \(H'\) on its target qubit.
+Thus \(A\) belongs to the chosen gate group and preserves \(R\).
+
+The vector \(g=A^\dagger h\) consequently belongs to \(R\) and
+satisfies
+\[
+g(x)\equiv(-1)^{\beta(x)}
+=1-2\beta(x)\pmod{4G}.
+\]
+Write \(\beta(x)=\sum_T b_Tx_T\), with \(b_T\in\mathbb Z\).
+For \(|T|\ge3\), the corresponding coefficient of \(g\)
+is divisible by \(\eta^3\).
+Since \(4G\subseteq\eta^3G\), coefficientwise comparison gives
+\[
+2b_T\in\eta^3G
+\qquad (|T|\ge3).
+\]
+As \(v_\eta(2)=2\), every such \(b_T\) is even.
+Hence \(\beta\) is quadratic over \(\mathbb F_2\).
+The diagonal unitary \(B\) with entries
+\((-1)^{\beta(x)}\) is therefore a product of
+\(Z=S^2\) gates and controlled-\(Z\) gates.
+
+Set \(D=BA^\dagger\).
+It belongs to the chosen gate group, has Gaussian-unit
+diagonal entries, and satisfies \(Dh\equiv\mathbf1\pmod{4G}\).
+Since \(h=\bar c\,w\), multiplication by \(c\) gives
+\[
+QDw\equiv c\,\mathbf1\pmod{4G}.
+\]
+The congruence \(Q\equiv1\pmod4\) now yields
+\((Dw)(x)\equiv c\pmod{4G}\) for every \(x\).
+This common residue is invertible because
+\(c\bar c=Q\equiv1\pmod4\).
+Finally, Clifford invariance of \(R\) gives \(Dw\in R\).
+\hfill\(\square\)
+
+Apply Lemma~\ref{sm:binary-canonical} to make \(z\) canonical,
+transforming all tested bases accordingly.
+For every tested basis with full support, replace its decoder
+\(U_L\) by \(D_LU_L\), where \(D_L\) is a diagonal Clifford
+that makes \(U_Lz\) canonical.
+These diagonal factors multiply coordinates by Gaussian units,
+so they preserve squared moduli, supports, and primitivity.
+All chosen decoders remain in the group generated by
+Eq.~\eqref{sm:binary-gates}.
+
+For \(a,\beta\in\mathbb F_2^n\), define translations and
+modulations by
+\[
+(X_af)(x)=f(x\oplus a),
+\qquad
+(Z_\beta f)(x)=(-1)^{\beta\cdot x}f(x).
+\]
+
+The canonical phase choice restricts how translations can
+appear in another full-support coordinate system.
+
+\begin{smlemma}[Reality of translations]
+\label{sm:binary-reality}
+For every chosen decoder \(U\) of a tested full-support basis,
+\[
+UX_aU^\dagger
+\]
+is a real signed permutation matrix for every
+\(a\in\mathbb F_2^n\).
+\end{smlemma}
+
+\noindent\emph{Proof.}
+First, consider any canonical vector \(w\in R\) satisfying
+\(|w(x)|^2=Q\) for every \(x\), with \(Q\) odd.
+The following argument shows that
+\(\operatorname{Re}w\in R\).
+
+Write
+\[
+w=c+\sum_{T\ne\varnothing}g_Te_T,
+\qquad c=w(0),\quad g_T\in G.
+\]
+All products below are pointwise.
+In the expansion of \(w^2\), every cross term belongs to \(2R\).
+For \(|T|\ge2\),
+\[
+e_T^2=\eta^{|T|}e_T\in2R.
+\]
+For \(T=\{j\}\), canonicality gives
+\[
+\eta g_{\{j\}}
+=w(\varepsilon_j)-w(0)\in4G,
+\]
+where \(\varepsilon_j\) is the bit vector with a single \(1\)
+in position \(j\).
+Thus \(g_{\{j\}}\in\eta^3G\), and
+\[
+g_{\{j\}}^2e_{\{j\}}^2
+=\eta g_{\{j\}}^2e_{\{j\}}\in2R.
+\]
+Consequently,
+\[
+w^2\equiv c^2\equiv Q\pmod{2R},
+\]
+where the second congruence follows from
+\(c^2-c\bar c=c(c-\bar c)\in2G\).
+
+Since \(w\bar w=Q\) pointwise,
+\[
+Q\operatorname{Re}w
+=\frac{w^2+Q}{2}\,\bar w\in R.
+\]
+The multilinear coefficients of \(\operatorname{Re}w\) are
+integers. Since \(Q\) is odd and therefore coprime to \(\eta\),
+it can be cancelled from the coefficient divisibility
+conditions defining \(R\). Hence \(\operatorname{Re}w\in R\).
+
+Apply this conclusion to the canonical vector \(w=Uz\).
+Then \(Uz+\overline{Uz}\in2R\).
+Because \(U^\dagger\) preserves \(R\),
+\begin{equation}
+r:=z+A\bar z\in2R,
+\qquad A=U^\dagger\bar U.
+\label{sm:binary-conjugation}
+\end{equation}
+Here overbars denote entrywise conjugation.
+
+The gate identities
+\[
+\bar H'=iH',
+\qquad
+\bar S=ZS,
+\qquad
+\overline{\mathrm{CNOT}}=\mathrm{CNOT},
+\]
+show that \(U\) and \(\bar U\) induce the same action on
+Pauli labels. Thus \(A\) fixes every Pauli label.
+Its conjugation signs on Hermitian Paulis form a character
+of the label space. By nondegeneracy of the commutation form,
+this character is implemented by conjugation with a Pauli.
+After removing that Pauli, the remaining operator commutes
+with the full Pauli basis and is therefore scalar.
+Consequently,
+\[
+A=\gamma Z_\beta X_t,
+\qquad t,\beta\in\mathbb F_2^n.
+\]
+
+Since \(A\) has entries in \(G[1/2]\) and is unitary,
+\(\gamma\in G[1/2]\) and \(|\gamma|=1\).
+The valuation identity gives \(v_\eta(\gamma)=0\).
+As \(G[1/2]=G[1/\eta]\), this implies
+\(\gamma\in G\), and hence
+\[
+\gamma\in\{1,-1,i,-i\}.
+\]
+
+Let \(c=z(0)\). Canonicality gives
+\[
+r(\varepsilon_j)-r(0)
+\equiv
+\gamma\bigl((-1)^{\beta_j}-1\bigr)\bar c
+\pmod{4G}.
+\]
+If \(\beta_j=1\), this difference has \(\eta\)-valuation \(2\),
+because \(c\) is not divisible by \(\eta\).
+However, \(r\in2R\) requires
+\[
+r(\varepsilon_j)-r(0)\in2\eta G,
+\]
+whose elements have valuation at least \(3\).
+Thus every \(\beta_j=0\), so \(A=\gamma X_t\).
+
+In particular, \(A\) commutes with every translation \(X_a\).
+Using \(\bar U=UA\),
+\[
+\begin{aligned}
+\overline{UX_aU^\dagger}
+&=\bar U X_aU^{\mathsf T}\\
+&=UA X_aA^\dagger U^\dagger\\
+&=UX_aU^\dagger.
+\end{aligned}
+\]
+Hence \(UX_aU^\dagger\) is real.
+It is also a Pauli operator, so its nonzero entries are
+\(\pm1\), with exactly one in each row and column.
+\hfill\(\square\)
+
+
+Let \(\varepsilon_j\) be the bit vector with a single \(1\) in
+position \(j\), and let \(\mathbf1(x)=1\) for every \(x\).
+To compare \(z\) with \(\mathbf1\), consider the change in \(z(x)\)
+when the \(j\)th bit is flipped,
+\[
+\bigl((I-X_{\varepsilon_j})z\bigr)(x)
+=z(x)-z(x\oplus\varepsilon_j).
+\]
+For a tested basis with full support, Lemma~\ref{sm:binary-reality}
+shows that \(UX_{\varepsilon_j}U^\dagger\) is a real signed
+permutation. Each coordinate of \(U(I-X_{\varepsilon_j})z\) is
+therefore a sum or difference of two coordinates of \(Uz\).
+Since \(Uz\) is canonical, either combination is divisible by
+\(2\). The next lemma extends this divisibility to all tested
+bases and uses the pairing criterion to obtain the stronger
+conclusion that the translation difference belongs to
+\(2R=\eta^2R\).
+
+\begin{smlemma}[Translation descent]
+\label{sm:binary-translation-descent}
+For the canonical vector \(z\) chosen above,
+\[
+(I-X_{\varepsilon_j})z\in\eta^2R
+\qquad (j=1,\ldots,n).
+\]
+Consequently,
+\begin{equation}
+z-\mathbf1\in\eta R.
+\label{sm:binary-descent}
+\end{equation}
+\end{smlemma}
+
+\noindent\emph{Proof.}
+Fix \(a=\varepsilon_j\) and set \(g=(I-X_a)z\).
+For a tested basis \(L\) with chosen decoder \(U\), put
+\[
+w=Uz,\qquad P=UX_aU^\dagger.
+\]
+Then \(Ug=w-Pw\). Since \(U\) is Clifford, \(P\) is a Pauli
+operator and permutes the coordinates up to Gaussian units.
+The first step is to prove that \(Ug\in\eta^2G^q\) for every
+tested basis. Recall from Eq.~\eqref{sm:binary-decoded-valuation}
+that if \(k_L=2^{b_L}s_L\) with \(s_L\) odd, then every nonzero
+coordinate of \(w\) has \(\eta\)-valuation \(n-b_L\).
+
+\medskip
+\noindent\emph{Case 1. Full support (\(k_L=q\)).}
+By Lemma~\ref{sm:binary-reality}, each coordinate of \(w-Pw\)
+has the form \(w(x)\pm w(y)\). Canonicality gives
+\(w(x)\equiv w(y)\pmod{4G}\), so both the sum and the
+difference lie in \(2G=\eta^2G\).
+
+\medskip
+\noindent\emph{Case 2. Half support (\(k_L=q/2\)).}
+Here \(b_L=n-1\), so every nonzero coordinate of \(w\) contains
+exactly one factor of \(\eta\). Write
+\[
+w=\eta v,\qquad v\in G^q,\qquad
+S=\{x\in\mathbb F_2^n\mid w(x)\ne0\}.
+\]
+Since \(Ug=\eta(v-Pv)\), it suffices to show that \(v\) and
+\(Pv\) agree modulo \(\eta\). Every nonzero coordinate of \(v\)
+has valuation zero and hence reduces to \(1\) in
+\(G/\eta G\simeq\mathbb F_2\). Thus
+\[
+v(x)\bmod\eta=\mathbf1_S(x)
+=\begin{cases}
+1,&x\in S,\\
+0,&x\notin S.
+\end{cases}
+\]
+The same holds for \(Pv\) on its own support, since \(P\) only
+permutes coordinates and multiplies them by Gaussian units.
+The remaining task is therefore to show that \(P\) preserves \(S\).
+
+First, the lattice condition determines the shape of \(S\).
+Write \(v(x)=\sum_T d_Tx_T\) with \(d_T\in G\).
+Since \(w=\eta v\in R\) by Lemma~\ref{sm:binary-lattice-invariance},
+\[
+\eta d_T\in\eta^{|T|}G
+\quad\Longrightarrow\quad
+d_T\in\eta G\quad\text{for }|T|\ge2.
+\]
+All terms of degree at least two vanish modulo \(\eta\), so
+the support indicator is an affine function of the form
+\[
+\mathbf1_S(x)=\delta+\beta\cdot x
+\quad\text{in }\mathbb F_2,\qquad
+\delta\in\mathbb F_2,\quad \beta\in\mathbb F_2^n.
+\]
+Since \(|S|=q/2\), this function is nonconstant and \(\beta\ne0\).
+Thus \(S\) is the affine hyperplane
+\[
+S=\{x\in\mathbb F_2^n\mid\beta\cdot x=\epsilon\},
+\qquad \epsilon=1+\delta\in\mathbb F_2.
+\]
+
+The diagonal Pauli \(B=(-1)^\epsilon Z_\beta\) has diagonal
+entry \(+1\) on \(S\) and \(-1\) outside \(S\). In particular,
+\(Bw=w\), so the Pauli \(U^\dagger BU\) fixes \(z\).
+To see why this forces \(U^\dagger BU\) to be a translation,
+write \(U^\dagger BU=\lambda Z_\alpha X_t\), where
+\(\lambda\in\{\pm1,\pm i\}\). The identity
+\[
+\lambda(-1)^{\alpha\cdot x}z(x\oplus t)=z(x)
+\]
+holds for every \(x\). All coordinates of \(z\) have the same
+invertible residue modulo \(4G\). Cancelling this residue gives
+\[
+\lambda(-1)^{\alpha\cdot x}\equiv1\pmod{4G}.
+\]
+The four Gaussian units are distinct modulo \(4G\). Taking
+\(x=0\) gives \(\lambda=1\), and varying \(x\) gives \(\alpha=0\).
+Hence \(U^\dagger BU=X_t\).
+
+Since \(X_t\) commutes with \(X_a\), conjugating both by \(U\)
+gives \(BP=PB\). It follows that
+\[
+B(Pw)=P(Bw)=Pw.
+\]
+As \(B\) acts by \(-1\) outside \(S\), the vector \(Pw\) vanishes
+there. The permutation underlying \(P\) preserves the number of
+nonzero coordinates, so \(Pw\) has support exactly \(S\).
+Since \(w=\eta v\), the support of \(Pv\) is also \(S\), giving
+\[
+Pv\equiv\mathbf1_S\equiv v\pmod{\eta G^q}.
+\]
+Thus \(v-Pv\) supplies the second factor of \(\eta\), giving
+\[
+Ug=\eta(v-Pv)\in\eta^2G^q.
+\]
+
+\medskip
+\noindent\emph{Case 3. All other support sizes.}
+If \(b_L\ge n-1\), then \(k_L\) is a positive multiple of
+\(2^{n-1}=q/2\) at most \(q\). The only possibilities are
+\(q/2\) and \(q\), already treated above. Hence \(b_L\le n-2\),
+so \(w\in\eta^2G^q\). The same holds for \(Pw\), and therefore
+for \(Ug=w-Pw\).
+
+\medskip
+\noindent\emph{From decoded coordinates to the lattice.}
+For each graph basis, the normalized basis vectors are
+\(q^{-1/2}f_{M,y}\). After relabeling outcomes, the decoder
+therefore satisfies
+\[
+|\langle f_{M,y},g\rangle|^2=q\,|(Ug)(y)|^2.
+\]
+Both \(f_{M,y}\) and \(g\) have Gaussian-integer coordinates.
+Using \(v_\eta(c)=v_2(|c|^2)\) and \(q=2^n\) gives
+\[
+v_\eta(\langle f_{M,y},g\rangle)
+=n+v_\eta((Ug)(y))\ge n+2.
+\]
+Thus \(\mathcal B(f_{M,y},g)=\eta^{-n}\langle f_{M,y},g\rangle
+\in\eta^2G\) for every graph vector. These vectors generate
+\(R\) over \(G\) by Lemma~\ref{sm:binary-generation}, so
+\(\mathcal B(R,g)\subseteq\eta^2G\). The pairing criterion
+in Eq.~\eqref{sm:binary-pairing} now gives
+\[
+g=(I-X_{\varepsilon_j})z\in\eta^2R.
+\]
+
+\medskip
+\noindent\emph{Comparison with the constant vector.}
+Write \(z(x)=\sum_T c_Tx_T\). At \(x_j=0\), flipping the
+\(j\)th bit changes only the monomials containing \(x_j\), giving
+\[
+\left.(I-X_{\varepsilon_j})z\right|_{x_j=0}
+=-\sum_{T\ni j}c_Tx_{T\setminus\{j\}}.
+\]
+The monomial indexed by \(T\setminus\{j\}\) has degree \(|T|-1\).
+Since the difference belongs to \(\eta^2R\), its coefficient
+satisfies
+\[
+c_T\in\eta^{2+(|T|-1)}G=\eta^{|T|+1}G
+\qquad(j\in T).
+\]
+Every nonempty \(T\) contains such a \(j\). The constant term
+\(c_\varnothing=z(0)\) has odd squared modulus, so it reduces
+to \(1\) modulo \(\eta\). These are exactly the coefficient
+conditions for \(z-\mathbf1\in\eta R\).
+\hfill\(\square\)
+
+
+\subsubsection{Proof of theorem 1 for qubit case}
+
+Lemma~\ref{sm:binary-translation-descent} gives
+\(z-\mathbf1\in\eta R\). Since every chosen decoder preserves
+\(R\), this congruence holds in every tested basis. It allows
+a comparison of the support sizes of the input state and the
+uniform stabilizer state \(\mathbf1/\sqrt q\).
+
+\begin{smproposition}[Binary rigidity]
+\label{sm:binary-rigidity}
+Let \(q=2^n\), with \(n\ge1\), and fix a binary stabilizer MUB, arising from any symplectic spread.
+A normalized pure state is a stabilizer state if and only if
+its outcome distribution is flat in every tested basis.
+\end{smproposition}
+
+\noindent\emph{Proof.}
+The forward implication follows from Eq.~\eqref{sm:overlap-value}.
+For the converse, suppose that \(|\psi\rangle\) has flat
+distributions in all tested bases.
+
+By Lemma~\ref{sm:binary-full-support}, some tested basis has
+full support. Let \(C\) be the Clifford obtained by first decoding
+this basis to the computational basis and then applying the
+diagonal Clifford of Lemma~\ref{sm:binary-canonical}.
+Transforming the state and all tested bases by the same \(C\)
+preserves the measurement probabilities. In these coordinates,
+\(C|\psi\rangle\) is proportional to a primitive canonical vector
+\(z\in R\) satisfying
+\[
+|z(x)|^2=Q\quad\text{for every }x,\qquad
+\|z\|^2=qQ,
+\]
+where \(Q\) is a positive odd integer.
+
+\medskip
+\noindent\emph{Step 1. Comparing the support sizes.}
+Fix a transformed basis \(L\) with chosen decoder \(U=U_L\).
+Write
+\[
+k_L=|\operatorname{supp}(Uz)|=2^{b_L}s_L,\qquad
+S_L=\operatorname{supp}(U\mathbf1),\qquad
+\ell_L=|S_L|,
+\]
+where \(s_L\) is odd. To compare \(\ell_L\) with \(k_L\), apply
+Eq.~\eqref{sm:binary-descent} and
+Lemma~\ref{sm:binary-lattice-invariance} to obtain
+\(Uz-U\mathbf1\in\eta R\). The pairing criterion
+in Eq.~\eqref{sm:binary-pairing} therefore gives
+\[
+\mathcal B(e_T,Uz)\equiv\mathcal B(e_T,U\mathbf1)
+\pmod{\eta G}\qquad\text{for every }T.
+\]
+
+To prevent cancellation in the pairing on the right, choose
+\(T\) so that exactly one point of \(S_L\) contributes.
+Such a choice is possible because \(U\mathbf1/\sqrt q\) is a
+stabilizer state. By Sec.~\ref{sm:overlap}, its computational distribution is flat
+on an affine subspace \(S_L=x_0+V_L\). Set
+\(r_L=\dim V_L\), so \(\ell_L=2^{r_L}\).
+Let \(M\) be a matrix whose rows form a basis of \(V_L\), and
+let \(T\) index \(r_L\) linearly independent columns of \(M\).
+The corresponding square submatrix is invertible, so the
+projection \(x\mapsto(x_j)_{j\in T}\) maps \(S_L\) bijectively
+onto \(\mathbb F_2^{r_L}\). In particular, exactly one
+\(x_*\in S_L\) has \(x_j=1\) for every \(j\in T\).
+For \(r_L=0\), take \(T=\varnothing\) and let \(x_*\) be the
+unique point of \(S_L\).
+
+Since \(e_T(x)=\eta^{r_L}\prod_{j\in T}x_j\), it vanishes on
+\(S_L\setminus\{x_*\}\). Hence
+\[
+\mathcal B(e_T,U\mathbf1)
+=\eta^{-n}\bar\eta^{r_L}(U\mathbf1)(x_*).
+\]
+Flatness and \(\|U\mathbf1\|^2=q\) give
+\[
+|(U\mathbf1)(x_*)|^2=\frac{q}{\ell_L}=2^{n-r_L}.
+\]
+Using \(v_\eta(c)=v_2(|c|^2)\) yields
+\[
+v_\eta\!\left(\mathcal B(e_T,U\mathbf1)\right)
+=-n+r_L+(n-r_L)=0.
+\]
+The pairing congruence now implies
+\(\mathcal B(e_T,Uz)\notin\eta G\).
+
+If \(b_L<r_L\), every nonzero summand in
+\(\mathcal B(e_T,Uz)\) would have valuation
+\[
+v_\eta\!\left(\eta^{-n}\overline{e_T(x)}(Uz)(x)\right)
+=-n+r_L+(n-b_L)=r_L-b_L>0
+\]
+by Eq.~\eqref{sm:binary-decoded-valuation}.
+The entire sum would then belong to \(\eta G\), a contradiction.
+Thus \(r_L\le b_L\), and for every tested basis \(L\),
+\[
+\ell_L=2^{r_L}\le 2^{b_L}\le k_L.
+\]
+
+\medskip
+\noindent\emph{Step 2. Equality of the support sizes.}
+Both \(z/\sqrt{qQ}\) and \(\mathbf1/\sqrt q\) are normalized
+pure states with flat distributions in all tested bases.
+The collision identity~\eqref{sm:mub-moment} gives
+\[
+\sum_L\frac{1}{\ell_L}=\sum_L\frac{1}{k_L}=2.
+\]
+By Step~1, each term in
+\[
+\sum_L\left(\frac{1}{\ell_L}-\frac{1}{k_L}\right)=0
+\]
+is nonnegative. Every term must therefore vanish, so
+\(\ell_L=k_L\) for every \(L\). Substituting into the bounds
+from Step~1 gives
+\[
+k_L=\ell_L=2^{b_L}\qquad\text{for every }L.
+\]
+In particular, all positive outcome probabilities are reciprocals
+of powers of two.
+
+\medskip
+\noindent\emph{Step 3. Determining the coordinates of \(z\).}
+Let \(\rho=zz^\dagger/(qQ)\) be the normalized state projector
+in the transformed coordinates. Each tested projector \(\Pi_{L,y}\)
+has entries in \(G[1/2]\) by Eq.~\eqref{sm:char-projector}.
+Since \(k_L\) is a power of two, the same holds for
+\[
+\mathcal D_L(\rho)
+=\frac{1}{k_L}\sum_{y:\,(U_Lz)(y)\ne0}\Pi_{L,y},
+\]
+where the outcomes are labeled according to \(U_L\).
+The reconstruction formula~\eqref{sm:mub-reconstruction} gives
+\[
+\rho=\sum_L\mathcal D_L(\rho)-I,\qquad
+\rho_{xy}=\frac{z(x)\overline{z(y)}}{qQ}\in G[1/2].
+\]
+
+Suppose \(Q>1\) and let \(\pi\) be a Gaussian prime dividing
+\(Q\). Since \(Q\) is odd, \(\pi\) is coprime to \(2\).
+Primitivity of \(z\) and \(\bar z\) gives indices \(x\) and
+\(y\), possibly different, such that
+\[
+\pi\nmid z(x),\qquad \pi\nmid\overline{z(y)}.
+\]
+Thus \(\pi\) divides the denominator \(qQ\) of \(\rho_{xy}\)
+but cannot cancel against its numerator. This contradicts
+\(\rho_{xy}\in G[1/2]\), so \(Q=1\).
+
+Now \(|z(x)|^2=1\) for every \(x\), so each coordinate is a
+Gaussian unit. The four units have distinct residues modulo \(4G\).
+Since \(z\) is canonical, its coordinates all have the same
+residue and hence the same value. It follows that
+\[
+z=u\mathbf1,\qquad u\in\{1,-1,i,-i\}.
+\]
+Thus \(C|\psi\rangle\) is the uniform stabilizer state up to a
+global phase. Applying \(C^\dagger\) proves that \(|\psi\rangle\)
+is a stabilizer state.
+\hfill\(\square\)
+
+\paragraph{Proof of Theorem~1 for the qubit case.}
+Let \(d=2^n\) and suppose that the pure input state
+\(|\psi\rangle\) satisfies condition~(b), so its outcome
+distribution is flat in every tested basis.
+The proof of Proposition~\ref{sm:binary-rigidity} gives a
+Clifford \(C\) and a phase \(e^{i\theta}\) such that
+\[
+C|\psi\rangle=e^{i\theta}|+\rangle^{\otimes n},
+\qquad |+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}.
+\]
+Flipping any one qubit with \(X_{\varepsilon_j}\) leaves
+\(|+\rangle^{\otimes n}\) unchanged. Consequently,
+\[
+\bigl(C^\dagger X_{\varepsilon_j}C\bigr)|\psi\rangle
+=|\psi\rangle,\qquad j=1,\ldots,n.
+\]
+These \(n\) operators are independent commuting Paulis, since
+Clifford conjugation preserves independence and commutation.
+Their joint \(+1\) eigenspace is one-dimensional and is spanned
+by \(|\psi\rangle\). Thus the original input is a stabilizer
+state, which is precisely condition~(a). This proves
+Theorem~1(b)\(\Rightarrow\)(a) for \(d=2^n\).
+The implication (a)\(\Rightarrow\)(b) follows from
+Eq.~\eqref{sm:overlap-value}.
+\hfill\(\square\)
+
+
+
+\subsection{Blocks of prime characteristic \texorpdfstring{\(p\geq5\)}{p >= 5}}
+\label{sm:odd-nonternary}
+% Memo Appendix B, Eq. (7). The memo's centered D is \widetilde D here.
+Flatness makes every outcome probability rational.
+For prime characteristic \(p\ge5\), the following stronger
+statement therefore suffices to prove block rigidity.
+
+\begin{smproposition}[Rational probabilities in characteristic \(p\ge5\)]
+\label{sm:odd-rational-rigidity}
+Let \(q=p^n\), where \(p\ge5\) is prime and \(n\ge1\), and fix
+any complete stabilizer MUB family.
+A normalized pure state is a stabilizer state if and only if
+its outcome probabilities are rational in every tested basis.
+\end{smproposition}
+
+\noindent\emph{Proof.}
+The forward implication follows from
+Eq.~\eqref{sm:overlap-value}, since every positive stabilizer
+probability has the form \(p^r/q\).
+
+For the converse, let \(\rho=|\psi\rangle\langle\psi|\) have
+rational outcome probabilities in all tested bases, and put
+\(V=\mathbb F_p^n\).
+It is convenient to use the centered Pauli representatives
+\begin{equation}
+\widetilde D_{h,z}|x\rangle
+=\omega_p^{z\cdot(x+h/2)}|x+h\rangle,
+\qquad h,z,x\in V.
+\label{sm:centered-paulis}
+\end{equation}
+Here \(1/2\) is the inverse of \(2\) in \(\mathbb F_p\), and
+\(\widetilde D_{h,z}=\omega_p^{z\cdot h/2}D_{h,z}\).
+These representatives satisfy
+\[
+\widetilde D_v\widetilde D_w
+=\omega_p^{[v,w]/2}\widetilde D_{v+w}.
+\]
+They therefore multiply without an additional phase on a
+commuting class, whose joint eigenvalues are characters
+\(\chi\) taking values in the \(p\)th roots of unity.
+
+Define \(r(v)=\operatorname{tr}(\rho\widetilde D_v)\).
+Every label \(v\) belongs to a tested class \(L\), so
+\[
+r(v)=\sum_\chi P_L(\chi)\chi(v).
+\]
+Let \(\sigma\) be the automorphism of \(\mathbb Q(\omega_p)\)
+defined by \(\sigma(\omega_p)=\omega_p^2\).
+Rationality fixes every \(P_L(\chi)\), and
+\(\chi(v)^2=\chi(2v)\), giving
+\[
+\sigma(r(v))=r(2v).
+\]
+
+In computational coordinates, the same expectation is
+\[
+r(h,z)
+=\sum_{u\in V}\rho_{u-h/2,u+h/2}\omega_p^{z\cdot u}.
+\]
+Fourier inversion consequently gives
+\begin{equation}
+\rho_{u-h/2,u+h/2}
+=q^{-1}\sum_{z\in V}r(h,z)\omega_p^{-z\cdot u}.
+\label{sm:odd-fourier}
+\end{equation}
+In particular, all entries of \(\rho\) belong to
+\(\mathbb Q(\omega_p)\).
+Applying \(\sigma\) and changing variables from \(z\) to
+\(z'=2z\) yields
+\[
+\begin{aligned}
+\sigma(\rho_{u-h/2,u+h/2})
+&=q^{-1}\sum_{z\in V}r(2h,2z)\omega_p^{-2z\cdot u}\\
+&=q^{-1}\sum_{z'\in V}r(2h,z')\omega_p^{-z'\cdot u}\\
+&=\rho_{u-h,u+h}.
+\end{aligned}
+\]
+Equivalently, setting \(\alpha=3/2\) and \(\beta=-1/2\)
+in \(\mathbb F_p\),
+\begin{equation}
+\sigma(\rho_{x,y})
+=\rho_{\alpha x+\beta y,\,\beta x+\alpha y}.
+\label{sm:odd-galois}
+\end{equation}
+
+To interpret this rearrangement, define
+\[
+M=\begin{pmatrix}\alpha&\beta\\ \beta&\alpha\end{pmatrix},
+\qquad \det M=\alpha^2-\beta^2=2.
+\]
+Let \(U_M\) be the permutation unitary on two \(q\)-dimensional
+systems defined by
+\[
+U_M|x,y\rangle=|M^{-1}(x,y)\rangle,
+\]
+where \(M\) acts on the pair of vectors \(x,y\in V\).
+If \(|\bar\psi\rangle\) denotes entrywise conjugation of
+\(|\psi\rangle\) in the computational basis, then
+\[
+\begin{aligned}
+|\Omega\rangle
+&:=U_M(|\psi\rangle\otimes|\bar\psi\rangle)\\
+&=\sum_{x,y\in V}
+  \rho_{\alpha x+\beta y,\,\beta x+\alpha y}|x,y\rangle\\
+&=\sum_{x,y\in V}\sigma(\rho_{x,y})|x,y\rangle.
+\end{aligned}
+\]
+Thus \(\sigma(\rho)\) is the coefficient matrix of
+\(|\Omega\rangle\).
+A field automorphism preserves the vanishing of every minor,
+so this matrix has rank one, just as \(\rho\) does.
+The rank of a bipartite coefficient matrix is the Schmidt rank
+of its ket. Hence \(|\Omega\rangle\) is a product state, and
+its first reduced state \(\tau\) is pure.
+
+For a normalized vector \(|\phi\rangle\), write
+\[
+a_\phi(v)=\langle\phi|\widetilde D_v|\phi\rangle.
+\]
+Unitarity and Pauli orthogonality give
+\[
+|a_\phi(v)|\le1,
+\qquad
+\sum_v|a_\phi(v)|^2=q.
+\]
+The latter identity follows by expanding
+\(|\phi\rangle\langle\phi|\) in the orthogonal Pauli basis
+and using its purity.
+
+Conjugation by \(U_M^\dagger\) transforms translations by
+\(M\) and modulations by \(M^{-\mathsf T}\).
+The centered phase is preserved because these two maps
+preserve the modulation--translation pairing.
+In particular,
+\[
+U_M^\dagger(\widetilde D_{h,z}\otimes I)U_M
+=\widetilde D_{\alpha h,\alpha z/2}
+ \otimes\widetilde D_{\beta h,-\beta z/2}.
+\]
+Define
+\[
+L_1(h,z)=(\alpha h,\alpha z/2),
+\qquad
+L_2(h,z)=(\beta h,-\beta z/2).
+\]
+Both maps are bijective because \(\alpha,\beta\ne0\)
+for \(p\ge5\).
+The Pauli expectations of the first output state therefore
+factor as
+\[
+\operatorname{tr}(\tau\widetilde D_v)
+=a_\psi(L_1v)a_{\bar\psi}(L_2v).
+\]
+Since \(\tau\) is pure, Pauli orthogonality gives
+\begin{align}
+q
+&=\sum_v|a_\psi(L_1v)|^2|a_{\bar\psi}(L_2v)|^2\notag\\
+&\le\sum_v|a_\psi(L_1v)|^2=q,
+\label{sm:odd-purity}
+\end{align}
+where the last equality uses the bijectivity of \(L_1\).
+Equality of the two sums means that
+\[
+\sum_v|a_\psi(L_1v)|^2
+\bigl(1-|a_{\bar\psi}(L_2v)|^2\bigr)=0.
+\]
+Every summand is nonnegative. Thus
+\[
+a_\psi(L_1v)\ne0
+\quad\Longrightarrow\quad
+|a_{\bar\psi}(L_2v)|=1.
+\]
+There are at least \(q\) labels with \(a_\psi(L_1v)\ne0\),
+because their squared moduli sum to \(q\) and each is at most
+one. Their images under \(L_2\) are distinct.
+
+Let
+\[
+S=\{w\in V\oplus V:|a_{\bar\psi}(w)|=1\}.
+\]
+The preceding argument gives \(|S|\ge q\).
+Equality in the unitary expectation bound holds exactly
+when the vector is an eigenvector of the unitary.
+Thus \(S\) consists of the Pauli labels for which
+\(|\bar\psi\rangle\) is an eigenvector.
+The Pauli product law shows that \(S\) contains zero and is
+closed under addition. Repeated addition then makes \(S\)
+an \(\mathbb F_p\)-subspace.
+For any \(v,w\in S\), both orders of the Pauli product act
+on \(|\bar\psi\rangle\) by the same scalar.
+Their commutation phase must therefore be one, so
+\([v,w]=0\).
+Hence \(S\) is isotropic and has dimension at most \(n\).
+Together with \(|S|\ge p^n\), this forces \(\dim S=n\).
+Thus \(S\) is Lagrangian and \(|\bar\psi\rangle\) is a
+stabilizer state.
+Finally,
+\(\overline{\widetilde D_{h,z}}=\widetilde D_{h,-z}\),
+so entrywise conjugation also makes \(|\psi\rangle\)
+a stabilizer state.
+\hfill\(\square\)
+
+The restriction \(p\ge5\) is essential to the bijectivity
+argument above.
+At \(p=3\), \(\alpha=0\) and \(\beta=1\), so \(M\) exchanges
+the two systems and \(L_1\) sends every label to zero.
+Consequently,
+\[
+\sum_v|a_\psi(L_1v)|^2=q^2,
+\]
+and the upper bound in Eq.~\eqref{sm:odd-purity} becomes
+\(q\le q^2\).
+It no longer forces equality term by term, so this argument
+does not establish rigidity in characteristic three.
+
+\section{Proof of Theorem~2}
+\label{sm:ternary}
+
+Write \(d=qm\), where \(q=3^n\), \(n\ge1\), and \(3\nmid m\).
+Section~\ref{sm:overlap} proves Theorem~2(a)\(\Rightarrow\)(b).
+In every tested product basis \(B\), a stabilizer state has a flat
+outcome distribution with support size \(k_B\) dividing \(d\).
+The Strange state and its extensions below show why flatness alone
+does not suffice for the converse.
+
+\paragraph{Proof strategy.}
+By Lemma~\ref{sm:flat-block-reduction} and Theorem~1, it suffices
+to prove that the factor of dimension \(3^n\) is a stabilizer.
+The condition \(k_B\mid d\) forces its local support sizes to be
+powers of three. The collision identity then guarantees full
+support in some tested basis. A Clifford change of coordinates
+makes this basis computational, so all amplitudes have the same
+modulus. The reconstruction formula restricts their relative
+phases to six values. Divisibility of the measured Fourier sums
+then forces the amplitudes to have the form
+\(q^{-1/2}\omega_3^{f(x)}\) up to global phase, where \(f\) has
+degree at most two over \(\mathbb F_3\). Such a phase is implemented
+by a diagonal Clifford unitary.
+
+\subsection{The finite-field stabilizer MUB}
+
+Let \(K=\mathbb F_q\), let \(\omega=\omega_3\), and define the
+field trace by
+\[
+T\colon K\longrightarrow\mathbb F_3,\qquad
+T(x)=\sum_{j=0}^{n-1}x^{3^j}.
+\]
+Since \(x^{3^n}=x\) on \(K\), the sum satisfies \(T(x)^3=T(x)\)
+and hence takes values in \(\mathbb F_3\). Each Frobenius power
+\(x\mapsto x^{3^j}\) is \(\mathbb F_3\)-linear, so \(T\) is linear.
+Its defining polynomial is nonzero and has degree \(3^{n-1}<q\).
+Thus \(T\) cannot vanish on all of \(K\). It follows that \(T\)
+is onto and that each trace value occurs \(q/3\) times.
+
+Choose an \(\mathbb F_3\)-basis of \(K\) whose first element is
+\(1\), and identify computational labels with elements of \(K\).
+For \(v\ne0\), multiplication by \(v\) permutes \(K\), so
+\(x\mapsto T(vx)\) is a nonzero linear functional. The trace
+pairing is therefore nondegenerate, and every linear functional
+on \(K\) has the form \(x\mapsto T(vx)\) for a unique \(v\).
+In these coordinates the Pauli translations and modulations are
+\[
+X_u|x\rangle=|x+u\rangle,\qquad
+Z_v|x\rangle=\omega^{T(vx)}|x\rangle,\qquad u,v\in K.
+\]
+
+The tested family consists of the computational basis \(B_\infty\)
+and the \(q\) bases \(B_a=\{|a,b\rangle:b\in K\}\), where
+\begin{equation}
+|a,b\rangle=\frac{1}{\sqrt q}\sum_{x\in K}
+  \omega^{T(ax^2+bx)}|x\rangle,\qquad a,b\in K.
+\label{sm:ternary-field}
+\end{equation}
+The slope \(a\) specifies the basis, and \(b\) labels an outcome
+in that basis. For fixed \(a\), the quadratic phases cancel in
+the inner product, so character orthogonality gives
+\[
+\langle a,b|a,b'\rangle
+=\frac1q\sum_{x\in K}\omega^{T((b'-b)x)}
+=\delta_{b,b'}.
+\]
+
+To identify the corresponding Pauli labels, apply \(X_uZ_{2au}\)
+to Eq.~\eqref{sm:ternary-field}. Under the substitution \(y=x+u\),
+the exponent inside the trace becomes
+\(ax^2+bx+2aux=ay^2+by-au^2-bu\). Hence
+\[
+X_uZ_{2au}|a,b\rangle
+=\omega^{-T(au^2+bu)}|a,b\rangle.
+\]
+Thus \(B_a\) and \(B_\infty\) are the joint eigenbases associated
+with the respective label spaces
+\[
+L_a=\{(u,2au)\mid u\in K\},\qquad
+L_\infty=\{(0,v)\mid v\in K\}.
+\]
+Each space has dimension \(n\) over \(\mathbb F_3\) and consists
+of commuting labels. Every nonzero label \((u,v)\) belongs to
+exactly one of these spaces. If \(u=0\), it belongs to
+\(L_\infty\). Otherwise, it belongs to \(L_a\) with \(a=v/(2u)\).
+The spaces therefore form a symplectic spread, and their
+eigenbases form a complete set of stabilizer MUBs by
+Sec.~\ref{sm:block-reduction}.
+
+% Source: memo Secs. 3.1 and 3.2, especially Proposition 3.1 (p. 4).
+\subsection{Flat pure states of a single qutrit}
+\label{sm:qutrit}
+
+For \(n=1\), the field is \(K=\mathbb F_3=\{0,1,-1\}\) and
+\(T(x)=x\). The four lines through the origin in \(\mathbb F_3^2\)
+are all the Lagrangian subspaces. The four tested bases thus
+contain all twelve single-qutrit stabilizer states, up to global
+phase. The following classification identifies exactly which
+additional pure states pass the flatness test.
+
+Write \(X^u=X_u\) and \(Z^v=Z_v\), and recall the Strange
+state~\cite{Veitch2014Resource}
+\[
+|S\rangle=\frac{|1\rangle-|-1\rangle}{\sqrt2}.
+\]
+
+\begin{smproposition}[Single-qutrit classification]
+\label{sm:qutrit-classification}
+Up to global phase, the pure states with flat distributions in
+all four tested bases are the twelve stabilizer states and the
+nine states \(X^uZ^v|S\rangle\), \(u,v\in\mathbb F_3\).
+Each of the nine has support size two in every tested basis.
+\end{smproposition}
+
+\begin{proof}
+Every stabilizer state has flat distributions by
+Eq.~\eqref{sm:overlap-value}. Suppose that a pure state has flat
+distributions in all four bases and is not a stabilizer.
+Since support size one would make the state a basis vector,
+\(k_B\ge2\) for every \(B\). The collision identity gives
+\[
+2=\sum_B\frac{1}{k_B}\le4\cdot\frac12=2.
+\]
+Equality forces \(k_B=2\) in every basis. Thus each basis has
+exactly one outcome of probability zero.
+
+A Pauli operator conjugates each member of a commuting class
+to a scalar multiple of itself. It therefore permutes the vectors
+of each tested basis up to phases. In particular, a translation
+can move the missing computational outcome to \(0\) while
+preserving flatness in all four bases. Up to global phase,
+the translated state is
+\[
+|\psi'\rangle=\frac{|1\rangle+\zeta|-1\rangle}{\sqrt2},
+\qquad |\zeta|=1.
+\]
+The missing outcome \(b\) in the Fourier basis \(B_0\) determines
+the remaining phase. Indeed, Eq.~\eqref{sm:ternary-field} gives
+\begin{equation}
+0=\langle 0,b|\psi'\rangle
+ =\frac{\omega^{-b}+\zeta\omega^b}{\sqrt6},
+\qquad \zeta=-\omega^{-2b}.
+\label{sm:qutrit-phase}
+\end{equation}
+Hence \(|\psi'\rangle=\omega^{-b}Z^b|S\rangle\). Undoing the
+translation gives \(X^uZ^v|S\rangle\) up to global phase.
+The three choices of \(u\) give distinct missing computational
+outcomes, and for each \(u\) the three choices of \(v\) give
+distinct relative phases.
+
+Conversely, \(|S\rangle\) has two computational outcomes of
+probability \(1/2\). Since \(1^2=(-1)^2\), for each \(a\in K\),
+\[
+\langle a,b|S\rangle
+=\frac{\omega^{-a}}{\sqrt6}\bigl(\omega^{-b}-\omega^b\bigr).
+\]
+The probabilities are \(0\) at \(b=0\) and \(1/2\) at \(b=\pm1\).
+All nine Pauli translates have the same distributions up to
+outcome permutations.
+\end{proof}
+
+These nine states form the Hesse symmetric informationally
+complete configuration (SIC)~\cite{Stacey2016SIC}. They also
+form a single Clifford orbit. Indeed, Clifford unitaries permute
+the four stabilizer bases and preserve the set of flat magic
+states, on which the Pauli operators already act transitively.
+Since \(2\nmid3\), the condition \(k_B\mid3\) excludes exactly
+these nine states among the flat pure states.
+
+% Source: memo Eq. (1), Secs. 2.1 and 3.3 (p. 5).
+\subsection{Flat magic states in dimensions divisible by three}
+\label{sm:multiples}
+
+The same obstruction to a characterization by flatness alone
+occurs in every dimension divisible by three. On the ternary
+block, place \(|S\rangle\) on the first qutrit and \(|0\rangle\)
+on each of the other \(n-1\) qutrits. Since the first field basis
+element is \(1\), the resulting state has the form
+\[
+|\phi_3\rangle=|S\rangle\otimes|0\rangle^{\otimes(n-1)}
+=\frac{|1\rangle-|-1\rangle}{\sqrt2},
+\]
+where the two labels on the right belong to \(K\). Its computational
+support has size two. For every \(a\in K\), Eq.~\eqref{sm:ternary-field}
+gives
+\begin{equation}
+\langle a,b|\phi_3\rangle
+=\frac{\omega^{-T(a)}}{\sqrt{2q}}
+  \bigl(\omega^{-T(b)}-\omega^{T(b)}\bigr).
+\label{sm:multiples-amplitude}
+\end{equation}
+The probability vanishes when \(T(b)=0\) and equals \(3/(2q)\)
+when \(T(b)=\pm1\). Each trace value occurs \(q/3\) times,
+so the distribution is flat on \(2q/3\) outcomes in every \(B_a\).
+
+The computational support size of a ternary stabilizer is a
+power of three by Eq.~\eqref{sm:overlap-value}. The support size
+two of \(|\phi_3\rangle\) therefore rules out a stabilizer state.
+Tensoring \(|\phi_3\rangle\) with a stabilizer on each of the
+other blocks preserves flatness in every tested product basis.
+The product state is also magic because every joint stabilizer
+factors into block stabilizers by Sec.~\ref{sm:overlap}.
+
+To see where divisibility fails, choose a tested basis with full
+support on each nonternary block, as in Sec.~\ref{sm:block-reduction}.
+The product of these support sizes is \(m\), with the empty
+product equal to \(1\) when \(m=1\). Varying only the ternary
+basis gives
+\[
+\begin{array}{c|cc}
+\text{Ternary basis} & k_B & d/k_B\\ \hline
+B_\infty & 2m & 3^n/2\\
+B_a,\ a\in K & 2d/3 & 3/2
+\end{array}
+\]
+Neither ratio is an integer. Thus \(k_B\mid d\) excludes
+these examples for every \(m\), including even \(m\).
+
+% Memo Sec. 2.2 and Appendix C, Eqs. (8)--(11).
+\subsection{Reduction to a ternary block with full computational support}
+
+Suppose that a normalized pure state satisfies Theorem~2(b).
+Its distribution in every tested product basis \(B\) is flat,
+and \(k_B\mid d\). By Lemma~\ref{sm:flat-block-reduction},
+the state factors into pure states with flat local distributions.
+Theorem~1 shows that each factor of characteristic \(p\ne3\)
+is a stabilizer. It remains to prove the same for the ternary
+factor \(|\psi_3\rangle\).
+
+For each \(\alpha\in K\cup\{\infty\}\), let \(k_\alpha\) be the
+support size of \(|\psi_3\rangle\) in \(B_\alpha\).
+As in the preceding example, fix a tested basis with full support
+on each nonternary block. The joint support is the Cartesian
+product of the local supports, so varying the ternary basis gives
+\[
+k_B=mk_\alpha\mid d=mq
+\quad\Longrightarrow\quad
+k_\alpha\mid q=3^n.
+\]
+Thus every \(k_\alpha\) is a power of three. For \(n=1\), this
+excludes the nine magic states in
+Proposition~\ref{sm:qutrit-classification} and proves the claim.
+Assume henceforth that \(n\ge2\).
+
+Since each \(k_\alpha\) is a power of three, it is either \(q\)
+or at most \(q/3\). If all \(q+1\) supports were proper, flatness
+and Eq.~\eqref{sm:mub-moment} would give
+\[
+2=\sum_{\alpha\in K\cup\{\infty\}}\frac1{k_\alpha}
+\ge \frac{3(q+1)}{q}>2,
+\]
+a contradiction. Hence the distribution is uniform on all \(q\)
+outcomes in at least one tested basis.
+
+A Clifford unitary that permutes the tested bases can make any
+such basis computational while preserving both hypotheses.
+To construct it, define the quadratic phase operator \(U_c\)
+for \(c\in K\) and the Fourier transform \(F\) by
+\[
+U_c|x\rangle=\omega^{T(cx^2)}|x\rangle,\qquad
+F|x\rangle=\frac1{\sqrt q}\sum_{y\in K}\omega^{T(xy)}|y\rangle.
+\]
+The columns of \(F\) form the orthonormal basis \(B_0\).
+The identity \(c(x+u)^2-cx^2=2cux+cu^2\) and the translation
+and modulation rules for \(F\) give
+\[
+\begin{aligned}
+U_cX_uU_c^\dagger&=\omega^{T(cu^2)}X_uZ_{2cu},
+& U_cZ_vU_c^\dagger&=Z_v,\\
+FX_uF^\dagger&=Z_u,
+& FZ_vF^\dagger&=X_{-v}.
+\end{aligned}
+\]
+Thus both operators are Clifford unitaries. On Pauli labels,
+\(U_c\) sends \((u,v)\) to \((u,v+2cu)\), so it fixes \(L_\infty\)
+and sends \(L_a\) to \(L_{a+c}\). The Fourier transform sends
+\((u,v)\) to \((-v,u)\), exchanging \(L_0\) and \(L_\infty\).
+For \(a\ne0\), it sends \((u,2au)\) to \((-2au,u)\) and hence
+\(L_a\) to \(L_{-1/(4a)}\). Both operators therefore permute the
+tested bases up to phases and outcome relabeling.
+
+If \(k_\infty=q\), take \(|\psi\rangle=|\psi_3\rangle\).
+Otherwise, choose \(a\in K\) with \(k_a=q\) and set
+\(|\psi\rangle=FU_{-a}|\psi_3\rangle\). Indeed,
+\[
+FU_{-a}|a,b\rangle=F|0,b\rangle=|-b\rangle,
+\qquad
+|\langle-b|\psi\rangle|^2
+=|\langle a,b|\psi_3\rangle|^2=\frac1q.
+\]
+In either case, \(|\psi\rangle\) has uniform computational
+probabilities and still satisfies the two hypotheses in every
+tested ternary basis. From now on, \(k_\alpha\) denotes the
+support size of \(|\psi\rangle\) in \(B_\alpha\).
+
+% Memo Appendix C, "A full-support chart and its arithmetic".
+\subsection{Eisenstein integers and Fourier sums}
+
+Full computational support and flatness determine the modulus
+of each amplitude. To restrict the relative phases, consider
+the entries of \(\rho=|\psi\rangle\langle\psi|\) obtained from
+the reconstruction formula. The phase factors in
+Eq.~\eqref{sm:ternary-field} are cube roots of unity, and every
+positive probability is the reciprocal of a power of three.
+It is therefore convenient to use the ring of Eisenstein integers
+\(\mathcal O\) and allow powers of three in the denominator,
+\[
+\mathcal O=\mathbb Z[\omega]
+=\{A+B\omega\mid A,B\in\mathbb Z\},\qquad
+\mathcal O[1/3]=\{u/3^k\mid u\in\mathcal O,\ k\ge0\}.
+\]
+
+Set \(\pi=1-\omega\). The identity \(\omega^2+\omega+1=0\) gives
+\[
+\bar\pi=-\omega^2\pi,\qquad
+3=\pi\bar\pi=-\omega^2\pi^2,\qquad
+\mathcal O/(\pi)\simeq\mathbb F_3.
+\]
+Indeed, reduction modulo \(\pi\) sets \(\omega=1\), so the
+relation \(\omega^2+\omega+1=0\) reduces to \(3=0\).
+Thus \(\pi\) is prime and \(\mathcal O[1/3]=\mathcal O[1/\pi]\).
+
+For \(0\ne u\in\mathcal O\), let \(v_\pi(u)\) be the largest
+integer \(t\ge0\) such that \(\pi^t\mid u\). Extend this valuation
+by \(v_\pi(u/\pi^k)=v_\pi(u)-k\) and \(v_\pi(0)=+\infty\).
+Write \(v_3(r)\) for the exponent of \(3\) in a nonzero rational
+number \(r\). Conjugation preserves \(v_\pi\), and each factor of
+\(3\) contributes two factors of \(\pi\). Thus for nonzero
+\(u\in\mathcal O[1/3]\),
+\[
+2v_\pi(u)=v_\pi(u\bar u)=2v_3(|u|^2),
+\qquad
+v_\pi(u)=v_3(|u|^2).
+\]
+This identity converts information about measured squared moduli
+into divisibility conditions on amplitudes.
+
+\begin{smlemma}[Relative phases at full support]
+\label{sm:ternary-units}
+If \(|\psi\rangle\) has full computational support and flat
+distributions with \(k_\alpha\mid q\) in every tested ternary
+basis, then up to global phase
+\[
+|\psi\rangle=\frac1{\sqrt q}\sum_{x\in K}z(x)|x\rangle,
+\qquad z(0)=1,\qquad z(x)\in\{\pm1,\pm\omega,\pm\omega^2\}.
+\]
+\end{smlemma}
+
+\begin{proof}
+The computational projectors have integer entries. Each entry
+of \(|a,b\rangle\langle a,b|\) is a cube root of unity divided
+by \(q\). Since the probabilities belong to \(\mathbb Z[1/3]\),
+Eq.~\eqref{sm:mub-reconstruction} gives
+\(\rho_{x,y}\in\mathcal O[1/3]\) for all \(x,y\).
+
+Choose the global phase so that \(\langle0|\psi\rangle=1/\sqrt q\).
+The first column of \(\rho\) then determines all relative phases,
+\[
+z(x)=\frac{\langle x|\psi\rangle}{\langle0|\psi\rangle}
+=\frac{\rho_{x,0}}{\rho_{0,0}}
+=q\rho_{x,0}\in\mathcal O[1/\pi].
+\]
+Since \(|z(x)|^2=1\), the valuation \(v_\pi(z(x))\) is zero.
+Writing \(z(x)=u/\pi^k\) therefore gives \(v_\pi(u)=k\), so
+the denominator cancels and \(z(x)\in\mathcal O\). Finally,
+\[
+|A+B\omega|^2=(A-B/2)^2+3B^2/4.
+\]
+For \(A,B\in\mathbb Z\), setting this expression equal to one
+forces \(B\in\{0,\pm1\}\) and yields exactly the six stated units.
+\end{proof}
+
+\paragraph{Divisibility of the measured overlaps.}
+The other bases constrain how these six phases can vary with
+\(x\). For \(a,b\in K\), define
+\[
+C_{a,b}(x)=T(ax^2+bx),\qquad
+\mathcal C=\{C_{a,b}\mid a,b\in K\}.
+\]
+The family \(\mathcal C\) is closed under addition. In particular,
+adding a linear function \(L=C_{0,t}\) changes \(b\) to \(b+t\)
+and leaves the slope \(a\) fixed. For any function
+\(u\colon K\to\mathcal O\), define
+\[
+W_u(C)=\sum_{x\in K}u(x)\omega^{C(x)},\qquad C\in\mathcal C.
+\]
+With this sign convention, Eq.~\eqref{sm:ternary-field} gives
+\[
+\frac1q W_z(C_{a,b})=\langle-a,-b|\psi\rangle.
+\]
+If \(k_{-a}=3^h\), flatness implies that every nonzero sum
+at this slope satisfies
+\[
+|W_z(C_{a,b})|^2=\frac{q^2}{3^h}=3^{2n-h},
+\qquad
+v_\pi(W_z(C_{a,b}))=2n-h.
+\]
+Since \(h\le n\), every sum is divisible by \(\pi^n\).
+When \(h<n\), there is at least one additional factor of \(\pi\).
+Including the zero sums gives
+\begin{equation}
+\begin{aligned}
+\pi^n&\mid W_z(C) &&(C\in\mathcal C),\\
+\pi^{n+1}&\mid W_z(C_{a,b}) &&(k_{-a}<q).
+\end{aligned}
+\label{sm:ternary-walsh}
+\end{equation}
+
+% Memo Appendix C, "Moments from the field directions".
+\subsection{From Fourier sums to polynomial coefficients}
+
+The next step converts divisibility in \(\mathcal O\) into
+vanishing polynomial coefficients over \(K\). For a function
+\(u\colon K\to\mathcal O\), write
+\(\widetilde u\colon K\to\mathbb F_3\) for its reduction modulo
+\(\pi\). The basic observation is that taking a difference of
+Fourier sums introduces a factor \(\omega^{C(x)}-1\). Dividing
+this factor by \(\pi\) and reducing modulo \(\pi\) recovers
+\(-C(x)\). Repeated differences therefore give moments of
+\(\widetilde u\) against products of the tested phase functions.
+
+\begin{smlemma}[Moment extraction]
+\label{sm:ternary-moment-extraction}
+Suppose that \(\pi^N\mid W_u(C)\) for all \(C\in\mathcal C\),
+where \(N\ge1\). For \(0\le r<N\) and \(C_1,\ldots,C_r\in\mathcal C\),
+\begin{equation}
+\sum_{x\in K}\widetilde u(x)\prod_{j=1}^r C_j(x)=0
+\quad\text{in }\mathbb F_3,
+\label{sm:ternary-moments}
+\end{equation}
+where the empty product is \(1\).
+If, in addition,
+\[
+\pi^{N+1}\mid W_u(C+L)-W_u(C)
+\qquad(C\in\mathcal C,\ L\text{ linear}),
+\]
+then Eq.~\eqref{sm:ternary-moments} also holds for \(r=N\)
+whenever at least one \(C_j\) is linear.
+\end{smlemma}
+
+\begin{proof}
+Expanding the product gives
+\begin{equation}
+\sum_{x\in K}u(x)\prod_{j=1}^r\bigl(\omega^{C_j(x)}-1\bigr)
+=\sum_{A\subseteq\{1,\ldots,r\}}(-1)^{r-|A|}
+ W_u\!\left(\sum_{j\in A}C_j\right).
+\label{sm:ternary-subset}
+\end{equation}
+Since \(\mathcal C\) contains zero and is closed under addition,
+every term on the right is divisible by \(\pi^N\). On the left,
+each factor satisfies
+\[
+\frac{\omega^t-1}{\pi}
+=\frac{(1-\pi)^t-1}{\pi}\equiv-t\pmod{\pi},
+\qquad t\in\{0,1,2\}.
+\]
+For \(r<N\), divide Eq.~\eqref{sm:ternary-subset} by \(\pi^r\)
+and reduce modulo \(\pi\). The right-hand side vanishes, and
+the left-hand side gives the moment in
+Eq.~\eqref{sm:ternary-moments} multiplied by \((-1)^r\).
+
+For \(r=N\), reorder the factors so that \(C_N=L\) is linear.
+Pair each subset \(A\) omitting \(N\) with \(A\cup\{N\}\).
+Each pair contributes, up to sign, \(W_u(C+L)-W_u(C)\) with
+\(C=\sum_{j\in A}C_j\). The additional hypothesis supplies the
+extra factor of \(\pi\) needed for the same argument to apply
+after division by \(\pi^N\).
+\end{proof}
+
+\paragraph{Recovering a coefficient from a moment.}
+Every function \(h\colon K\to K\) has a unique polynomial
+representative of degree at most \(q-1\). Write \([X^\ell]h\)
+for its coefficient of \(X^\ell\). For \(0\le j\le q-2\),
+\begin{equation}
+\sum_{x\in K}h(x)x^j=-[X^{q-1-j}]h.
+\label{sm:ternary-coeff}
+\end{equation}
+Indeed, the constant monomial sums to \(q=0\) in \(K\).
+For positive exponents, cyclicity of \(K^\times\) implies that
+the sum vanishes unless the exponent is a multiple of \(q-1\).
+The only positive multiple in the range \(1,\ldots,2q-3\)
+is \(q-1\), and \(\sum_{x\in K}x^{q-1}=q-1=-1\).
+Thus only the term of degree \(q-1-j\) in \(h\) contributes.
+
+\paragraph{Counting factors by ternary digits.}
+To apply Lemma~\ref{sm:ternary-moment-extraction} to
+Eq.~\eqref{sm:ternary-coeff}, it suffices to express \(x^j\)
+as a linear combination of products of functions in \(\mathcal C\).
+Write \(j=\sum_{i=0}^{n-1}j_i3^i\), where \(j_i\in\{0,1,2\}\).
+Then
+\[
+x^j=\prod_{i:\,j_i=1}x^{3^i}
+     \prod_{i:\,j_i=2}x^{2\cdot3^i}.
+\]
+Each factor \(x^{3^i}\) lies in the \(K\)-span of the linear
+functions \(T(bx)\), and each \(x^{2\cdot3^i}\) lies in the
+\(K\)-span of the quadratic functions \(T(ax^2)\).
+
+To verify both claims, choose an \(\mathbb F_3\)-basis
+\(e_0,\ldots,e_{n-1}\) of \(K\). For \(t=1,2\),
+\[
+T(e_jx^t)=\sum_{i=0}^{n-1}e_j^{3^i}x^{t\cdot3^i}.
+\]
+The coefficient matrix \((e_j^{3^i})_{j,i}\) is invertible over
+\(K\). Otherwise, a nonzero polynomial \(\sum_i c_iX^{3^i}\)
+would vanish on every \(e_j\). By \(\mathbb F_3\)-linearity it
+would vanish on all \(q\) elements of \(K\), contradicting its
+degree bound \(3^{n-1}<q\). Inverting the matrix expresses the
+desired factors as linear combinations of the trace functions.
+
+Let \(\nu(j)\) be the number of nonzero ternary digits of \(j\).
+A digit \(2\) counts only once because \(T(ax^2)\) is itself a
+tested phase function. Expanding the product for \(x^j\) thus
+gives a \(K\)-linear combination of products of \(\nu(j)\) factors.
+If some digit is \(1\), every product has a linear factor.
+This is where the explicit finite-field form of the tested bases
+enters the coefficient argument.
+
+Combining Lemma~\ref{sm:ternary-moment-extraction} with
+Eq.~\eqref{sm:ternary-coeff} gives the following coefficient
+test. If \(\pi^N\mid W_u(C)\) for every \(C\in\mathcal C\), then
+for \(0\le j\le q-2\),
+\begin{equation}
+\nu(j)<N\quad\Longrightarrow\quad
+[X^{q-1-j}]\widetilde u=0.
+\label{sm:ternary-digit-test}
+\end{equation}
+Under the additional difference condition in the lemma, this
+coefficient also vanishes when \(\nu(j)=N\) and at least one
+digit of \(j\) equals \(1\).
+
+% Memo Appendix C, "Removing the signs".
+\subsection{Removing the signs from the amplitudes}
+
+Each of the six units in Lemma~\ref{sm:ternary-units} has a
+unique decomposition
+\[
+z(x)=s(x)\omega^{f(x)},\qquad
+s(x)\in\{1,-1\},\qquad f(x)\in\mathbb F_3.
+\]
+Because \(\omega\equiv1\pmod{\pi}\), reduction modulo \(\pi\)
+retains exactly the sign, so \(\widetilde z=s\). The first
+application of the coefficient test shows that this sign is
+independent of \(x\).
+
+\begin{smlemma}[Constant sign]
+\label{sm:ternary-constant-sign}
+If \(z(x)=s(x)\omega^{f(x)}\) as above and
+\(\pi^n\mid W_z(C)\) for every \(C\in\mathcal C\), then
+\(s\) is constant.
+\end{smlemma}
+
+\begin{proof}
+Put \(D=(q-1)/2=1+3+\cdots+3^{n-1}\). This is the smallest
+integer with all \(n\) ternary digits nonzero. Hence
+\(\nu(j)<n\) for every \(0\le j<D\). Applying
+Eq.~\eqref{sm:ternary-digit-test} with \(u=z\) and \(N=n\)
+gives
+\[
+[X^{q-1-j}]s=0\qquad(0\le j<D).
+\]
+These are precisely the coefficients of degrees \(D+1\) through
+\(q-1\). The polynomial representing \(s\) therefore has degree
+at most \(D\). Its square minus one has degree at most \(2D=q-1\)
+and vanishes at all \(q\) elements of \(K\). Thus
+\((s-1)(s+1)=0\) as a polynomial, so \(s\) is identically \(1\)
+or identically \(-1\).
+\end{proof}
+
+Equation~\eqref{sm:ternary-walsh} and
+Lemma~\ref{sm:ternary-constant-sign} give \(s(x)=s(0)=1\), since
+\(z(0)=1\). Thus \(z(x)=\omega^{f(x)}\). The same argument applies
+after any Clifford transformation that permutes the tested bases
+and gives full computational support. In any such coordinates,
+the ratio of two amplitudes is a power of \(\omega\), independently
+of the global phase.
+
+\paragraph{Differences within a fixed basis.}
+The constant-sign result supplies the extra factor of \(\pi\)
+needed in the case \(r=N\) of
+Lemma~\ref{sm:ternary-moment-extraction}. Fix \(C=C_{a,b}\) and
+\(L=C_{0,t}\). The sums \(W_z(C)\) and \(W_z(C+L)\) correspond
+to two outcomes in the same basis \(B_{-a}\).
+
+If \(k_{-a}<q\), both sums are divisible by \(\pi^{n+1}\) by
+Eq.~\eqref{sm:ternary-walsh}. If \(k_{-a}=q\), the transformed
+state \(FU_a|\psi\rangle\) has full computational support and
+\[
+\langle b|FU_a|\psi\rangle=\frac1q W_z(C_{a,b}).
+\]
+The ratio of the amplitudes at \(b+t\) and \(b\) is therefore
+\(\omega^j\) for some \(j\in\mathbb F_3\). In this case,
+\[
+W_z(C+L)-W_z(C)=(\omega^j-1)W_z(C).
+\]
+The first factor is divisible by \(\pi\) and the second by
+\(\pi^n\). Thus in both cases
+\begin{equation}
+\pi^{n+1}\mid W_z(C+L)-W_z(C)
+\qquad(C\in\mathcal C,\ L\text{ linear}).
+\label{sm:ternary-difference}
+\end{equation}
+
+The same bounds hold for the constant function \(\mathbf1(x)=1\).
+Its normalized state is the vector \(|0,0\rangle\) of \(B_0\).
+It has support size one in \(B_0\) and uniform probabilities in
+every other tested basis by mutual unbiasedness. The preceding
+argument therefore applies to \(\mathbf1\) as well.
+
+% Memo Appendix C, "The ternary phase is quadratic".
+\subsection{Quadratic phases and the stabilizer condition}
+
+It remains to bound the degree of the phase exponent \(f\).
+Two notions of degree enter the argument. The coefficient test
+uses the polynomial in one variable over \(K\). The stabilizer
+condition concerns the total degree in the \(n\) coordinates
+of \(x\) over \(\mathbb F_3\). The connection is that each
+Frobenius power \(x^{3^i}\) is linear in these coordinates.
+Thus \(x^{2\cdot3^i}=(x^{3^i})^2\) contributes two linear
+factors to the coordinate polynomial, although it counts as
+only one factor in the moment calculation.
+
+\begin{smlemma}[Quadratic phase]
+\label{sm:ternary-quadratic}
+Under the hypotheses of Lemma~\ref{sm:ternary-units}, write
+\(z(x)=\omega^{f(x)}\) with \(z(0)=1\). Then
+\(f\colon K\to\mathbb F_3\) has total degree at most two in
+the ternary coordinates of \(x\).
+\end{smlemma}
+
+\begin{proof}
+Reduction of \(z\) modulo \(\pi\) gives the constant \(1\).
+To recover the exponent \(f\), first subtract \(z\) from \(1\)
+and divide by \(\pi\). Set
+\[
+v(x)=\frac{1-z(x)}{\pi}\in\mathcal O.
+\]
+Since \((1-\omega^t)/\pi\equiv t\pmod{\pi}\) for
+\(t\in\{0,1,2\}\), it follows that \(\widetilde v=f\).
+By linearity, \(W_v=(W_{\mathbf1}-W_z)/\pi\). Applying
+Eqs.~\eqref{sm:ternary-walsh} and~\eqref{sm:ternary-difference}
+to \(\mathbf1\) and \(z\) gives
+\[
+\pi^{n-1}\mid W_v(C),\qquad
+\pi^n\mid W_v(C+L)-W_v(C)
+\]
+for every \(C\in\mathcal C\) and every linear \(L\).
+The coefficient test thus applies to \(f\) with \(N=n-1\).
+
+Consider a positive exponent \(\ell\le q-1\) and set
+\(j=q-1-\ell\). All \(n\) ternary digits of \(q-1\) are \(2\),
+so \(j_i=2-\ell_i\) without borrowing.
+If \(\ell\) has at least two digits equal to \(2\), then
+\(\nu(j)\le n-2\), and Eq.~\eqref{sm:ternary-digit-test}
+gives \([X^\ell]f=0\). If \(\ell\) has exactly one digit equal
+to \(2\) and at least one digit equal to \(1\), then
+\(\nu(j)=n-1\) and \(j\) has a digit \(1\). The difference
+condition gives \([X^\ell]f=0\) in this case as well.
+Consequently, every exponent occurring in \(f\) either has only
+digits \(0,1\) or is of the form \(2\cdot3^i\).
+
+The terms with exponents \(2\cdot3^i\) are already quadratic in
+the ternary coordinates. They can be removed together as a single
+tested phase. Indeed, \(f(x)^3=f(x)\) because \(f\) takes values
+in \(\mathbb F_3\). Cubing the polynomial cubes each coefficient
+and multiplies each exponent by three. For a positive exponent,
+reduction modulo \(q-1\) to a representative in
+\(\{1,\ldots,q-1\}\) preserves its monomial at every point of
+\(K\), including zero. Multiplication by three then cyclically
+shifts the \(n\) ternary digits. In particular, it cycles through
+the exponents \(2\cdot3^i\). By uniqueness of the polynomial
+representative, their coefficients satisfy
+\[
+[X^{2\cdot3^i}]f=A^{3^i},\qquad A=[X^2]f.
+\]
+Their sum is therefore \(\sum_{i=0}^{n-1}A^{3^i}x^{2\cdot3^i}
+=T(Ax^2)\). Set
+\[
+g(x)=f(x)-T(Ax^2),\qquad w(x)=\omega^{g(x)}.
+\]
+Every exponent in \(g\) has only digits \(0,1\), so
+\(\deg g\le(q-1)/2\). Removing the trace term preserves the
+uniform divisibility bound because
+\[
+W_w(C)=W_z(C-C_{A,0}),\qquad
+W_{\bar w}(C)=\overline{W_w(-C)}.
+\]
+Both sums are divisible by \(\pi^n\), since \(\mathcal C\)
+is closed under subtraction and conjugation preserves \(v_\pi\).
+
+It remains to exclude exponents of \(g\) with three or more
+digits equal to \(1\). This is automatic when \(n=2\).
+For \(n\ge3\), squaring \(g\) makes such exponents detectable
+by the coefficient test. In fact, doubling an exponent \(r\)
+of \(g\) changes each digit \(1\) to \(2\) without a carry.
+Each such digit then gives a zero in \(q-1-2r\).
+
+To apply the test to \(g^2\), define
+\[
+H(x)=\left(\frac{1-w(x)}{\pi}\right)^2
+=\frac{1-2w(x)+\overline{w(x)}}{\pi^2},
+\]
+where \(w(x)^2=\overline{w(x)}\) because \(w(x)^3=1\).
+As above, \((1-w)/\pi\) is integral and reduces to \(g\)
+modulo \(\pi\), so \(\widetilde H=g^2\). The bounds for
+\(\mathbf1,w,\bar w\) imply
+\[
+W_H(C)=\frac{W_{\mathbf1}(C)-2W_w(C)+W_{\bar w}(C)}{\pi^2}
+\in\pi^{n-2}\mathcal O.
+\]
+Suppose that \([X^r]g\ne0\) and \(r\) has at least three
+digits equal to \(1\). Then \(j=q-1-2r\) satisfies
+\(\nu(j)\le n-3<n-2\). Equation~\eqref{sm:ternary-digit-test}
+with \(u=H\) and \(N=n-2\) gives
+\[
+[X^{2r}]g^2=0.
+\]
+
+On the other hand, \(\deg g^2\le q-1\), so the ordinary
+polynomial square already represents \(g^2\) on \(K\).
+Adding two exponents of \(g\) involves no carries, since their
+digits are \(0\) or \(1\). To obtain a digit \(2\) in \(2r\),
+both summands must have digit \(1\). To obtain a zero, both
+must have digit zero. Thus only the pair \((r,r)\) contributes,
+which gives
+\[
+[X^{2r}]g^2=\bigl([X^r]g\bigr)^2\ne0,
+\]
+a contradiction.
+
+Every monomial of \(g\) is therefore a constant, a Frobenius
+power \(x^{3^i}\), or a product \(x^{3^i}x^{3^j}\) with \(i<j\).
+Each has total degree at most two in the ternary coordinates
+of \(x\). The resulting coordinate polynomial has coefficients
+in \(K\). Since \(g\) takes values in \(\mathbb F_3\), projecting
+its coefficients onto the coordinate of the field basis element
+\(1\) preserves its values and gives coefficients in \(\mathbb F_3\).
+The term \(T(Ax^2)\) also has degree at most two, proving the
+claim for \(f=g+T(Ax^2)\).
+\end{proof}
+
+\paragraph{Completion of the proof of Theorem~2.}
+By Lemma~\ref{sm:ternary-quadratic}, the ternary factor in the
+chosen coordinates has the form
+\[
+|\psi\rangle=D_f|0,0\rangle,\qquad
+|0,0\rangle=\frac1{\sqrt q}\sum_{x\in K}|x\rangle,\qquad
+D_f|x\rangle=\omega^{f(x)}|x\rangle.
+\]
+Since \(f\) has degree at most two, the difference
+\(f(x+u)-f(x)\) is affine in \(x\) for every \(u\in K\).
+By nondegeneracy of the trace pairing, it can be written as
+\(c_u+T(v_u x)\) with \(c_u\in\mathbb F_3\) and \(v_u\in K\).
+It follows that
+\[
+D_f X_u D_f^\dagger=\omega^{c_u}X_uZ_{v_u},\qquad
+D_f Z_v D_f^\dagger=Z_v.
+\]
+Thus \(D_f\) is Clifford. The uniform state \(|0,0\rangle\)
+belongs to the stabilizer basis \(B_0\), so \(|\psi\rangle\)
+is a stabilizer state. Reversing the initial Clifford change of
+coordinates gives the same conclusion for \(|\psi_3\rangle\).
+
+This proves the ternary claim for \(n\ge2\). The case \(n=1\)
+follows from Proposition~\ref{sm:qutrit-classification}.
+All nonternary factors are stabilizers by Theorem~1
+(Sec.~\ref{sm:nonternary}), so their tensor product with
+\(|\psi_3\rangle\) is a stabilizer state.
+This proves Theorem~2(b)\(\Rightarrow\)(a) and completes the proof.
+
+
+\paragraph{Scope of the argument.}
+The proof uses two properties of the finite-field family in
+Eq.~\eqref{sm:ternary-field}. Closure of \(\mathcal C\) under
+addition permits the expansion in Eq.~\eqref{sm:ternary-subset}
+to use only tested sums. The spans of the trace functions then
+give the monomial factors needed for Eq.~\eqref{sm:ternary-digit-test}.
+Mutual unbiasedness alone does not supply these two properties.
+
+For \(3\nmid d\), Lemma~\ref{sm:flat-block-reduction}
+decomposes a pure state with flat joint distributions into
+pure factors with flat block distributions.
+Each binary factor is a stabilizer by Sec.~\ref{sm:binary}.
+Every odd-prime factor has characteristic \(p\ge5\);
+its flat probabilities are rational, so it is a stabilizer
+by Proposition~\ref{sm:odd-rational-rigidity}.
+Their tensor product is a joint eigenstate of the product
+of the block maximal commuting classes, and hence a stabilizer.
+This completes the proof of Theorem~1(b)\(\Rightarrow\)(a).
+
+
+\subsection{Arbitrary ternary stabilizer MUBs for up to three qutrits}
+\label{sm:arbitrary-ternary}
+
+The proof above uses the finite-field family~\eqref{sm:ternary-field}
+on the ternary block. Here we show that, for \(n\le3\), the converse
+of Theorem~2 holds for every ternary stabilizer MUB.
+
+\begin{smproposition}
+\label{sm:arbitrary-ternary-prop}
+Let \(d=3^nm\) with \(3\nmid m\) and \(n\le3\). Fix any stabilizer MUB
+on the ternary block and any stabilizer MUB on each other block. A
+pure state whose distribution in every tested product basis is flat,
+with support size dividing \(d\), is a stabilizer state.
+\end{smproposition}
+
+The first part of Sec.~\ref{sm:ternary} did not use the finite-field
+family. As there, Lemma~\ref{sm:flat-block-reduction} and Theorem~1
+reduce the claim to the ternary factor \(|\psi\rangle\), of dimension
+\(q=3^n\), whose distribution is flat in each of the \(q+1\) bases of
+the chosen MUB, with every support size \(k_B\) a power of three.
+If some \(k_B=1\), then \(|\psi\rangle\) is a vector of a stabilizer
+basis and we are done; we assume from now on that every \(k_B\ge3\).
+For \(n=1\) the four qutrit stabilizer bases are all the stabilizer
+bases of a qutrit, so the claim is
+Proposition~\ref{sm:qutrit-classification}. It remains to treat
+\(n=2\) and \(n=3\). We use the Pauli operators~\eqref{sm:pauli}
+with \(p=3\), write \(V=\mathbb F_3^n\), and let \(\Sigma\) be the set
+of \(q+1\) Lagrangians of the chosen MUB.
+
+\paragraph{Graph coordinates.}
+The symplectic group acts transitively on Lagrangians, and every
+symplectic map of the label space is implemented by a Clifford
+unitary in odd dimension~\cite[Theorem~3]{Gross2006Hudson}. A Clifford unitary maps
+\(\Sigma\) to another set of \(q+1\) pairwise disjoint Lagrangians and
+permutes the outcome distributions accordingly, so it preserves the
+hypotheses. Given any \(B_0\in\Sigma\), we may therefore assume that
+the Lagrangian of \(B_0\) is \(\{(0,z)\mid z\in V\}\), so that \(B_0\)
+is the computational basis. Every other Lagrangian in \(\Sigma\) meets
+this one only in \(0\), so it is the graph
+\[
+L_M=\{(h,Mh)\mid h\in V\}
+\]
+of an \(n\times n\) matrix \(M\) over \(\mathbb F_3\). Isotropy gives
+\([(h,Mh),(h',Mh')]=h'\cdot(M-M^{\mathsf T})h=0\) for all \(h,h'\), so
+\(M\) is symmetric. Disjointness of \(L_M\) and \(L_{M'}\) for
+\(M\ne M'\) means that \(M-M'\) is invertible. Hence, for every
+\(h\ne0\), the \(q\) vectors \(Mh\) are distinct and run once through
+\(V\). We write \(B_M\) for the basis of \(L_M\) and \(k_M\) for its
+support size, and let \(\mathcal P=\{M\mid k_M<q\}\).
+
+\paragraph{Full bases give zero expectations.}
+If \(k_M=q\), the distribution in \(B_M\) is uniform. Every Pauli
+operator \(D_v\) with \(v\in L_M\setminus\{0\}\) is diagonal in
+\(B_M\), so
+\(\langle\psi|D_v|\psi\rangle=q^{-1}\operatorname{tr}D_v=0\).
+
+\paragraph{A Fourier constraint.}
+Let \(S\subset V\) be the computational support of \(|\psi\rangle\)
+and \(k=|S|\). For \(h\ne0\) put
+\(g_h(x)=\overline{\psi(x)}\,\psi(x+h)\), where
+\(\psi(x)=\langle x|\psi\rangle\). It is supported on
+\(T_h=\{x\mid x\in S,\ x+h\in S\}\), where \(|g_h(x)|=1/k\), and
+\(|T_h|\) is the number of ordered pairs of points of \(S\) with
+difference \(h\). Its Fourier transform
+\(\hat g_h(z)=\sum_xg_h(x)\,\omega^{-z\cdot x}\) satisfies
+\[
+\langle\psi|D_{h,z}|\psi\rangle
+=\sum_x\overline{\psi(x+h)}\,\psi(x)\,\omega^{z\cdot x}
+=\overline{\hat g_h(z)} .
+\]
+The label \((h,z)\) lies in \(L_M\) exactly for the one \(M\) with
+\(Mh=z\). By the preceding paragraph,
+\begin{equation}
+\operatorname{supp}\hat g_h\subseteq\{Mh\mid M\in\mathcal P\},
+\qquad\text{so}\qquad
+|\operatorname{supp}\hat g_h|\le|\mathcal P|.
+\label{sm:fourier-constraint}
+\end{equation}
+
+\paragraph{Affine supports suffice.}
+Call the support in a basis \(B\in\Sigma\) affine if it is an affine
+subspace of \(V\) in graph coordinates that make \(B\) computational.
+Suppose that this is the case for the computational basis, with
+\(S=s+W\) for a subspace \(W\) of dimension \(w\), so \(k=3^w\). For
+the diagonal Paulis,
+\[
+\langle\psi|D_{0,z}|\psi\rangle=\frac1k\sum_{x\in S}\omega^{z\cdot x}
+=\begin{cases}\omega^{z\cdot s}, & z\cdot W=0,\\ 0, &\text{otherwise}.\end{cases}
+\]
+Thus exactly \(q/k\) labels of the Lagrangian of \(B\), including
+\(0\), have expectation of modulus one; this count does not depend on
+the coordinates.
+
+\begin{smlemma}
+\label{sm:affine-suffices}
+If the support of \(|\psi\rangle\) is affine in every basis of
+\(\Sigma\), then \(|\psi\rangle\) is a stabilizer state.
+\end{smlemma}
+
+\begin{proof}
+Let \(E\) be the set of labels \(v\) with
+\(|\langle\psi|D_v|\psi\rangle|=1\). Since the Lagrangians in
+\(\Sigma\) partition the nonzero labels, the count above and the
+collision identity \(\sum_B1/k_B=2\) give
+\[
+|E|=1+\sum_{B\in\Sigma}\Bigl(\frac q{k_B}-1\Bigr)
+=1+2q-(q+1)=q .
+\]
+For a unitary \(D_v\), \(|\langle\psi|D_v|\psi\rangle|=1\) holds
+exactly when \(|\psi\rangle\) is an eigenvector of \(D_v\). Hence
+\(E\) is closed under addition, because
+\(D_vD_w\) is a multiple of \(D_{v+w}\), and any two
+\(D_v,D_w\) with \(v,w\in E\) commute, because their commutation
+phase \(\omega^{[v,w]}\) is visible on the common eigenvector. Thus
+\(E\) is an isotropic subspace with \(3^n\) elements, that is, a
+Lagrangian, and \(|\psi\rangle\) is a joint eigenvector of its
+maximal commuting class.
+\end{proof}
+
+A full support \(S=V\) is affine. It therefore suffices to show that
+every basis with \(3\le k_B<q\) has affine support.
+
+\paragraph{Two qutrits.}
+Let \(n=2\), so \(q=9\) and every \(k_B\in\{3,9\}\). If \(t\) bases
+have \(k_B=3\), the collision identity gives \(t/3+(10-t)/9=2\), so
+\(t=4\). Take one of these four bases as \(B_0\). Then
+\(|\mathcal P|=3\) and \(|S|=3\). Suppose that \(S=\{x_1,x_2,x_3\}\)
+is not an affine line. Three distinct points of \(\mathbb F_3^n\) lie
+on a line exactly when \(x_1+x_2+x_3=0\), and a short check of the
+cases shows that any coincidence \(x_i-x_j=x_k-x_l\) between two
+different ordered pairs forces either two equal points or
+\(x_1+x_2+x_3=0\). Hence the six differences are distinct, and
+\(h=x_2-x_1\) has \(T_h=\{x_1\}\). Then \(g_h\) is supported on one
+point, all nine values of \(\hat g_h\) have modulus \(1/3\), and
+Eq.~\eqref{sm:fourier-constraint} would give \(9\le3\). Thus \(S\) is
+an affine line. The same argument applies to each of the four bases
+with \(k_B=3\), and Lemma~\ref{sm:affine-suffices} completes the case
+\(n=2\).
+
+\paragraph{Three qutrits.}
+Let \(n=3\), so \(q=27\) and every \(k_B\in\{3,9,27\}\). The argument
+uses the supports only; it does not need the phases of the amplitudes.
+Fix a basis with \(k_B\in\{3,9\}\), take it as \(B_0\), and write
+\(k=|S|\).
+
+\emph{Step 1: few nonfull bases.} The collision identity reads
+\(1/k+\sum_M1/k_M=2\), so
+\[
+\sum_M\Bigl(\frac{27}{k_M}-1\Bigr)=27-\frac{27}{k}.
+\]
+Each term with \(M\in\mathcal P\) is at least \(2\), and the others
+vanish. Hence \(|\mathcal P|\le9\) if \(k=3\) and \(|\mathcal P|\le12\)
+if \(k=9\).
+
+\emph{Step 2: small Fourier supports.} Let \(f\) be a function on \(V\)
+supported on a set \(R\) on which \(|f|\) is constant and nonzero. If
+\(|R|=1\), all \(27\) values of \(\hat f\) are nonzero. If
+\(R=\{x_1,x_2\}\), then \(\hat f(z)=0\) only if
+\(\omega^{-z\cdot(x_2-x_1)}\) equals one fixed number, which happens
+for at most \(9\) values of \(z\); so \(\hat f\) has at least \(18\)
+nonzero values. If \(R=\{x_0,x_1,x_2\}\) is not an affine line, then
+\(d_1=x_1-x_0\) and \(d_2=x_2-x_0\) are linearly independent, and
+\[
+\hat f(z)=\omega^{-z\cdot x_0}\bigl[f(x_0)+f(x_1)\,\omega^{-z\cdot d_1}
++f(x_2)\,\omega^{-z\cdot d_2}\bigr].
+\]
+As \(z\) varies, the pair \((z\cdot d_1,z\cdot d_2)\) takes each of
+its nine values three times. Three complex numbers of equal modulus
+sum to zero only if they are \(c,c\omega,c\omega^2\) in some order, so
+at most two of the nine pairs give a zero. Hence \(\hat f\) has at
+least \(27-6=21\) nonzero values. Finally, if \(R\) is an affine line
+with direction \(D\), then \(|\hat f(z)|\) depends only on
+\(z\cdot D\), so \(\operatorname{supp}\hat f\) is a union of planes
+\(\{z\mid z\cdot D=c\}\), each with nine elements.
+
+\emph{Step 3: consequences.} Apply Step~2 to \(f=g_h\), \(R=T_h\).
+Since \(|\mathcal P|\le12\), Eq.~\eqref{sm:fourier-constraint} rules
+out \(|T_h|=1\), \(|T_h|=2\), and three points not on a line. Thus
+every nonempty \(T_h\) has at least three points; if it has exactly
+three, it is an affine line, and then
+\(\operatorname{supp}\hat g_h\) is exactly one plane
+\(\{z\mid z\cdot D=c\}\).
+
+\emph{Step 4: \(k=3\).} If \(S=\{x_1,x_2,x_3\}\) is not an affine line,
+the six differences are distinct, as in the case \(n=2\), so
+\(T_{x_2-x_1}\) has one point. This contradicts Step~3, so \(S\) is an
+affine line.
+
+\emph{Step 5: \(k=9\).} The \(26\) nonzero \(h\) carry
+\(\sum_{h\ne0}|T_h|=9\cdot8=72<26\cdot3\) ordered pairs, so by Step~3
+some \(t\ne0\) has \(T_t=\varnothing\), and then also
+\(T_{-t}=T_t+t=\varnothing\). Each of the nine lines of direction
+\(t\) therefore meets \(S\) at most once, hence exactly once. Choose a
+plane \(U\) with \(V=U\oplus\mathbb F_3t\). Then
+\[
+S=\{x+\phi(x)\,t\mid x\in U\}
+\]
+for a function \(\phi\colon U\to\mathbb F_3\).
+
+Suppose that \(\phi\) is not affine on some line
+\(\{x_0,x_0+u,x_0+2u\}\) of \(U\), with \(u\ne0\). Put
+\(\delta(x)=\phi(x+u)-\phi(x)\) for \(x\in U\). On that line the three
+values of \(\delta\) sum to zero and are not all equal, so they are
+\(0,1,2\). For \(v\in\mathbb F_3\) set \(h_v=u+vt\); then
+\(x+\phi(x)t\in T_{h_v}\) exactly when \(\delta(x)=v\), so \(T_{h_v}\)
+is the lift of the level set \(\{\delta=v\}\). These three sets are
+nonempty and partition the nine points of \(S\). By Step~3 each has
+exactly three points and is an affine line. Their projections are
+three disjoint lines that cover \(U\), hence parallel. So
+\(\delta=\pi\circ\ell\) for a nonconstant affine function
+\(\ell\colon U\to\mathbb F_3\) and a permutation \(\pi\) of
+\(\mathbb F_3\). Every permutation of \(\mathbb F_3\) is affine, so
+\(\delta\) is a nonconstant affine function, and
+\(\delta(x+u)-\delta(x)=c\) is constant, with \(c\ne0\) because
+\(\delta\) takes distinct values at \(x_0\) and \(x_0+u\).
+Consequently, translation by \(h_v\) maps \(T_{h_v}\) onto
+\(T_{h_{v+c}}\), and the three lines \(T_{h_v}\) have a common
+direction \(D\ne0\).
+
+By Step~3, for each \(v\) there is \(c_v\in\mathbb F_3\) with
+\(\operatorname{supp}\hat g_{h_v}=\{z\mid z\cdot D=c_v\}\). Since
+\(M\mapsto Mh_v\) is a bijection onto \(V\),
+Eq.~\eqref{sm:fourier-constraint} puts the nine matrices with
+\((Mh_v)\cdot D=c_v\) into \(\mathcal P\). By symmetry of \(M\),
+\((Mh_v)\cdot D=(MD)\cdot h_v\), and \(M\mapsto MD\) is also a
+bijection onto \(V\). The vectors \(h_0\) and \(h_1\) are not
+proportional, because \(u\notin\mathbb F_3t\). The two planes
+\(\{y\mid y\cdot h_0=c_0\}\) and \(\{y\mid y\cdot h_1=c_1\}\) therefore
+meet in a line, and the corresponding matrices give
+\(|\mathcal P|\ge9+9-3=15>12\), a contradiction.
+
+Hence \(\phi\) is affine on every line of \(U\). A function on
+\(\mathbb F_3^2\) with this property is affine: on any line
+\(\{a,b,-a-b\}\) it satisfies \(\phi(a)+\phi(b)+\phi(-a-b)=0\), and
+comparing the lines through \(a,b\) and through \(0,a+b\) gives
+\(\phi(a)+\phi(b)=\phi(0)+\phi(a+b)\), so \(\phi-\phi(0)\) is additive.
+(The cases \(a=b\) and \(a+b=0\) follow in the same way from the line
+through \(0\) and \(a\).) Thus \(S\) is an affine plane.
+
+\emph{Conclusion.} Each basis with \(k_B\in\{3,9\}\) can serve as
+\(B_0\), so every support is affine, and
+Lemma~\ref{sm:affine-suffices} shows that \(|\psi\rangle\) is a
+stabilizer state. This completes the proof of
+Proposition~\ref{sm:arbitrary-ternary-prop}.
+
+
+\section{Ternary states that reach the bound of Theorem~3}
+\label{sm:info}
+
+Theorem~3 is attained in dimension \(q=3^n\) by any pure state whose
+distribution in every basis of Eq.~\eqref{sm:ternary-field} is flat
+with support size \((q+1)/2\). This section supplies such states. For
+every \(n\) we use a construction of Katz~\cite{Katz2012Rigid} and
+show that it is flat; for \(q=9\) we also verify the simpler cross
+state \(|C\rangle\) of the main text. We keep the notation of
+Sec.~\ref{sm:ternary} and write \(e(x)=\omega^{T(x)}\) for
+\(x\in K\).
+
+\subsection{Katz states}
+\label{sm:katz}
+
+Let \(\chi_2\) be the quadratic character of \(K\): \(\chi_2(x)=1\) if
+\(x\) is a nonzero square, \(\chi_2(x)=-1\) if \(x\) is a nonsquare,
+and \(\chi_2(0)=0\). Put
+\[
+g=\sum_{y\in K}\chi_2(y)\,e(y).
+\]
+
+\begin{smlemma}
+\label{sm:gauss}
+For every \(c\in K^\times\),
+\[
+\sum_{y\in K}e(cy^2)=\chi_2(c)\,g,
+\qquad
+\sum_{y\in K}\chi_2(y)\,e(cy)=\chi_2(c)\,g,
+\qquad
+g^2=\chi_2(-1)\,q .
+\]
+\end{smlemma}
+
+\begin{proof}
+Each nonzero square has two square roots, so
+\(\sum_y e(cy^2)=\sum_t[1+\chi_2(t)]e(ct)=\sum_t\chi_2(t)e(ct)\), since
+the sum of \(e(ct)\) over \(t\in K\) vanishes. Substituting \(t=s/c\)
+and using \(\chi_2(1/c)=\chi_2(c)\) gives \(\chi_2(c)g\); this is also the
+second identity. For the third, the second identity with \(c=-1\)
+gives \(\bar g=\chi_2(-1)g\), so \(g^2=\chi_2(-1)|g|^2\). Finally,
+\[
+|g|^2=\sum_{y,y'\ne0}\chi_2(y/y')\,e(y-y')
+=\sum_{t\ne0}\chi_2(t)\sum_{y'\ne0}e\bigl(y'(t-1)\bigr)
+=\sum_{t\ne0}\chi_2(t)\,(q\,\delta_{t,1}-1)=q,
+\]
+where we set \(y=ty'\) and used \(\sum_{t\ne0}\chi_2(t)=0\).
+\end{proof}
+
+Fix a nonsquare \(\lambda\in K\). Katz defines the \(q\times q\)
+matrix with entries
+\begin{equation}
+P_{jk}=\delta_{j,k}+\chi_2(-1)\,\delta_{j,-k}
++\frac1g\sum_{x\in K^\times}\chi_2(\lambda x-x^3)\,
+e\!\left(x(j+k)^2+\frac{\lambda}{x}(j-k)^2\right),
+\qquad j,k\in K,
+\label{sm:katz-matrix}
+\end{equation}
+and shows that it is real and symmetric~\cite{Katz2012Rigid}.
+For any \(\lambda\ne0\) he proves
+\(\operatorname{tr}P=q-\chi_2(\lambda)\) and
+\(P^2=(q-\chi_2(\lambda))P\) \cite[Theorem~8.1]{Katz2012Rigid};
+for our nonsquare \(\lambda\) this reads \(\operatorname{tr}P=q+1\)
+and \(P^2=(q+1)P\). Hence
+\(P/(q+1)=|\kappa\rangle\langle\kappa|\) for a unit vector
+\(|\kappa\rangle\), which we call a Katz state. Positivity is the
+part of this statement that we take from Ref.~\cite{Katz2012Rigid}:
+the computation below fixes the diagonal of \(P\) in every tested
+basis, and by Eq.~\eqref{sm:mub-reconstruction} these diagonals
+determine \(P\), but they do not by themselves show that
+\(P/(q+1)\) is positive. For \(q=3\) and \(\lambda=-1\),
+\(|\kappa\rangle\) is the Strange state \(|S\rangle\) up to sign.
+
+The cube enters only through the map \(L(x)=\lambda x-x^3\). In
+characteristic three, \(x\mapsto x^3\) is additive and fixes
+\(\mathbb F_3\), so \(L\) is \(\mathbb F_3\)-linear. A nonzero \(x\)
+with \(L(x)=0\) would satisfy \(x^2=\lambda\), which is impossible
+for a nonsquare. Hence \(L\) is a bijection of \(K\). For \(t\in K\) put
+\[
+G(t)=\frac1g\sum_{x\in K}\chi_2\bigl(L(x)\bigr)\,e(tx).
+\]
+
+\begin{smlemma}
+\label{sm:katz-G}
+\(G(0)=0\), and \(G(t)\in\{1,-1\}\) for every \(t\ne0\).
+\end{smlemma}
+
+\begin{proof}
+Substitute \(y=L(x)\). For \(t=0\) the sum becomes
+\(\sum_y\chi_2(y)=0\). For \(t\ne0\), the map
+\(y\mapsto T\bigl(tL^{-1}(y)\bigr)\) is a nonzero
+\(\mathbb F_3\)-linear functional, so by nondegeneracy of the trace
+pairing it equals \(y\mapsto T(vy)\) for a unique \(v\ne0\). Then
+\(G(t)=g^{-1}\sum_y\chi_2(y)e(vy)=\chi_2(v)\) by Lemma~\ref{sm:gauss}.
+\end{proof}
+
+\begin{smproposition}
+\label{sm:katz-flat}
+In each of the \(q+1\) bases of Eq.~\eqref{sm:ternary-field}, every
+outcome probability of a Katz state is \(0\) or \(2/(q+1)\). Hence
+its distribution is flat with support size \((q+1)/2\) in every basis.
+\end{smproposition}
+
+\begin{proof}
+Since \(x\ne0\) in Eq.~\eqref{sm:katz-matrix}, the term \(x=0\) of
+\(G\) vanishes, and we may write the sum over \(K^\times\) as a sum
+over \(K\). In the computational basis, \(j=-j\) only for \(j=0\),
+so
+\[
+P_{jj}=1+\chi_2(-1)\,\delta_{j,0}+G(4j^2).
+\]
+
+For the basis \(B_a\), Eq.~\eqref{sm:ternary-field} gives
+\[
+\langle a,b|P|a,b\rangle
+=\frac1q\sum_{j,k\in K}
+e\bigl(a(k^2-j^2)+b(k-j)\bigr)P_{jk}.
+\]
+The identity contributes \(1\). The term \(\delta_{j,-k}\) contributes
+\(q^{-1}\sum_k e(2bk)=\delta_{b,0}\), multiplied by \(\chi_2(-1)\).
+For the sum over \(x\), change variables to \(y=j+k\) and \(z=j-k\),
+which is invertible because \(2\ne0\). Then
+\(a(k^2-j^2)+b(k-j)=-ayz-bz\), and the inner sum is
+\[
+\sum_{y,z\in K}
+e\!\left(xy^2-ayz+\frac{\lambda}{x}z^2-bz\right).
+\]
+Complete the square in \(y\). By Lemma~\ref{sm:gauss} the sum over
+\(y\) gives \(\chi_2(x)g\) and leaves
+\(e\bigl((h/x)z^2-bz\bigr)\) with \(h=\lambda-a^2/4\). Since
+\(\lambda\) is a nonsquare and \(a^2/4\) is a square or zero,
+\(h\ne0\). Completing the square in \(z\) gives
+\(\chi_2(h/x)\,g\,e\bigl(-b^2x/(4h)\bigr)\). As
+\(\chi_2(x)\chi_2(h/x)=\chi_2(h)\) for \(x\ne0\), the inner sum equals
+\(\chi_2(h)\,g^2\,e\bigl(-b^2x/(4h)\bigr)\). Summing over \(x\) with the
+weight \(\chi_2(L(x))/(qg)\) and using \(g^2=\chi_2(-1)q\), we obtain
+\[
+\langle a,b|P|a,b\rangle
+=1+\chi_2(-1)\,\delta_{b,0}+\chi_2(-h)\,
+G\!\left(-\frac{b^2}{4h}\right).
+\]
+
+By Lemma~\ref{sm:katz-G}, both formulas equal \(1+\chi_2(-1)\in\{0,2\}\)
+at the outcome \(0\) and \(1\pm1\in\{0,2\}\) at every other outcome.
+Thus every outcome probability of \(|\kappa\rangle\) is \(0\) or
+\(2/(q+1)\). Since the probabilities in each basis sum to one,
+exactly \((q+1)/2\) of them are nonzero.
+\end{proof}
+
+
+\subsection{The cross state in dimension nine}
+\label{sm:cross}
+
+For \(q=9\), choose \(\theta\in K\) with \(\theta^2=-1\); every
+element of \(K\) can be written uniquely as \(\alpha+\beta\theta\)
+with \(\alpha,\beta\in\mathbb F_3\), and we use the basis
+\(\{1,\theta\}\) to identify computational labels with elements of
+\(K\). The cross state of the main text is
+\[
+|C\rangle=\frac{|0\rangle-|1\rangle-|{-1}\rangle-|\theta\rangle-|{-\theta}\rangle}{\sqrt5}.
+\]
+Its computational distribution is flat on five outcomes.
+
+\begin{smproposition}
+\label{sm:cross-flat}
+In each of the ten bases of Eq.~\eqref{sm:ternary-field} for
+\(q=9\), the distribution of \(|C\rangle\) is flat with support
+size five.
+\end{smproposition}
+
+\begin{proof}
+It remains to treat the bases \(B_a\). For \(w\in\mathbb F_3\) put
+\(t(w)=\omega^{-w}+\omega^{w}\), so that \(t(0)=2\) and
+\(t(\pm1)=-1\). Since \((\pm1)^2=1\) and \((\pm\theta)^2=-1\),
+Eq.~\eqref{sm:ternary-field} gives
+\[
+\langle a,b|C\rangle=\frac{N}{\sqrt{45}},\qquad
+N=1-\omega^{-A}\,t(u)-\omega^{A}\,t(v),
+\]
+where \(A=T(a)\), \(u=T(b)\) and \(v=T(\theta b)\). The map
+\(b\mapsto(u,v)\) is an \(\mathbb F_3\)-linear bijection from \(K\)
+to \(\mathbb F_3^2\): if \(T(b)=T(\theta b)=0\), then \(T(by)=0\) for
+every \(y\in K\), so \(b=0\) by nondegeneracy of the trace pairing.
+Thus, for fixed \(a\), the pair \((u,v)\) runs once through all nine
+values as \(b\) runs through \(K\).
+
+If \(A=0\), then \(N=1-t(u)-t(v)\). If \(A=\pm1\), write
+\(\zeta=\omega^{A}\), so that \(N=1-\bar\zeta\,t(u)-\zeta\,t(v)\),
+and use \(1+\zeta+\bar\zeta=0\). In both cases
+\[
+\begin{array}{c|ccc}
+ & u=v=0 & \text{exactly one of }u,v\text{ zero} & u,v\ne0\\ \hline
+A=0 & -3 & 0 & 3\\
+A=\pm1 & 3 & -3\bar\zeta\ \text{or}\ -3\zeta & 0
+\end{array}
+\]
+lists the value of \(N\). Hence every probability
+\(|N|^2/45\) is \(0\) or \(1/5\). There is one pair with
+\(u=v=0\), four with exactly one zero and four with neither, so the
+support size is \(1+4=5\) in every \(B_a\).
+\end{proof}
+
+The support of \(|C\rangle\) is \(\{0\}\) together with the four
+nonzero squares \(\pm1,\pm\theta\) of \(K\). Since \(5=(q+1)/2\), the
+cross state reaches the bound of Theorem~3; since five does not
+divide nine, it is not a stabilizer state, by
+Eq.~\eqref{sm:overlap-value}.
+
+
+\bibliographystyle{apsrev4-2}
+\bibliography{ref}
+
+\end{document}
