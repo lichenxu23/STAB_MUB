@@ -44,6 +44,8 @@ lake env lean TernaryNineAudit.lean
 
 ## Citation and license
 
-Chenxu Li and Hao Dai, *Flat states are exactly stabilizer states, except in dimensions divisible by three* (2026), version 1.
+Chenxu Li and Hao Dai, *Flat states are exactly stabilizer states, except in dimensions divisible by three* (2026), version 1, Zenodo. DOI: [10.5281/zenodo.25717553](https://doi.org/10.5281/zenodo.25717553).
+
+The exact v1 source and verification snapshot is available at [the frozen commit](https://github.com/lichenxu23/STAB_MUB/tree/88dcbd08ef01aff6e1b3de1cf8d9859661300776).
 
 License: [MITNC-1.0](LICENSE).
